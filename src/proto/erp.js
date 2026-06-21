@@ -12951,6 +12951,138 @@ $root.pbErpProduct = (function() {
          * @variation 2
          */
 
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#createProductSku}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef CreateProductSkuCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls CreateProductSku.
+         * @function createProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductSku} request ProductSku message or plain object
+         * @param {pbErpProduct.ProductService.CreateProductSkuCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.createProductSku = function createProductSku(request, callback) {
+            return this.rpcCall(createProductSku, $root.pbErpProduct.ProductSku, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "CreateProductSku" });
+
+        /**
+         * Calls CreateProductSku.
+         * @function createProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductSku} request ProductSku message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#updateProductSku}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef UpdateProductSkuCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateProductSku.
+         * @function updateProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductSku} request ProductSku message or plain object
+         * @param {pbErpProduct.ProductService.UpdateProductSkuCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.updateProductSku = function updateProductSku(request, callback) {
+            return this.rpcCall(updateProductSku, $root.pbErpProduct.ProductSku, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateProductSku" });
+
+        /**
+         * Calls UpdateProductSku.
+         * @function updateProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductSku} request ProductSku message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#deleteProductSku}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef DeleteProductSkuCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteProductSku.
+         * @function deleteProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @param {pbErpProduct.ProductService.DeleteProductSkuCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.deleteProductSku = function deleteProductSku(request, callback) {
+            return this.rpcCall(deleteProductSku, $root.pbcommon.IdArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteProductSku" });
+
+        /**
+         * Calls DeleteProductSku.
+         * @function deleteProductSku
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#findProductSkuList}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef FindProductSkuListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpProduct.FindProductSkuReply} [response] FindProductSkuReply
+         */
+
+        /**
+         * Calls FindProductSkuList.
+         * @function findProductSkuList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindProductSkuArgs} request FindProductSkuArgs message or plain object
+         * @param {pbErpProduct.ProductService.FindProductSkuListCallback} callback Node-style callback called with the error, if any, and FindProductSkuReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.findProductSkuList = function findProductSkuList(request, callback) {
+            return this.rpcCall(findProductSkuList, $root.pbErpProduct.FindProductSkuArgs, $root.pbErpProduct.FindProductSkuReply, request, callback);
+        }, "name", { value: "FindProductSkuList" });
+
+        /**
+         * Calls FindProductSkuList.
+         * @function findProductSkuList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindProductSkuArgs} request FindProductSkuArgs message or plain object
+         * @returns {Promise<pbErpProduct.FindProductSkuReply>} Promise
+         * @variation 2
+         */
+
         return ProductService;
     })();
 
@@ -14483,6 +14615,1375 @@ $root.pbErpProduct = (function() {
         };
 
         return FindProductImageReply;
+    })();
+
+    pbErpProduct.ProductSku = (function() {
+
+        /**
+         * Properties of a ProductSku.
+         * @memberof pbErpProduct
+         * @interface IProductSku
+         * @property {number|Long|null} [id] ProductSku id
+         * @property {string|null} [createdAt] ProductSku createdAt
+         * @property {string|null} [updatedAt] ProductSku updatedAt
+         * @property {number|Long|null} [productId] ProductSku productId
+         * @property {string|null} [skuCode] ProductSku skuCode
+         * @property {string|null} [spec] ProductSku spec
+         * @property {Object.<string,string>|null} [attributes] ProductSku attributes
+         * @property {number|Long|null} [stock] ProductSku stock
+         * @property {number|null} [costPrice] ProductSku costPrice
+         * @property {number|null} [retailPrice] ProductSku retailPrice
+         * @property {number|null} [wholesalePrice] ProductSku wholesalePrice
+         * @property {string|null} [barcode] ProductSku barcode
+         * @property {string|null} [imageUrl] ProductSku imageUrl
+         * @property {number|null} [status] ProductSku status
+         */
+
+        /**
+         * Constructs a new ProductSku.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ProductSku.
+         * @implements IProductSku
+         * @constructor
+         * @param {pbErpProduct.IProductSku=} [properties] Properties to set
+         */
+        function ProductSku(properties) {
+            this.attributes = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ProductSku id.
+         * @member {number|Long} id
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.createdAt = "";
+
+        /**
+         * ProductSku updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.updatedAt = "";
+
+        /**
+         * ProductSku productId.
+         * @member {number|Long} productId
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.productId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku skuCode.
+         * @member {string} skuCode
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.skuCode = "";
+
+        /**
+         * ProductSku spec.
+         * @member {string} spec
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.spec = "";
+
+        /**
+         * ProductSku attributes.
+         * @member {Object.<string,string>} attributes
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.attributes = $util.emptyObject;
+
+        /**
+         * ProductSku stock.
+         * @member {number|Long} stock
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.stock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku costPrice.
+         * @member {number} costPrice
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.costPrice = 0;
+
+        /**
+         * ProductSku retailPrice.
+         * @member {number} retailPrice
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.retailPrice = 0;
+
+        /**
+         * ProductSku wholesalePrice.
+         * @member {number} wholesalePrice
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.wholesalePrice = 0;
+
+        /**
+         * ProductSku barcode.
+         * @member {string} barcode
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.barcode = "";
+
+        /**
+         * ProductSku imageUrl.
+         * @member {string} imageUrl
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.imageUrl = "";
+
+        /**
+         * ProductSku status.
+         * @member {number} status
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.status = 0;
+
+        /**
+         * Creates a new ProductSku instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {pbErpProduct.IProductSku=} [properties] Properties to set
+         * @returns {pbErpProduct.ProductSku} ProductSku instance
+         */
+        ProductSku.create = function create(properties) {
+            return new ProductSku(properties);
+        };
+
+        /**
+         * Encodes the specified ProductSku message. Does not implicitly {@link pbErpProduct.ProductSku.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {pbErpProduct.IProductSku} message ProductSku message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSku.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.productId != null && Object.hasOwnProperty.call(message, "productId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.productId);
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.skuCode);
+            if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.spec);
+            if (message.attributes != null && Object.hasOwnProperty.call(message, "attributes"))
+                for (var keys = Object.keys(message.attributes), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 7, wireType 2 =*/58).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.attributes[keys[i]]).ldelim();
+            if (message.stock != null && Object.hasOwnProperty.call(message, "stock"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.stock);
+            if (message.costPrice != null && Object.hasOwnProperty.call(message, "costPrice"))
+                writer.uint32(/* id 9, wireType 1 =*/73).double(message.costPrice);
+            if (message.retailPrice != null && Object.hasOwnProperty.call(message, "retailPrice"))
+                writer.uint32(/* id 10, wireType 1 =*/81).double(message.retailPrice);
+            if (message.wholesalePrice != null && Object.hasOwnProperty.call(message, "wholesalePrice"))
+                writer.uint32(/* id 11, wireType 1 =*/89).double(message.wholesalePrice);
+            if (message.barcode != null && Object.hasOwnProperty.call(message, "barcode"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.barcode);
+            if (message.imageUrl != null && Object.hasOwnProperty.call(message, "imageUrl"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.imageUrl);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 14, wireType 0 =*/112).int32(message.status);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ProductSku message, length delimited. Does not implicitly {@link pbErpProduct.ProductSku.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {pbErpProduct.IProductSku} message ProductSku message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSku.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ProductSku message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ProductSku} ProductSku
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSku.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ProductSku(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.productId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.spec = reader.string();
+                        break;
+                    }
+                case 7: {
+                        if (message.attributes === $util.emptyObject)
+                            message.attributes = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = "";
+                        value = "";
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.string();
+                                break;
+                            case 2:
+                                value = reader.string();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.attributes[key] = value;
+                        break;
+                    }
+                case 8: {
+                        message.stock = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.costPrice = reader.double();
+                        break;
+                    }
+                case 10: {
+                        message.retailPrice = reader.double();
+                        break;
+                    }
+                case 11: {
+                        message.wholesalePrice = reader.double();
+                        break;
+                    }
+                case 12: {
+                        message.barcode = reader.string();
+                        break;
+                    }
+                case 13: {
+                        message.imageUrl = reader.string();
+                        break;
+                    }
+                case 14: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ProductSku message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ProductSku} ProductSku
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSku.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ProductSku message.
+         * @function verify
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ProductSku.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (!$util.isInteger(message.productId) && !(message.productId && $util.isInteger(message.productId.low) && $util.isInteger(message.productId.high)))
+                    return "productId: integer|Long expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                if (!$util.isString(message.spec))
+                    return "spec: string expected";
+            if (message.attributes != null && message.hasOwnProperty("attributes")) {
+                if (!$util.isObject(message.attributes))
+                    return "attributes: object expected";
+                var key = Object.keys(message.attributes);
+                for (var i = 0; i < key.length; ++i)
+                    if (!$util.isString(message.attributes[key[i]]))
+                        return "attributes: string{k:string} expected";
+            }
+            if (message.stock != null && message.hasOwnProperty("stock"))
+                if (!$util.isInteger(message.stock) && !(message.stock && $util.isInteger(message.stock.low) && $util.isInteger(message.stock.high)))
+                    return "stock: integer|Long expected";
+            if (message.costPrice != null && message.hasOwnProperty("costPrice"))
+                if (typeof message.costPrice !== "number")
+                    return "costPrice: number expected";
+            if (message.retailPrice != null && message.hasOwnProperty("retailPrice"))
+                if (typeof message.retailPrice !== "number")
+                    return "retailPrice: number expected";
+            if (message.wholesalePrice != null && message.hasOwnProperty("wholesalePrice"))
+                if (typeof message.wholesalePrice !== "number")
+                    return "wholesalePrice: number expected";
+            if (message.barcode != null && message.hasOwnProperty("barcode"))
+                if (!$util.isString(message.barcode))
+                    return "barcode: string expected";
+            if (message.imageUrl != null && message.hasOwnProperty("imageUrl"))
+                if (!$util.isString(message.imageUrl))
+                    return "imageUrl: string expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ProductSku message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ProductSku} ProductSku
+         */
+        ProductSku.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ProductSku)
+                return object;
+            var message = new $root.pbErpProduct.ProductSku();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.productId != null)
+                if ($util.Long)
+                    (message.productId = $util.Long.fromValue(object.productId)).unsigned = false;
+                else if (typeof object.productId === "string")
+                    message.productId = parseInt(object.productId, 10);
+                else if (typeof object.productId === "number")
+                    message.productId = object.productId;
+                else if (typeof object.productId === "object")
+                    message.productId = new $util.LongBits(object.productId.low >>> 0, object.productId.high >>> 0).toNumber();
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.spec != null)
+                message.spec = String(object.spec);
+            if (object.attributes) {
+                if (typeof object.attributes !== "object")
+                    throw TypeError(".pbErpProduct.ProductSku.attributes: object expected");
+                message.attributes = {};
+                for (var keys = Object.keys(object.attributes), i = 0; i < keys.length; ++i)
+                    message.attributes[keys[i]] = String(object.attributes[keys[i]]);
+            }
+            if (object.stock != null)
+                if ($util.Long)
+                    (message.stock = $util.Long.fromValue(object.stock)).unsigned = false;
+                else if (typeof object.stock === "string")
+                    message.stock = parseInt(object.stock, 10);
+                else if (typeof object.stock === "number")
+                    message.stock = object.stock;
+                else if (typeof object.stock === "object")
+                    message.stock = new $util.LongBits(object.stock.low >>> 0, object.stock.high >>> 0).toNumber();
+            if (object.costPrice != null)
+                message.costPrice = Number(object.costPrice);
+            if (object.retailPrice != null)
+                message.retailPrice = Number(object.retailPrice);
+            if (object.wholesalePrice != null)
+                message.wholesalePrice = Number(object.wholesalePrice);
+            if (object.barcode != null)
+                message.barcode = String(object.barcode);
+            if (object.imageUrl != null)
+                message.imageUrl = String(object.imageUrl);
+            if (object.status != null)
+                message.status = object.status | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ProductSku message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {pbErpProduct.ProductSku} message ProductSku
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ProductSku.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults)
+                object.attributes = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.productId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.productId = options.longs === String ? "0" : 0;
+                object.skuCode = "";
+                object.spec = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.stock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.stock = options.longs === String ? "0" : 0;
+                object.costPrice = 0;
+                object.retailPrice = 0;
+                object.wholesalePrice = 0;
+                object.barcode = "";
+                object.imageUrl = "";
+                object.status = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (typeof message.productId === "number")
+                    object.productId = options.longs === String ? String(message.productId) : message.productId;
+                else
+                    object.productId = options.longs === String ? $util.Long.prototype.toString.call(message.productId) : options.longs === Number ? new $util.LongBits(message.productId.low >>> 0, message.productId.high >>> 0).toNumber() : message.productId;
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                object.spec = message.spec;
+            var keys2;
+            if (message.attributes && (keys2 = Object.keys(message.attributes)).length) {
+                object.attributes = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.attributes[keys2[j]] = message.attributes[keys2[j]];
+            }
+            if (message.stock != null && message.hasOwnProperty("stock"))
+                if (typeof message.stock === "number")
+                    object.stock = options.longs === String ? String(message.stock) : message.stock;
+                else
+                    object.stock = options.longs === String ? $util.Long.prototype.toString.call(message.stock) : options.longs === Number ? new $util.LongBits(message.stock.low >>> 0, message.stock.high >>> 0).toNumber() : message.stock;
+            if (message.costPrice != null && message.hasOwnProperty("costPrice"))
+                object.costPrice = options.json && !isFinite(message.costPrice) ? String(message.costPrice) : message.costPrice;
+            if (message.retailPrice != null && message.hasOwnProperty("retailPrice"))
+                object.retailPrice = options.json && !isFinite(message.retailPrice) ? String(message.retailPrice) : message.retailPrice;
+            if (message.wholesalePrice != null && message.hasOwnProperty("wholesalePrice"))
+                object.wholesalePrice = options.json && !isFinite(message.wholesalePrice) ? String(message.wholesalePrice) : message.wholesalePrice;
+            if (message.barcode != null && message.hasOwnProperty("barcode"))
+                object.barcode = message.barcode;
+            if (message.imageUrl != null && message.hasOwnProperty("imageUrl"))
+                object.imageUrl = message.imageUrl;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            return object;
+        };
+
+        /**
+         * Converts this ProductSku to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ProductSku.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ProductSku
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ProductSku
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ProductSku.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ProductSku";
+        };
+
+        return ProductSku;
+    })();
+
+    pbErpProduct.FindProductSkuArgs = (function() {
+
+        /**
+         * Properties of a FindProductSkuArgs.
+         * @memberof pbErpProduct
+         * @interface IFindProductSkuArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindProductSkuArgs pageInfo
+         * @property {number|Long|null} [productId] FindProductSkuArgs productId
+         */
+
+        /**
+         * Constructs a new FindProductSkuArgs.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindProductSkuArgs.
+         * @implements IFindProductSkuArgs
+         * @constructor
+         * @param {pbErpProduct.IFindProductSkuArgs=} [properties] Properties to set
+         */
+        function FindProductSkuArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductSkuArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @instance
+         */
+        FindProductSkuArgs.prototype.pageInfo = null;
+
+        /**
+         * FindProductSkuArgs productId.
+         * @member {number|Long} productId
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @instance
+         */
+        FindProductSkuArgs.prototype.productId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindProductSkuArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {pbErpProduct.IFindProductSkuArgs=} [properties] Properties to set
+         * @returns {pbErpProduct.FindProductSkuArgs} FindProductSkuArgs instance
+         */
+        FindProductSkuArgs.create = function create(properties) {
+            return new FindProductSkuArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductSkuArgs message. Does not implicitly {@link pbErpProduct.FindProductSkuArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {pbErpProduct.IFindProductSkuArgs} message FindProductSkuArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductSkuArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.productId != null && Object.hasOwnProperty.call(message, "productId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.productId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductSkuArgs message, length delimited. Does not implicitly {@link pbErpProduct.FindProductSkuArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {pbErpProduct.IFindProductSkuArgs} message FindProductSkuArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductSkuArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductSkuArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindProductSkuArgs} FindProductSkuArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductSkuArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindProductSkuArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.productId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductSkuArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindProductSkuArgs} FindProductSkuArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductSkuArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductSkuArgs message.
+         * @function verify
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductSkuArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (!$util.isInteger(message.productId) && !(message.productId && $util.isInteger(message.productId.low) && $util.isInteger(message.productId.high)))
+                    return "productId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductSkuArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindProductSkuArgs} FindProductSkuArgs
+         */
+        FindProductSkuArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindProductSkuArgs)
+                return object;
+            var message = new $root.pbErpProduct.FindProductSkuArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpProduct.FindProductSkuArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.productId != null)
+                if ($util.Long)
+                    (message.productId = $util.Long.fromValue(object.productId)).unsigned = false;
+                else if (typeof object.productId === "string")
+                    message.productId = parseInt(object.productId, 10);
+                else if (typeof object.productId === "number")
+                    message.productId = object.productId;
+                else if (typeof object.productId === "object")
+                    message.productId = new $util.LongBits(object.productId.low >>> 0, object.productId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductSkuArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {pbErpProduct.FindProductSkuArgs} message FindProductSkuArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductSkuArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.productId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.productId = options.longs === String ? "0" : 0;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (typeof message.productId === "number")
+                    object.productId = options.longs === String ? String(message.productId) : message.productId;
+                else
+                    object.productId = options.longs === String ? $util.Long.prototype.toString.call(message.productId) : options.longs === Number ? new $util.LongBits(message.productId.low >>> 0, message.productId.high >>> 0).toNumber() : message.productId;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductSkuArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductSkuArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductSkuArgs
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindProductSkuArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductSkuArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindProductSkuArgs";
+        };
+
+        return FindProductSkuArgs;
+    })();
+
+    pbErpProduct.FindProductSkuReply = (function() {
+
+        /**
+         * Properties of a FindProductSkuReply.
+         * @memberof pbErpProduct
+         * @interface IFindProductSkuReply
+         * @property {pbcommon.EnumCode|null} [code] FindProductSkuReply code
+         * @property {string|null} [msg] FindProductSkuReply msg
+         * @property {pbErpProduct.IProductSku|null} [data] FindProductSkuReply data
+         * @property {Array.<pbErpProduct.IProductSku>|null} [list] FindProductSkuReply list
+         * @property {number|Long|null} [total] FindProductSkuReply total
+         */
+
+        /**
+         * Constructs a new FindProductSkuReply.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindProductSkuReply.
+         * @implements IFindProductSkuReply
+         * @constructor
+         * @param {pbErpProduct.IFindProductSkuReply=} [properties] Properties to set
+         */
+        function FindProductSkuReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductSkuReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         */
+        FindProductSkuReply.prototype.code = 0;
+
+        /**
+         * FindProductSkuReply msg.
+         * @member {string} msg
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         */
+        FindProductSkuReply.prototype.msg = "";
+
+        /**
+         * FindProductSkuReply data.
+         * @member {pbErpProduct.IProductSku|null|undefined} data
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         */
+        FindProductSkuReply.prototype.data = null;
+
+        /**
+         * FindProductSkuReply list.
+         * @member {Array.<pbErpProduct.IProductSku>} list
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         */
+        FindProductSkuReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindProductSkuReply total.
+         * @member {number|Long} total
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         */
+        FindProductSkuReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindProductSkuReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {pbErpProduct.IFindProductSkuReply=} [properties] Properties to set
+         * @returns {pbErpProduct.FindProductSkuReply} FindProductSkuReply instance
+         */
+        FindProductSkuReply.create = function create(properties) {
+            return new FindProductSkuReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductSkuReply message. Does not implicitly {@link pbErpProduct.FindProductSkuReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {pbErpProduct.IFindProductSkuReply} message FindProductSkuReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductSkuReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpProduct.ProductSku.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpProduct.ProductSku.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductSkuReply message, length delimited. Does not implicitly {@link pbErpProduct.FindProductSkuReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {pbErpProduct.IFindProductSkuReply} message FindProductSkuReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductSkuReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductSkuReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindProductSkuReply} FindProductSkuReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductSkuReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindProductSkuReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbErpProduct.ProductSku.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpProduct.ProductSku.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductSkuReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindProductSkuReply} FindProductSkuReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductSkuReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductSkuReply message.
+         * @function verify
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductSkuReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpProduct.ProductSku.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpProduct.ProductSku.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductSkuReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindProductSkuReply} FindProductSkuReply
+         */
+        FindProductSkuReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindProductSkuReply)
+                return object;
+            var message = new $root.pbErpProduct.FindProductSkuReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpProduct.FindProductSkuReply.data: object expected");
+                message.data = $root.pbErpProduct.ProductSku.fromObject(object.data);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpProduct.FindProductSkuReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpProduct.FindProductSkuReply.list: object expected");
+                    message.list[i] = $root.pbErpProduct.ProductSku.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductSkuReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {pbErpProduct.FindProductSkuReply} message FindProductSkuReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductSkuReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpProduct.ProductSku.toObject(message.data, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpProduct.ProductSku.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductSkuReply to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductSkuReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductSkuReply
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindProductSkuReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductSkuReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindProductSkuReply";
+        };
+
+        return FindProductSkuReply;
     })();
 
     return pbErpProduct;
