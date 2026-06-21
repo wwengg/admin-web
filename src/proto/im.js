@@ -7363,6 +7363,7 @@ $root.pbsocket = (function() {
      * @property {number} V3MsgS2C=2022 V3MsgS2C value
      * @property {number} V3SessionS2C=2023 V3SessionS2C value
      * @property {number} V3StreamMsgS2C=2024 V3StreamMsgS2C value
+     * @property {number} V3StreamMsgC2S=2026 V3StreamMsgC2S value
      * @property {number} BattleEnterRoomC2S2C=3001 BattleEnterRoomC2S2C value
      * @property {number} BattleExitRoomC2S2C=3002 BattleExitRoomC2S2C value
      * @property {number} BattleAssistC2S=3003 BattleAssistC2S value
@@ -7401,6 +7402,7 @@ $root.pbsocket = (function() {
         values[valuesById[2022] = "V3MsgS2C"] = 2022;
         values[valuesById[2023] = "V3SessionS2C"] = 2023;
         values[valuesById[2024] = "V3StreamMsgS2C"] = 2024;
+        values[valuesById[2026] = "V3StreamMsgC2S"] = 2026;
         values[valuesById[3001] = "BattleEnterRoomC2S2C"] = 3001;
         values[valuesById[3002] = "BattleExitRoomC2S2C"] = 3002;
         values[valuesById[3003] = "BattleAssistC2S"] = 3003;
