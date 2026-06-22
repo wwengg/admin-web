@@ -129,7 +129,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="Detail" prop="detail">
-          <el-input v-model="temp.detail" />
+          <el-input v-model="temp.detail" type="textarea" :rows="5" placeholder="请输入更新内容（支持换行）" />
         </el-form-item>
         <el-form-item label="Url" prop="url">
           <el-input v-model="temp.url" />
