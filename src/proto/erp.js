@@ -34347,6 +34347,7 @@ $root.pbErpPrintTemplate = (function() {
          * @property {number|null} [marginLeft] PrintTemplateModel marginLeft
          * @property {number|null} [marginRight] PrintTemplateModel marginRight
          * @property {string|null} [components] PrintTemplateModel components
+         * @property {string|null} [shareId] PrintTemplateModel shareId
          */
 
         /**
@@ -34485,6 +34486,14 @@ $root.pbErpPrintTemplate = (function() {
         PrintTemplateModel.prototype.components = "";
 
         /**
+         * PrintTemplateModel shareId.
+         * @member {string} shareId
+         * @memberof pbErpPrintTemplate.PrintTemplateModel
+         * @instance
+         */
+        PrintTemplateModel.prototype.shareId = "";
+
+        /**
          * Creates a new PrintTemplateModel instance using the specified properties.
          * @function create
          * @memberof pbErpPrintTemplate.PrintTemplateModel
@@ -34538,6 +34547,8 @@ $root.pbErpPrintTemplate = (function() {
                 writer.uint32(/* id 14, wireType 1 =*/113).double(message.marginRight);
             if (message.components != null && Object.hasOwnProperty.call(message, "components"))
                 writer.uint32(/* id 15, wireType 2 =*/122).string(message.components);
+            if (message.shareId != null && Object.hasOwnProperty.call(message, "shareId"))
+                writer.uint32(/* id 16, wireType 2 =*/130).string(message.shareId);
             return writer;
         };
 
@@ -34634,6 +34645,10 @@ $root.pbErpPrintTemplate = (function() {
                         message.components = reader.string();
                         break;
                     }
+                case 16: {
+                        message.shareId = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -34714,6 +34729,9 @@ $root.pbErpPrintTemplate = (function() {
             if (message.components != null && message.hasOwnProperty("components"))
                 if (!$util.isString(message.components))
                     return "components: string expected";
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                if (!$util.isString(message.shareId))
+                    return "shareId: string expected";
             return null;
         };
 
@@ -34766,6 +34784,8 @@ $root.pbErpPrintTemplate = (function() {
                 message.marginRight = Number(object.marginRight);
             if (object.components != null)
                 message.components = String(object.components);
+            if (object.shareId != null)
+                message.shareId = String(object.shareId);
             return message;
         };
 
@@ -34802,6 +34822,7 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginLeft = 0;
                 object.marginRight = 0;
                 object.components = "";
+                object.shareId = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -34836,6 +34857,8 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginRight = options.json && !isFinite(message.marginRight) ? String(message.marginRight) : message.marginRight;
             if (message.components != null && message.hasOwnProperty("components"))
                 object.components = message.components;
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                object.shareId = message.shareId;
             return object;
         };
 
@@ -35681,6 +35704,7 @@ $root.pbErpPrintTemplate = (function() {
          * @property {number|null} [marginLeft] CreatePrintTemplateArgs marginLeft
          * @property {number|null} [marginRight] CreatePrintTemplateArgs marginRight
          * @property {string|null} [components] CreatePrintTemplateArgs components
+         * @property {string|null} [shareId] CreatePrintTemplateArgs shareId
          */
 
         /**
@@ -35795,6 +35819,14 @@ $root.pbErpPrintTemplate = (function() {
         CreatePrintTemplateArgs.prototype.components = "";
 
         /**
+         * CreatePrintTemplateArgs shareId.
+         * @member {string} shareId
+         * @memberof pbErpPrintTemplate.CreatePrintTemplateArgs
+         * @instance
+         */
+        CreatePrintTemplateArgs.prototype.shareId = "";
+
+        /**
          * Creates a new CreatePrintTemplateArgs instance using the specified properties.
          * @function create
          * @memberof pbErpPrintTemplate.CreatePrintTemplateArgs
@@ -35842,6 +35874,8 @@ $root.pbErpPrintTemplate = (function() {
                 writer.uint32(/* id 11, wireType 1 =*/89).double(message.marginRight);
             if (message.components != null && Object.hasOwnProperty.call(message, "components"))
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.components);
+            if (message.shareId != null && Object.hasOwnProperty.call(message, "shareId"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.shareId);
             return writer;
         };
 
@@ -35926,6 +35960,10 @@ $root.pbErpPrintTemplate = (function() {
                         message.components = reader.string();
                         break;
                     }
+                case 13: {
+                        message.shareId = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -35997,6 +36035,9 @@ $root.pbErpPrintTemplate = (function() {
             if (message.components != null && message.hasOwnProperty("components"))
                 if (!$util.isString(message.components))
                     return "components: string expected";
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                if (!$util.isString(message.shareId))
+                    return "shareId: string expected";
             return null;
         };
 
@@ -36036,6 +36077,8 @@ $root.pbErpPrintTemplate = (function() {
                 message.marginRight = Number(object.marginRight);
             if (object.components != null)
                 message.components = String(object.components);
+            if (object.shareId != null)
+                message.shareId = String(object.shareId);
             return message;
         };
 
@@ -36065,6 +36108,7 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginLeft = 0;
                 object.marginRight = 0;
                 object.components = "";
+                object.shareId = "";
             }
             if (message.name != null && message.hasOwnProperty("name"))
                 object.name = message.name;
@@ -36090,6 +36134,8 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginRight = options.json && !isFinite(message.marginRight) ? String(message.marginRight) : message.marginRight;
             if (message.components != null && message.hasOwnProperty("components"))
                 object.components = message.components;
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                object.shareId = message.shareId;
             return object;
         };
 
@@ -36141,6 +36187,7 @@ $root.pbErpPrintTemplate = (function() {
          * @property {number|null} [marginLeft] UpdatePrintTemplateArgs marginLeft
          * @property {number|null} [marginRight] UpdatePrintTemplateArgs marginRight
          * @property {string|null} [components] UpdatePrintTemplateArgs components
+         * @property {string|null} [shareId] UpdatePrintTemplateArgs shareId
          */
 
         /**
@@ -36263,6 +36310,14 @@ $root.pbErpPrintTemplate = (function() {
         UpdatePrintTemplateArgs.prototype.components = "";
 
         /**
+         * UpdatePrintTemplateArgs shareId.
+         * @member {string} shareId
+         * @memberof pbErpPrintTemplate.UpdatePrintTemplateArgs
+         * @instance
+         */
+        UpdatePrintTemplateArgs.prototype.shareId = "";
+
+        /**
          * Creates a new UpdatePrintTemplateArgs instance using the specified properties.
          * @function create
          * @memberof pbErpPrintTemplate.UpdatePrintTemplateArgs
@@ -36312,6 +36367,8 @@ $root.pbErpPrintTemplate = (function() {
                 writer.uint32(/* id 12, wireType 1 =*/97).double(message.marginRight);
             if (message.components != null && Object.hasOwnProperty.call(message, "components"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.components);
+            if (message.shareId != null && Object.hasOwnProperty.call(message, "shareId"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.shareId);
             return writer;
         };
 
@@ -36400,6 +36457,10 @@ $root.pbErpPrintTemplate = (function() {
                         message.components = reader.string();
                         break;
                     }
+                case 14: {
+                        message.shareId = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -36474,6 +36535,9 @@ $root.pbErpPrintTemplate = (function() {
             if (message.components != null && message.hasOwnProperty("components"))
                 if (!$util.isString(message.components))
                     return "components: string expected";
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                if (!$util.isString(message.shareId))
+                    return "shareId: string expected";
             return null;
         };
 
@@ -36522,6 +36586,8 @@ $root.pbErpPrintTemplate = (function() {
                 message.marginRight = Number(object.marginRight);
             if (object.components != null)
                 message.components = String(object.components);
+            if (object.shareId != null)
+                message.shareId = String(object.shareId);
             return message;
         };
 
@@ -36556,6 +36622,7 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginLeft = 0;
                 object.marginRight = 0;
                 object.components = "";
+                object.shareId = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -36586,6 +36653,8 @@ $root.pbErpPrintTemplate = (function() {
                 object.marginRight = options.json && !isFinite(message.marginRight) ? String(message.marginRight) : message.marginRight;
             if (message.components != null && message.hasOwnProperty("components"))
                 object.components = message.components;
+            if (message.shareId != null && message.hasOwnProperty("shareId"))
+                object.shareId = message.shareId;
             return object;
         };
 
