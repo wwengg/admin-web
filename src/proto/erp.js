@@ -2071,12 +2071,14 @@ $root.pbErpCommon = (function() {
      * @property {number} MOVEMENT_UNKNOWN=0 MOVEMENT_UNKNOWN value
      * @property {number} MOVEMENT_IN=1 MOVEMENT_IN value
      * @property {number} MOVEMENT_OUT=2 MOVEMENT_OUT value
+     * @property {number} MOVEMENT_TRANSFER=3 MOVEMENT_TRANSFER value
      */
     pbErpCommon.MovementType = (function() {
         var valuesById = {}, values = Object.create(valuesById);
         values[valuesById[0] = "MOVEMENT_UNKNOWN"] = 0;
         values[valuesById[1] = "MOVEMENT_IN"] = 1;
         values[valuesById[2] = "MOVEMENT_OUT"] = 2;
+        values[valuesById[3] = "MOVEMENT_TRANSFER"] = 3;
         return values;
     })();
 
@@ -2721,6 +2723,9 @@ $root.pbErpInventory = (function() {
          * @property {string|null} [refNo] StockMovementModel refNo
          * @property {string|null} [operator] StockMovementModel operator
          * @property {string|null} [remark] StockMovementModel remark
+         * @property {number|Long|null} [locationId] StockMovementModel locationId
+         * @property {number|Long|null} [toLocationId] StockMovementModel toLocationId
+         * @property {string|null} [locationCode] StockMovementModel locationCode
          */
 
         /**
@@ -2819,6 +2824,30 @@ $root.pbErpInventory = (function() {
         StockMovementModel.prototype.remark = "";
 
         /**
+         * StockMovementModel locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * StockMovementModel toLocationId.
+         * @member {number|Long} toLocationId
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.toLocationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * StockMovementModel locationCode.
+         * @member {string} locationCode
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.locationCode = "";
+
+        /**
          * Creates a new StockMovementModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.StockMovementModel
@@ -2862,6 +2891,12 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 9, wireType 2 =*/74).string(message.operator);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 10, wireType 2 =*/82).string(message.remark);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int64(message.locationId);
+            if (message.toLocationId != null && Object.hasOwnProperty.call(message, "toLocationId"))
+                writer.uint32(/* id 12, wireType 0 =*/96).int64(message.toLocationId);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.locationCode);
             return writer;
         };
 
@@ -2938,6 +2973,18 @@ $root.pbErpInventory = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 11: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 12: {
+                        message.toLocationId = reader.int64();
+                        break;
+                    }
+                case 13: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -2995,6 +3042,7 @@ $root.pbErpInventory = (function() {
                 case 0:
                 case 1:
                 case 2:
+                case 3:
                     break;
                 }
             if (message.quantity != null && message.hasOwnProperty("quantity"))
@@ -3009,6 +3057,15 @@ $root.pbErpInventory = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.toLocationId != null && message.hasOwnProperty("toLocationId"))
+                if (!$util.isInteger(message.toLocationId) && !(message.toLocationId && $util.isInteger(message.toLocationId.low) && $util.isInteger(message.toLocationId.high)))
+                    return "toLocationId: integer|Long expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
             return null;
         };
 
@@ -3060,6 +3117,10 @@ $root.pbErpInventory = (function() {
             case 2:
                 message.type = 2;
                 break;
+            case "MOVEMENT_TRANSFER":
+            case 3:
+                message.type = 3;
+                break;
             }
             if (object.quantity != null)
                 if ($util.Long)
@@ -3076,6 +3137,26 @@ $root.pbErpInventory = (function() {
                 message.operator = String(object.operator);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.toLocationId != null)
+                if ($util.Long)
+                    (message.toLocationId = $util.Long.fromValue(object.toLocationId)).unsigned = false;
+                else if (typeof object.toLocationId === "string")
+                    message.toLocationId = parseInt(object.toLocationId, 10);
+                else if (typeof object.toLocationId === "number")
+                    message.toLocationId = object.toLocationId;
+                else if (typeof object.toLocationId === "object")
+                    message.toLocationId = new $util.LongBits(object.toLocationId.low >>> 0, object.toLocationId.high >>> 0).toNumber();
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
             return message;
         };
 
@@ -3111,6 +3192,17 @@ $root.pbErpInventory = (function() {
                 object.refNo = "";
                 object.operator = "";
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.toLocationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.toLocationId = options.longs === String ? "0" : 0;
+                object.locationCode = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -3138,6 +3230,18 @@ $root.pbErpInventory = (function() {
                 object.operator = message.operator;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.toLocationId != null && message.hasOwnProperty("toLocationId"))
+                if (typeof message.toLocationId === "number")
+                    object.toLocationId = options.longs === String ? String(message.toLocationId) : message.toLocationId;
+                else
+                    object.toLocationId = options.longs === String ? $util.Long.prototype.toString.call(message.toLocationId) : options.longs === Number ? new $util.LongBits(message.toLocationId.low >>> 0, message.toLocationId.high >>> 0).toNumber() : message.toLocationId;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
             return object;
         };
 
@@ -3189,6 +3293,7 @@ $root.pbErpInventory = (function() {
          * @property {number|null} [itemTypes] LocationModel itemTypes
          * @property {pbErpCommon.LocationStatus|null} [status] LocationModel status
          * @property {string|null} [remark] LocationModel remark
+         * @property {string|null} [code] LocationModel code
          */
 
         /**
@@ -3311,6 +3416,14 @@ $root.pbErpInventory = (function() {
         LocationModel.prototype.remark = "";
 
         /**
+         * LocationModel code.
+         * @member {string} code
+         * @memberof pbErpInventory.LocationModel
+         * @instance
+         */
+        LocationModel.prototype.code = "";
+
+        /**
          * Creates a new LocationModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.LocationModel
@@ -3360,6 +3473,8 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 12, wireType 0 =*/96).int32(message.status);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.remark);
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.code);
             return writer;
         };
 
@@ -3448,6 +3563,10 @@ $root.pbErpInventory = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 14: {
+                        message.code = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -3530,6 +3649,9 @@ $root.pbErpInventory = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                if (!$util.isString(message.code))
+                    return "code: string expected";
             return null;
         };
 
@@ -3618,6 +3740,8 @@ $root.pbErpInventory = (function() {
             }
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.code != null)
+                message.code = String(object.code);
             return message;
         };
 
@@ -3660,6 +3784,7 @@ $root.pbErpInventory = (function() {
                 object.itemTypes = 0;
                 object.status = options.enums === String ? "LOCATION_UNKNOWN" : 0;
                 object.remark = "";
+                object.code = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -3696,6 +3821,8 @@ $root.pbErpInventory = (function() {
                 object.status = options.enums === String ? $root.pbErpCommon.LocationStatus[message.status] === undefined ? message.status : $root.pbErpCommon.LocationStatus[message.status] : message.status;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = message.code;
             return object;
         };
 
@@ -4911,6 +5038,7 @@ $root.pbErpInventory = (function() {
          * @property {Array.<pbErpCommon.MovementType>|null} [types] FindStockMovementArgs types
          * @property {string|null} [startDate] FindStockMovementArgs startDate
          * @property {string|null} [endDate] FindStockMovementArgs endDate
+         * @property {number|Long|null} [locationId] FindStockMovementArgs locationId
          */
 
         /**
@@ -4978,6 +5106,14 @@ $root.pbErpInventory = (function() {
         FindStockMovementArgs.prototype.endDate = "";
 
         /**
+         * FindStockMovementArgs locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.FindStockMovementArgs
+         * @instance
+         */
+        FindStockMovementArgs.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new FindStockMovementArgs instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.FindStockMovementArgs
@@ -5017,6 +5153,8 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.startDate);
             if (message.endDate != null && Object.hasOwnProperty.call(message, "endDate"))
                 writer.uint32(/* id 6, wireType 2 =*/50).string(message.endDate);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int64(message.locationId);
             return writer;
         };
 
@@ -5084,6 +5222,10 @@ $root.pbErpInventory = (function() {
                         message.endDate = reader.string();
                         break;
                     }
+                case 7: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -5142,6 +5284,7 @@ $root.pbErpInventory = (function() {
                     case 0:
                     case 1:
                     case 2:
+                    case 3:
                         break;
                     }
             }
@@ -5151,6 +5294,9 @@ $root.pbErpInventory = (function() {
             if (message.endDate != null && message.hasOwnProperty("endDate"))
                 if (!$util.isString(message.endDate))
                     return "endDate: string expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
             return null;
         };
 
@@ -5201,12 +5347,25 @@ $root.pbErpInventory = (function() {
                     case 2:
                         message.types[i] = 2;
                         break;
+                    case "MOVEMENT_TRANSFER":
+                    case 3:
+                        message.types[i] = 3;
+                        break;
                     }
             }
             if (object.startDate != null)
                 message.startDate = String(object.startDate);
             if (object.endDate != null)
                 message.endDate = String(object.endDate);
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
             return message;
         };
 
@@ -5231,6 +5390,11 @@ $root.pbErpInventory = (function() {
                 object.keyword = "";
                 object.startDate = "";
                 object.endDate = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
             }
             if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
                 object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
@@ -5247,6 +5411,11 @@ $root.pbErpInventory = (function() {
                 object.startDate = message.startDate;
             if (message.endDate != null && message.hasOwnProperty("endDate"))
                 object.endDate = message.endDate;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
             return object;
         };
 
@@ -8199,6 +8368,8 @@ $root.pbErpInventory = (function() {
          * @property {number|Long|null} [quantity] InboundArgs quantity
          * @property {string|null} [refNo] InboundArgs refNo
          * @property {string|null} [remark] InboundArgs remark
+         * @property {number|Long|null} [locationId] InboundArgs locationId
+         * @property {string|null} [locationCode] InboundArgs locationCode
          */
 
         /**
@@ -8249,6 +8420,22 @@ $root.pbErpInventory = (function() {
         InboundArgs.prototype.remark = "";
 
         /**
+         * InboundArgs locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.InboundArgs
+         * @instance
+         */
+        InboundArgs.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * InboundArgs locationCode.
+         * @member {string} locationCode
+         * @memberof pbErpInventory.InboundArgs
+         * @instance
+         */
+        InboundArgs.prototype.locationCode = "";
+
+        /**
          * Creates a new InboundArgs instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.InboundArgs
@@ -8280,6 +8467,10 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.refNo);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 4, wireType 2 =*/34).string(message.remark);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.locationId);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.locationCode);
             return writer;
         };
 
@@ -8332,6 +8523,14 @@ $root.pbErpInventory = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 5: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -8379,6 +8578,12 @@ $root.pbErpInventory = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
             return null;
         };
 
@@ -8409,6 +8614,17 @@ $root.pbErpInventory = (function() {
                 message.refNo = String(object.refNo);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
             return message;
         };
 
@@ -8434,6 +8650,12 @@ $root.pbErpInventory = (function() {
                     object.quantity = options.longs === String ? "0" : 0;
                 object.refNo = "";
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                object.locationCode = "";
             }
             if (message.productCode != null && message.hasOwnProperty("productCode"))
                 object.productCode = message.productCode;
@@ -8446,6 +8668,13 @@ $root.pbErpInventory = (function() {
                 object.refNo = message.refNo;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
             return object;
         };
 
@@ -8488,6 +8717,8 @@ $root.pbErpInventory = (function() {
          * @property {number|Long|null} [quantity] OutboundArgs quantity
          * @property {string|null} [refNo] OutboundArgs refNo
          * @property {string|null} [remark] OutboundArgs remark
+         * @property {number|Long|null} [locationId] OutboundArgs locationId
+         * @property {string|null} [locationCode] OutboundArgs locationCode
          */
 
         /**
@@ -8538,6 +8769,22 @@ $root.pbErpInventory = (function() {
         OutboundArgs.prototype.remark = "";
 
         /**
+         * OutboundArgs locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.OutboundArgs
+         * @instance
+         */
+        OutboundArgs.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * OutboundArgs locationCode.
+         * @member {string} locationCode
+         * @memberof pbErpInventory.OutboundArgs
+         * @instance
+         */
+        OutboundArgs.prototype.locationCode = "";
+
+        /**
          * Creates a new OutboundArgs instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.OutboundArgs
@@ -8569,6 +8816,10 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.refNo);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 4, wireType 2 =*/34).string(message.remark);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.locationId);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.locationCode);
             return writer;
         };
 
@@ -8621,6 +8872,14 @@ $root.pbErpInventory = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 5: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -8668,6 +8927,12 @@ $root.pbErpInventory = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
             return null;
         };
 
@@ -8698,6 +8963,17 @@ $root.pbErpInventory = (function() {
                 message.refNo = String(object.refNo);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
             return message;
         };
 
@@ -8723,6 +8999,12 @@ $root.pbErpInventory = (function() {
                     object.quantity = options.longs === String ? "0" : 0;
                 object.refNo = "";
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                object.locationCode = "";
             }
             if (message.productCode != null && message.hasOwnProperty("productCode"))
                 object.productCode = message.productCode;
@@ -8735,6 +9017,13 @@ $root.pbErpInventory = (function() {
                 object.refNo = message.refNo;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
             return object;
         };
 
@@ -8765,6 +9054,1665 @@ $root.pbErpInventory = (function() {
         };
 
         return OutboundArgs;
+    })();
+
+    pbErpInventory.TransferArgs = (function() {
+
+        /**
+         * Properties of a TransferArgs.
+         * @memberof pbErpInventory
+         * @interface ITransferArgs
+         * @property {string|null} [productCode] TransferArgs productCode
+         * @property {number|Long|null} [quantity] TransferArgs quantity
+         * @property {number|Long|null} [fromLocationId] TransferArgs fromLocationId
+         * @property {number|Long|null} [toLocationId] TransferArgs toLocationId
+         * @property {string|null} [refNo] TransferArgs refNo
+         * @property {string|null} [remark] TransferArgs remark
+         * @property {string|null} [operator] TransferArgs operator
+         */
+
+        /**
+         * Constructs a new TransferArgs.
+         * @memberof pbErpInventory
+         * @classdesc Represents a TransferArgs.
+         * @implements ITransferArgs
+         * @constructor
+         * @param {pbErpInventory.ITransferArgs=} [properties] Properties to set
+         */
+        function TransferArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * TransferArgs productCode.
+         * @member {string} productCode
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.productCode = "";
+
+        /**
+         * TransferArgs quantity.
+         * @member {number|Long} quantity
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.quantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * TransferArgs fromLocationId.
+         * @member {number|Long} fromLocationId
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.fromLocationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * TransferArgs toLocationId.
+         * @member {number|Long} toLocationId
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.toLocationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * TransferArgs refNo.
+         * @member {string} refNo
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.refNo = "";
+
+        /**
+         * TransferArgs remark.
+         * @member {string} remark
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.remark = "";
+
+        /**
+         * TransferArgs operator.
+         * @member {string} operator
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         */
+        TransferArgs.prototype.operator = "";
+
+        /**
+         * Creates a new TransferArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {pbErpInventory.ITransferArgs=} [properties] Properties to set
+         * @returns {pbErpInventory.TransferArgs} TransferArgs instance
+         */
+        TransferArgs.create = function create(properties) {
+            return new TransferArgs(properties);
+        };
+
+        /**
+         * Encodes the specified TransferArgs message. Does not implicitly {@link pbErpInventory.TransferArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {pbErpInventory.ITransferArgs} message TransferArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransferArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.productCode);
+            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.quantity);
+            if (message.fromLocationId != null && Object.hasOwnProperty.call(message, "fromLocationId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.fromLocationId);
+            if (message.toLocationId != null && Object.hasOwnProperty.call(message, "toLocationId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.toLocationId);
+            if (message.refNo != null && Object.hasOwnProperty.call(message, "refNo"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.refNo);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.remark);
+            if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.operator);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TransferArgs message, length delimited. Does not implicitly {@link pbErpInventory.TransferArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {pbErpInventory.ITransferArgs} message TransferArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransferArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a TransferArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.TransferArgs} TransferArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransferArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.TransferArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.quantity = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.fromLocationId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.toLocationId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.refNo = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.operator = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a TransferArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.TransferArgs} TransferArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransferArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a TransferArgs message.
+         * @function verify
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TransferArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (!$util.isInteger(message.quantity) && !(message.quantity && $util.isInteger(message.quantity.low) && $util.isInteger(message.quantity.high)))
+                    return "quantity: integer|Long expected";
+            if (message.fromLocationId != null && message.hasOwnProperty("fromLocationId"))
+                if (!$util.isInteger(message.fromLocationId) && !(message.fromLocationId && $util.isInteger(message.fromLocationId.low) && $util.isInteger(message.fromLocationId.high)))
+                    return "fromLocationId: integer|Long expected";
+            if (message.toLocationId != null && message.hasOwnProperty("toLocationId"))
+                if (!$util.isInteger(message.toLocationId) && !(message.toLocationId && $util.isInteger(message.toLocationId.low) && $util.isInteger(message.toLocationId.high)))
+                    return "toLocationId: integer|Long expected";
+            if (message.refNo != null && message.hasOwnProperty("refNo"))
+                if (!$util.isString(message.refNo))
+                    return "refNo: string expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                if (!$util.isString(message.operator))
+                    return "operator: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a TransferArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.TransferArgs} TransferArgs
+         */
+        TransferArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.TransferArgs)
+                return object;
+            var message = new $root.pbErpInventory.TransferArgs();
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            if (object.quantity != null)
+                if ($util.Long)
+                    (message.quantity = $util.Long.fromValue(object.quantity)).unsigned = false;
+                else if (typeof object.quantity === "string")
+                    message.quantity = parseInt(object.quantity, 10);
+                else if (typeof object.quantity === "number")
+                    message.quantity = object.quantity;
+                else if (typeof object.quantity === "object")
+                    message.quantity = new $util.LongBits(object.quantity.low >>> 0, object.quantity.high >>> 0).toNumber();
+            if (object.fromLocationId != null)
+                if ($util.Long)
+                    (message.fromLocationId = $util.Long.fromValue(object.fromLocationId)).unsigned = false;
+                else if (typeof object.fromLocationId === "string")
+                    message.fromLocationId = parseInt(object.fromLocationId, 10);
+                else if (typeof object.fromLocationId === "number")
+                    message.fromLocationId = object.fromLocationId;
+                else if (typeof object.fromLocationId === "object")
+                    message.fromLocationId = new $util.LongBits(object.fromLocationId.low >>> 0, object.fromLocationId.high >>> 0).toNumber();
+            if (object.toLocationId != null)
+                if ($util.Long)
+                    (message.toLocationId = $util.Long.fromValue(object.toLocationId)).unsigned = false;
+                else if (typeof object.toLocationId === "string")
+                    message.toLocationId = parseInt(object.toLocationId, 10);
+                else if (typeof object.toLocationId === "number")
+                    message.toLocationId = object.toLocationId;
+                else if (typeof object.toLocationId === "object")
+                    message.toLocationId = new $util.LongBits(object.toLocationId.low >>> 0, object.toLocationId.high >>> 0).toNumber();
+            if (object.refNo != null)
+                message.refNo = String(object.refNo);
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            if (object.operator != null)
+                message.operator = String(object.operator);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TransferArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {pbErpInventory.TransferArgs} message TransferArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TransferArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.productCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.quantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.quantity = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.fromLocationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.fromLocationId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.toLocationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.toLocationId = options.longs === String ? "0" : 0;
+                object.refNo = "";
+                object.remark = "";
+                object.operator = "";
+            }
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (typeof message.quantity === "number")
+                    object.quantity = options.longs === String ? String(message.quantity) : message.quantity;
+                else
+                    object.quantity = options.longs === String ? $util.Long.prototype.toString.call(message.quantity) : options.longs === Number ? new $util.LongBits(message.quantity.low >>> 0, message.quantity.high >>> 0).toNumber() : message.quantity;
+            if (message.fromLocationId != null && message.hasOwnProperty("fromLocationId"))
+                if (typeof message.fromLocationId === "number")
+                    object.fromLocationId = options.longs === String ? String(message.fromLocationId) : message.fromLocationId;
+                else
+                    object.fromLocationId = options.longs === String ? $util.Long.prototype.toString.call(message.fromLocationId) : options.longs === Number ? new $util.LongBits(message.fromLocationId.low >>> 0, message.fromLocationId.high >>> 0).toNumber() : message.fromLocationId;
+            if (message.toLocationId != null && message.hasOwnProperty("toLocationId"))
+                if (typeof message.toLocationId === "number")
+                    object.toLocationId = options.longs === String ? String(message.toLocationId) : message.toLocationId;
+                else
+                    object.toLocationId = options.longs === String ? $util.Long.prototype.toString.call(message.toLocationId) : options.longs === Number ? new $util.LongBits(message.toLocationId.low >>> 0, message.toLocationId.high >>> 0).toNumber() : message.toLocationId;
+            if (message.refNo != null && message.hasOwnProperty("refNo"))
+                object.refNo = message.refNo;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                object.operator = message.operator;
+            return object;
+        };
+
+        /**
+         * Converts this TransferArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.TransferArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TransferArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for TransferArgs
+         * @function getTypeUrl
+         * @memberof pbErpInventory.TransferArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        TransferArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.TransferArgs";
+        };
+
+        return TransferArgs;
+    })();
+
+    pbErpInventory.FindInventoryByLocationArgs = (function() {
+
+        /**
+         * Properties of a FindInventoryByLocationArgs.
+         * @memberof pbErpInventory
+         * @interface IFindInventoryByLocationArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindInventoryByLocationArgs pageInfo
+         * @property {number|Long|null} [locationId] FindInventoryByLocationArgs locationId
+         * @property {string|null} [productCode] FindInventoryByLocationArgs productCode
+         * @property {string|null} [keyword] FindInventoryByLocationArgs keyword
+         */
+
+        /**
+         * Constructs a new FindInventoryByLocationArgs.
+         * @memberof pbErpInventory
+         * @classdesc Represents a FindInventoryByLocationArgs.
+         * @implements IFindInventoryByLocationArgs
+         * @constructor
+         * @param {pbErpInventory.IFindInventoryByLocationArgs=} [properties] Properties to set
+         */
+        function FindInventoryByLocationArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindInventoryByLocationArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @instance
+         */
+        FindInventoryByLocationArgs.prototype.pageInfo = null;
+
+        /**
+         * FindInventoryByLocationArgs locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @instance
+         */
+        FindInventoryByLocationArgs.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindInventoryByLocationArgs productCode.
+         * @member {string} productCode
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @instance
+         */
+        FindInventoryByLocationArgs.prototype.productCode = "";
+
+        /**
+         * FindInventoryByLocationArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @instance
+         */
+        FindInventoryByLocationArgs.prototype.keyword = "";
+
+        /**
+         * Creates a new FindInventoryByLocationArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationArgs=} [properties] Properties to set
+         * @returns {pbErpInventory.FindInventoryByLocationArgs} FindInventoryByLocationArgs instance
+         */
+        FindInventoryByLocationArgs.create = function create(properties) {
+            return new FindInventoryByLocationArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindInventoryByLocationArgs message. Does not implicitly {@link pbErpInventory.FindInventoryByLocationArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationArgs} message FindInventoryByLocationArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryByLocationArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.locationId);
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.productCode);
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.keyword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindInventoryByLocationArgs message, length delimited. Does not implicitly {@link pbErpInventory.FindInventoryByLocationArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationArgs} message FindInventoryByLocationArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryByLocationArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindInventoryByLocationArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.FindInventoryByLocationArgs} FindInventoryByLocationArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryByLocationArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.FindInventoryByLocationArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindInventoryByLocationArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.FindInventoryByLocationArgs} FindInventoryByLocationArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryByLocationArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindInventoryByLocationArgs message.
+         * @function verify
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindInventoryByLocationArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindInventoryByLocationArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.FindInventoryByLocationArgs} FindInventoryByLocationArgs
+         */
+        FindInventoryByLocationArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.FindInventoryByLocationArgs)
+                return object;
+            var message = new $root.pbErpInventory.FindInventoryByLocationArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpInventory.FindInventoryByLocationArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindInventoryByLocationArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {pbErpInventory.FindInventoryByLocationArgs} message FindInventoryByLocationArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindInventoryByLocationArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                object.productCode = "";
+                object.keyword = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            return object;
+        };
+
+        /**
+         * Converts this FindInventoryByLocationArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindInventoryByLocationArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindInventoryByLocationArgs
+         * @function getTypeUrl
+         * @memberof pbErpInventory.FindInventoryByLocationArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindInventoryByLocationArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.FindInventoryByLocationArgs";
+        };
+
+        return FindInventoryByLocationArgs;
+    })();
+
+    pbErpInventory.InventoryLocationModel = (function() {
+
+        /**
+         * Properties of an InventoryLocationModel.
+         * @memberof pbErpInventory
+         * @interface IInventoryLocationModel
+         * @property {number|Long|null} [id] InventoryLocationModel id
+         * @property {string|null} [productCode] InventoryLocationModel productCode
+         * @property {string|null} [productName] InventoryLocationModel productName
+         * @property {number|Long|null} [locationId] InventoryLocationModel locationId
+         * @property {string|null} [locationCode] InventoryLocationModel locationCode
+         * @property {string|null} [locationName] InventoryLocationModel locationName
+         * @property {number|Long|null} [quantity] InventoryLocationModel quantity
+         * @property {number|Long|null} [lockedQuantity] InventoryLocationModel lockedQuantity
+         * @property {string|null} [unit] InventoryLocationModel unit
+         * @property {string|null} [updatedAt] InventoryLocationModel updatedAt
+         */
+
+        /**
+         * Constructs a new InventoryLocationModel.
+         * @memberof pbErpInventory
+         * @classdesc Represents an InventoryLocationModel.
+         * @implements IInventoryLocationModel
+         * @constructor
+         * @param {pbErpInventory.IInventoryLocationModel=} [properties] Properties to set
+         */
+        function InventoryLocationModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * InventoryLocationModel id.
+         * @member {number|Long} id
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * InventoryLocationModel productCode.
+         * @member {string} productCode
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.productCode = "";
+
+        /**
+         * InventoryLocationModel productName.
+         * @member {string} productName
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.productName = "";
+
+        /**
+         * InventoryLocationModel locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * InventoryLocationModel locationCode.
+         * @member {string} locationCode
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.locationCode = "";
+
+        /**
+         * InventoryLocationModel locationName.
+         * @member {string} locationName
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.locationName = "";
+
+        /**
+         * InventoryLocationModel quantity.
+         * @member {number|Long} quantity
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.quantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * InventoryLocationModel lockedQuantity.
+         * @member {number|Long} lockedQuantity
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.lockedQuantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * InventoryLocationModel unit.
+         * @member {string} unit
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.unit = "";
+
+        /**
+         * InventoryLocationModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.updatedAt = "";
+
+        /**
+         * Creates a new InventoryLocationModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {pbErpInventory.IInventoryLocationModel=} [properties] Properties to set
+         * @returns {pbErpInventory.InventoryLocationModel} InventoryLocationModel instance
+         */
+        InventoryLocationModel.create = function create(properties) {
+            return new InventoryLocationModel(properties);
+        };
+
+        /**
+         * Encodes the specified InventoryLocationModel message. Does not implicitly {@link pbErpInventory.InventoryLocationModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {pbErpInventory.IInventoryLocationModel} message InventoryLocationModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        InventoryLocationModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.productCode);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.productName);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.locationId);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.locationCode);
+            if (message.locationName != null && Object.hasOwnProperty.call(message, "locationName"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.locationName);
+            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int64(message.quantity);
+            if (message.lockedQuantity != null && Object.hasOwnProperty.call(message, "lockedQuantity"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.lockedQuantity);
+            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                writer.uint32(/* id 9, wireType 2 =*/74).string(message.unit);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 10, wireType 2 =*/82).string(message.updatedAt);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified InventoryLocationModel message, length delimited. Does not implicitly {@link pbErpInventory.InventoryLocationModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {pbErpInventory.IInventoryLocationModel} message InventoryLocationModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        InventoryLocationModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an InventoryLocationModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.InventoryLocationModel} InventoryLocationModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        InventoryLocationModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.InventoryLocationModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.locationName = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.quantity = reader.int64();
+                        break;
+                    }
+                case 8: {
+                        message.lockedQuantity = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.unit = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an InventoryLocationModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.InventoryLocationModel} InventoryLocationModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        InventoryLocationModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an InventoryLocationModel message.
+         * @function verify
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        InventoryLocationModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
+            if (message.locationName != null && message.hasOwnProperty("locationName"))
+                if (!$util.isString(message.locationName))
+                    return "locationName: string expected";
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (!$util.isInteger(message.quantity) && !(message.quantity && $util.isInteger(message.quantity.low) && $util.isInteger(message.quantity.high)))
+                    return "quantity: integer|Long expected";
+            if (message.lockedQuantity != null && message.hasOwnProperty("lockedQuantity"))
+                if (!$util.isInteger(message.lockedQuantity) && !(message.lockedQuantity && $util.isInteger(message.lockedQuantity.low) && $util.isInteger(message.lockedQuantity.high)))
+                    return "lockedQuantity: integer|Long expected";
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                if (!$util.isString(message.unit))
+                    return "unit: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            return null;
+        };
+
+        /**
+         * Creates an InventoryLocationModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.InventoryLocationModel} InventoryLocationModel
+         */
+        InventoryLocationModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.InventoryLocationModel)
+                return object;
+            var message = new $root.pbErpInventory.InventoryLocationModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
+            if (object.locationName != null)
+                message.locationName = String(object.locationName);
+            if (object.quantity != null)
+                if ($util.Long)
+                    (message.quantity = $util.Long.fromValue(object.quantity)).unsigned = false;
+                else if (typeof object.quantity === "string")
+                    message.quantity = parseInt(object.quantity, 10);
+                else if (typeof object.quantity === "number")
+                    message.quantity = object.quantity;
+                else if (typeof object.quantity === "object")
+                    message.quantity = new $util.LongBits(object.quantity.low >>> 0, object.quantity.high >>> 0).toNumber();
+            if (object.lockedQuantity != null)
+                if ($util.Long)
+                    (message.lockedQuantity = $util.Long.fromValue(object.lockedQuantity)).unsigned = false;
+                else if (typeof object.lockedQuantity === "string")
+                    message.lockedQuantity = parseInt(object.lockedQuantity, 10);
+                else if (typeof object.lockedQuantity === "number")
+                    message.lockedQuantity = object.lockedQuantity;
+                else if (typeof object.lockedQuantity === "object")
+                    message.lockedQuantity = new $util.LongBits(object.lockedQuantity.low >>> 0, object.lockedQuantity.high >>> 0).toNumber();
+            if (object.unit != null)
+                message.unit = String(object.unit);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an InventoryLocationModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {pbErpInventory.InventoryLocationModel} message InventoryLocationModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        InventoryLocationModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.productCode = "";
+                object.productName = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                object.locationCode = "";
+                object.locationName = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.quantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.quantity = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.lockedQuantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.lockedQuantity = options.longs === String ? "0" : 0;
+                object.unit = "";
+                object.updatedAt = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
+            if (message.locationName != null && message.hasOwnProperty("locationName"))
+                object.locationName = message.locationName;
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (typeof message.quantity === "number")
+                    object.quantity = options.longs === String ? String(message.quantity) : message.quantity;
+                else
+                    object.quantity = options.longs === String ? $util.Long.prototype.toString.call(message.quantity) : options.longs === Number ? new $util.LongBits(message.quantity.low >>> 0, message.quantity.high >>> 0).toNumber() : message.quantity;
+            if (message.lockedQuantity != null && message.hasOwnProperty("lockedQuantity"))
+                if (typeof message.lockedQuantity === "number")
+                    object.lockedQuantity = options.longs === String ? String(message.lockedQuantity) : message.lockedQuantity;
+                else
+                    object.lockedQuantity = options.longs === String ? $util.Long.prototype.toString.call(message.lockedQuantity) : options.longs === Number ? new $util.LongBits(message.lockedQuantity.low >>> 0, message.lockedQuantity.high >>> 0).toNumber() : message.lockedQuantity;
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                object.unit = message.unit;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            return object;
+        };
+
+        /**
+         * Converts this InventoryLocationModel to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        InventoryLocationModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for InventoryLocationModel
+         * @function getTypeUrl
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        InventoryLocationModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.InventoryLocationModel";
+        };
+
+        return InventoryLocationModel;
+    })();
+
+    pbErpInventory.FindInventoryByLocationReply = (function() {
+
+        /**
+         * Properties of a FindInventoryByLocationReply.
+         * @memberof pbErpInventory
+         * @interface IFindInventoryByLocationReply
+         * @property {pbcommon.EnumCode|null} [code] FindInventoryByLocationReply code
+         * @property {string|null} [msg] FindInventoryByLocationReply msg
+         * @property {Array.<pbErpInventory.IInventoryLocationModel>|null} [list] FindInventoryByLocationReply list
+         * @property {number|Long|null} [total] FindInventoryByLocationReply total
+         */
+
+        /**
+         * Constructs a new FindInventoryByLocationReply.
+         * @memberof pbErpInventory
+         * @classdesc Represents a FindInventoryByLocationReply.
+         * @implements IFindInventoryByLocationReply
+         * @constructor
+         * @param {pbErpInventory.IFindInventoryByLocationReply=} [properties] Properties to set
+         */
+        function FindInventoryByLocationReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindInventoryByLocationReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @instance
+         */
+        FindInventoryByLocationReply.prototype.code = 0;
+
+        /**
+         * FindInventoryByLocationReply msg.
+         * @member {string} msg
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @instance
+         */
+        FindInventoryByLocationReply.prototype.msg = "";
+
+        /**
+         * FindInventoryByLocationReply list.
+         * @member {Array.<pbErpInventory.IInventoryLocationModel>} list
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @instance
+         */
+        FindInventoryByLocationReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindInventoryByLocationReply total.
+         * @member {number|Long} total
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @instance
+         */
+        FindInventoryByLocationReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindInventoryByLocationReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationReply=} [properties] Properties to set
+         * @returns {pbErpInventory.FindInventoryByLocationReply} FindInventoryByLocationReply instance
+         */
+        FindInventoryByLocationReply.create = function create(properties) {
+            return new FindInventoryByLocationReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindInventoryByLocationReply message. Does not implicitly {@link pbErpInventory.FindInventoryByLocationReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationReply} message FindInventoryByLocationReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryByLocationReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpInventory.InventoryLocationModel.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindInventoryByLocationReply message, length delimited. Does not implicitly {@link pbErpInventory.FindInventoryByLocationReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryByLocationReply} message FindInventoryByLocationReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryByLocationReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindInventoryByLocationReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.FindInventoryByLocationReply} FindInventoryByLocationReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryByLocationReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.FindInventoryByLocationReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpInventory.InventoryLocationModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindInventoryByLocationReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.FindInventoryByLocationReply} FindInventoryByLocationReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryByLocationReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindInventoryByLocationReply message.
+         * @function verify
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindInventoryByLocationReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpInventory.InventoryLocationModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindInventoryByLocationReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.FindInventoryByLocationReply} FindInventoryByLocationReply
+         */
+        FindInventoryByLocationReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.FindInventoryByLocationReply)
+                return object;
+            var message = new $root.pbErpInventory.FindInventoryByLocationReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpInventory.FindInventoryByLocationReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpInventory.FindInventoryByLocationReply.list: object expected");
+                    message.list[i] = $root.pbErpInventory.InventoryLocationModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindInventoryByLocationReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {pbErpInventory.FindInventoryByLocationReply} message FindInventoryByLocationReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindInventoryByLocationReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpInventory.InventoryLocationModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindInventoryByLocationReply to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindInventoryByLocationReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindInventoryByLocationReply
+         * @function getTypeUrl
+         * @memberof pbErpInventory.FindInventoryByLocationReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindInventoryByLocationReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.FindInventoryByLocationReply";
+        };
+
+        return FindInventoryByLocationReply;
     })();
 
     pbErpInventory.StocktakeArgs = (function() {
@@ -9491,6 +11439,39 @@ $root.pbErpInventory = (function() {
          */
 
         /**
+         * Callback as used by {@link pbErpInventory.InventoryService#transfer}.
+         * @memberof pbErpInventory.InventoryService
+         * @typedef TransferCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls Transfer.
+         * @function transfer
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.ITransferArgs} request TransferArgs message or plain object
+         * @param {pbErpInventory.InventoryService.TransferCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(InventoryService.prototype.transfer = function transfer(request, callback) {
+            return this.rpcCall(transfer, $root.pbErpInventory.TransferArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "Transfer" });
+
+        /**
+         * Calls Transfer.
+         * @function transfer
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.ITransferArgs} request TransferArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
          * Callback as used by {@link pbErpInventory.InventoryService#findStockMovementList}.
          * @memberof pbErpInventory.InventoryService
          * @typedef FindStockMovementListCallback
@@ -9520,6 +11501,39 @@ $root.pbErpInventory = (function() {
          * @instance
          * @param {pbErpInventory.IFindStockMovementArgs} request FindStockMovementArgs message or plain object
          * @returns {Promise<pbErpInventory.FindStockMovementReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpInventory.InventoryService#findInventoryByLocation}.
+         * @memberof pbErpInventory.InventoryService
+         * @typedef FindInventoryByLocationCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpInventory.FindInventoryByLocationReply} [response] FindInventoryByLocationReply
+         */
+
+        /**
+         * Calls FindInventoryByLocation.
+         * @function findInventoryByLocation
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.IFindInventoryByLocationArgs} request FindInventoryByLocationArgs message or plain object
+         * @param {pbErpInventory.InventoryService.FindInventoryByLocationCallback} callback Node-style callback called with the error, if any, and FindInventoryByLocationReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(InventoryService.prototype.findInventoryByLocation = function findInventoryByLocation(request, callback) {
+            return this.rpcCall(findInventoryByLocation, $root.pbErpInventory.FindInventoryByLocationArgs, $root.pbErpInventory.FindInventoryByLocationReply, request, callback);
+        }, "name", { value: "FindInventoryByLocation" });
+
+        /**
+         * Calls FindInventoryByLocation.
+         * @function findInventoryByLocation
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.IFindInventoryByLocationArgs} request FindInventoryByLocationArgs message or plain object
+         * @returns {Promise<pbErpInventory.FindInventoryByLocationReply>} Promise
          * @variation 2
          */
 
@@ -13292,6 +15306,7 @@ $root.pbErpProduct = (function() {
                 case 0:
                 case 1:
                 case 2:
+                case 3:
                     break;
                 }
             if (message.refNo != null && message.hasOwnProperty("refNo"))
@@ -13351,6 +15366,10 @@ $root.pbErpProduct = (function() {
             case "MOVEMENT_OUT":
             case 2:
                 message.type = 2;
+                break;
+            case "MOVEMENT_TRANSFER":
+            case 3:
+                message.type = 3;
                 break;
             }
             if (object.refNo != null)
