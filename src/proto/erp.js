@@ -35172,6 +35172,8 @@ $root.pbErpSales = (function() {
          * @property {string|null} [deliveryDate] SalesOrderModel deliveryDate
          * @property {string|null} [address] SalesOrderModel address
          * @property {string|null} [remark] SalesOrderModel remark
+         * @property {number|Long|null} [customerId] SalesOrderModel customerId
+         * @property {number|null} [paidAmount] SalesOrderModel paidAmount
          */
 
         /**
@@ -35294,6 +35296,22 @@ $root.pbErpSales = (function() {
         SalesOrderModel.prototype.remark = "";
 
         /**
+         * SalesOrderModel customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpSales.SalesOrderModel
+         * @instance
+         */
+        SalesOrderModel.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SalesOrderModel paidAmount.
+         * @member {number} paidAmount
+         * @memberof pbErpSales.SalesOrderModel
+         * @instance
+         */
+        SalesOrderModel.prototype.paidAmount = 0;
+
+        /**
          * Creates a new SalesOrderModel instance using the specified properties.
          * @function create
          * @memberof pbErpSales.SalesOrderModel
@@ -35343,6 +35361,10 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.address);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.remark);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 14, wireType 0 =*/112).int64(message.customerId);
+            if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
+                writer.uint32(/* id 15, wireType 1 =*/121).double(message.paidAmount);
             return writer;
         };
 
@@ -35431,6 +35453,14 @@ $root.pbErpSales = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 14: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 15: {
+                        message.paidAmount = reader.double();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -35516,6 +35546,12 @@ $root.pbErpSales = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                if (typeof message.paidAmount !== "number")
+                    return "paidAmount: number expected";
             return null;
         };
 
@@ -35602,6 +35638,17 @@ $root.pbErpSales = (function() {
                 message.address = String(object.address);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.paidAmount != null)
+                message.paidAmount = Number(object.paidAmount);
             return message;
         };
 
@@ -35636,6 +35683,12 @@ $root.pbErpSales = (function() {
                 object.deliveryDate = "";
                 object.address = "";
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.paidAmount = 0;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -35666,6 +35719,13 @@ $root.pbErpSales = (function() {
                 object.address = message.address;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
             return object;
         };
 
@@ -35714,6 +35774,8 @@ $root.pbErpSales = (function() {
          * @property {number|null} [amount] SalesOrderItem amount
          * @property {number|Long|null} [shipped] SalesOrderItem shipped
          * @property {string|null} [remark] SalesOrderItem remark
+         * @property {number|Long|null} [skuId] SalesOrderItem skuId
+         * @property {string|null} [skuCode] SalesOrderItem skuCode
          */
 
         /**
@@ -35812,6 +35874,22 @@ $root.pbErpSales = (function() {
         SalesOrderItem.prototype.remark = "";
 
         /**
+         * SalesOrderItem skuId.
+         * @member {number|Long} skuId
+         * @memberof pbErpSales.SalesOrderItem
+         * @instance
+         */
+        SalesOrderItem.prototype.skuId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SalesOrderItem skuCode.
+         * @member {string} skuCode
+         * @memberof pbErpSales.SalesOrderItem
+         * @instance
+         */
+        SalesOrderItem.prototype.skuCode = "";
+
+        /**
          * Creates a new SalesOrderItem instance using the specified properties.
          * @function create
          * @memberof pbErpSales.SalesOrderItem
@@ -35855,6 +35933,10 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 9, wireType 0 =*/72).int64(message.shipped);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 10, wireType 2 =*/82).string(message.remark);
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int64(message.skuId);
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.skuCode);
             return writer;
         };
 
@@ -35931,6 +36013,14 @@ $root.pbErpSales = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 11: {
+                        message.skuId = reader.int64();
+                        break;
+                    }
+                case 12: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -35996,6 +36086,12 @@ $root.pbErpSales = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isInteger(message.skuId) && !(message.skuId && $util.isInteger(message.skuId.low) && $util.isInteger(message.skuId.high)))
+                    return "skuId: integer|Long expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
             return null;
         };
 
@@ -36059,6 +36155,17 @@ $root.pbErpSales = (function() {
                     message.shipped = new $util.LongBits(object.shipped.low >>> 0, object.shipped.high >>> 0).toNumber();
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.skuId != null)
+                if ($util.Long)
+                    (message.skuId = $util.Long.fromValue(object.skuId)).unsigned = false;
+                else if (typeof object.skuId === "string")
+                    message.skuId = parseInt(object.skuId, 10);
+                else if (typeof object.skuId === "number")
+                    message.skuId = object.skuId;
+                else if (typeof object.skuId === "object")
+                    message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
             return message;
         };
 
@@ -36102,6 +36209,12 @@ $root.pbErpSales = (function() {
                 } else
                     object.shipped = options.longs === String ? "0" : 0;
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.skuId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.skuId = options.longs === String ? "0" : 0;
+                object.skuCode = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -36135,6 +36248,13 @@ $root.pbErpSales = (function() {
                     object.shipped = options.longs === String ? $util.Long.prototype.toString.call(message.shipped) : options.longs === Number ? new $util.LongBits(message.shipped.low >>> 0, message.shipped.high >>> 0).toNumber() : message.shipped;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (typeof message.skuId === "number")
+                    object.skuId = options.longs === String ? String(message.skuId) : message.skuId;
+                else
+                    object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
             return object;
         };
 
@@ -36165,6 +36285,261 @@ $root.pbErpSales = (function() {
         };
 
         return SalesOrderItem;
+    })();
+
+    pbErpSales.CreateSalesOrderArgs = (function() {
+
+        /**
+         * Properties of a CreateSalesOrderArgs.
+         * @memberof pbErpSales
+         * @interface ICreateSalesOrderArgs
+         * @property {pbErpSales.ISalesOrderModel|null} [order] CreateSalesOrderArgs order
+         * @property {Array.<pbErpSales.ISalesOrderItem>|null} [items] CreateSalesOrderArgs items
+         */
+
+        /**
+         * Constructs a new CreateSalesOrderArgs.
+         * @memberof pbErpSales
+         * @classdesc Represents a CreateSalesOrderArgs.
+         * @implements ICreateSalesOrderArgs
+         * @constructor
+         * @param {pbErpSales.ICreateSalesOrderArgs=} [properties] Properties to set
+         */
+        function CreateSalesOrderArgs(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CreateSalesOrderArgs order.
+         * @member {pbErpSales.ISalesOrderModel|null|undefined} order
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @instance
+         */
+        CreateSalesOrderArgs.prototype.order = null;
+
+        /**
+         * CreateSalesOrderArgs items.
+         * @member {Array.<pbErpSales.ISalesOrderItem>} items
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @instance
+         */
+        CreateSalesOrderArgs.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new CreateSalesOrderArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {pbErpSales.ICreateSalesOrderArgs=} [properties] Properties to set
+         * @returns {pbErpSales.CreateSalesOrderArgs} CreateSalesOrderArgs instance
+         */
+        CreateSalesOrderArgs.create = function create(properties) {
+            return new CreateSalesOrderArgs(properties);
+        };
+
+        /**
+         * Encodes the specified CreateSalesOrderArgs message. Does not implicitly {@link pbErpSales.CreateSalesOrderArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {pbErpSales.ICreateSalesOrderArgs} message CreateSalesOrderArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CreateSalesOrderArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.order != null && Object.hasOwnProperty.call(message, "order"))
+                $root.pbErpSales.SalesOrderModel.encode(message.order, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbErpSales.SalesOrderItem.encode(message.items[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CreateSalesOrderArgs message, length delimited. Does not implicitly {@link pbErpSales.CreateSalesOrderArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {pbErpSales.ICreateSalesOrderArgs} message CreateSalesOrderArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CreateSalesOrderArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CreateSalesOrderArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpSales.CreateSalesOrderArgs} CreateSalesOrderArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CreateSalesOrderArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpSales.CreateSalesOrderArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.order = $root.pbErpSales.SalesOrderModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbErpSales.SalesOrderItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CreateSalesOrderArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpSales.CreateSalesOrderArgs} CreateSalesOrderArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CreateSalesOrderArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CreateSalesOrderArgs message.
+         * @function verify
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CreateSalesOrderArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.order != null && message.hasOwnProperty("order")) {
+                var error = $root.pbErpSales.SalesOrderModel.verify(message.order);
+                if (error)
+                    return "order." + error;
+            }
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbErpSales.SalesOrderItem.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CreateSalesOrderArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpSales.CreateSalesOrderArgs} CreateSalesOrderArgs
+         */
+        CreateSalesOrderArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpSales.CreateSalesOrderArgs)
+                return object;
+            var message = new $root.pbErpSales.CreateSalesOrderArgs();
+            if (object.order != null) {
+                if (typeof object.order !== "object")
+                    throw TypeError(".pbErpSales.CreateSalesOrderArgs.order: object expected");
+                message.order = $root.pbErpSales.SalesOrderModel.fromObject(object.order);
+            }
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbErpSales.CreateSalesOrderArgs.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbErpSales.CreateSalesOrderArgs.items: object expected");
+                    message.items[i] = $root.pbErpSales.SalesOrderItem.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CreateSalesOrderArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {pbErpSales.CreateSalesOrderArgs} message CreateSalesOrderArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CreateSalesOrderArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (options.defaults)
+                object.order = null;
+            if (message.order != null && message.hasOwnProperty("order"))
+                object.order = $root.pbErpSales.SalesOrderModel.toObject(message.order, options);
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbErpSales.SalesOrderItem.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CreateSalesOrderArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CreateSalesOrderArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CreateSalesOrderArgs
+         * @function getTypeUrl
+         * @memberof pbErpSales.CreateSalesOrderArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CreateSalesOrderArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpSales.CreateSalesOrderArgs";
+        };
+
+        return CreateSalesOrderArgs;
     })();
 
     pbErpSales.CustomerModel = (function() {
@@ -40357,6 +40732,9 @@ $root.pbErpSales = (function() {
          * @interface IShipmentItem
          * @property {number|Long|null} [orderId] ShipmentItem orderId
          * @property {number|Long|null} [quantity] ShipmentItem quantity
+         * @property {string|null} [productCode] ShipmentItem productCode
+         * @property {string|null} [locationCode] ShipmentItem locationCode
+         * @property {number|Long|null} [orderItemId] ShipmentItem orderItemId
          */
 
         /**
@@ -40391,6 +40769,30 @@ $root.pbErpSales = (function() {
         ShipmentItem.prototype.quantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
 
         /**
+         * ShipmentItem productCode.
+         * @member {string} productCode
+         * @memberof pbErpSales.ShipmentItem
+         * @instance
+         */
+        ShipmentItem.prototype.productCode = "";
+
+        /**
+         * ShipmentItem locationCode.
+         * @member {string} locationCode
+         * @memberof pbErpSales.ShipmentItem
+         * @instance
+         */
+        ShipmentItem.prototype.locationCode = "";
+
+        /**
+         * ShipmentItem orderItemId.
+         * @member {number|Long} orderItemId
+         * @memberof pbErpSales.ShipmentItem
+         * @instance
+         */
+        ShipmentItem.prototype.orderItemId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new ShipmentItem instance using the specified properties.
          * @function create
          * @memberof pbErpSales.ShipmentItem
@@ -40418,6 +40820,12 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 1, wireType 0 =*/8).int64(message.orderId);
             if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
                 writer.uint32(/* id 2, wireType 0 =*/16).int64(message.quantity);
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.productCode);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.locationCode);
+            if (message.orderItemId != null && Object.hasOwnProperty.call(message, "orderItemId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.orderItemId);
             return writer;
         };
 
@@ -40462,6 +40870,18 @@ $root.pbErpSales = (function() {
                         message.quantity = reader.int64();
                         break;
                     }
+                case 3: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.orderItemId = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -40503,6 +40923,15 @@ $root.pbErpSales = (function() {
             if (message.quantity != null && message.hasOwnProperty("quantity"))
                 if (!$util.isInteger(message.quantity) && !(message.quantity && $util.isInteger(message.quantity.low) && $util.isInteger(message.quantity.high)))
                     return "quantity: integer|Long expected";
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
+            if (message.orderItemId != null && message.hasOwnProperty("orderItemId"))
+                if (!$util.isInteger(message.orderItemId) && !(message.orderItemId && $util.isInteger(message.orderItemId.low) && $util.isInteger(message.orderItemId.high)))
+                    return "orderItemId: integer|Long expected";
             return null;
         };
 
@@ -40536,6 +40965,19 @@ $root.pbErpSales = (function() {
                     message.quantity = object.quantity;
                 else if (typeof object.quantity === "object")
                     message.quantity = new $util.LongBits(object.quantity.low >>> 0, object.quantity.high >>> 0).toNumber();
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
+            if (object.orderItemId != null)
+                if ($util.Long)
+                    (message.orderItemId = $util.Long.fromValue(object.orderItemId)).unsigned = false;
+                else if (typeof object.orderItemId === "string")
+                    message.orderItemId = parseInt(object.orderItemId, 10);
+                else if (typeof object.orderItemId === "number")
+                    message.orderItemId = object.orderItemId;
+                else if (typeof object.orderItemId === "object")
+                    message.orderItemId = new $util.LongBits(object.orderItemId.low >>> 0, object.orderItemId.high >>> 0).toNumber();
             return message;
         };
 
@@ -40563,6 +41005,13 @@ $root.pbErpSales = (function() {
                     object.quantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                 } else
                     object.quantity = options.longs === String ? "0" : 0;
+                object.productCode = "";
+                object.locationCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orderItemId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orderItemId = options.longs === String ? "0" : 0;
             }
             if (message.orderId != null && message.hasOwnProperty("orderId"))
                 if (typeof message.orderId === "number")
@@ -40574,6 +41023,15 @@ $root.pbErpSales = (function() {
                     object.quantity = options.longs === String ? String(message.quantity) : message.quantity;
                 else
                     object.quantity = options.longs === String ? $util.Long.prototype.toString.call(message.quantity) : options.longs === Number ? new $util.LongBits(message.quantity.low >>> 0, message.quantity.high >>> 0).toNumber() : message.quantity;
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
+            if (message.orderItemId != null && message.hasOwnProperty("orderItemId"))
+                if (typeof message.orderItemId === "number")
+                    object.orderItemId = options.longs === String ? String(message.orderItemId) : message.orderItemId;
+                else
+                    object.orderItemId = options.longs === String ? $util.Long.prototype.toString.call(message.orderItemId) : options.longs === Number ? new $util.LongBits(message.orderItemId.low >>> 0, message.orderItemId.high >>> 0).toNumber() : message.orderItemId;
             return object;
         };
 
@@ -40652,13 +41110,13 @@ $root.pbErpSales = (function() {
          * @function createSalesOrder
          * @memberof pbErpSales.SalesService
          * @instance
-         * @param {pbErpSales.ISalesOrderModel} request SalesOrderModel message or plain object
+         * @param {pbErpSales.ICreateSalesOrderArgs} request CreateSalesOrderArgs message or plain object
          * @param {pbErpSales.SalesService.CreateSalesOrderCallback} callback Node-style callback called with the error, if any, and CommonResult
          * @returns {undefined}
          * @variation 1
          */
         Object.defineProperty(SalesService.prototype.createSalesOrder = function createSalesOrder(request, callback) {
-            return this.rpcCall(createSalesOrder, $root.pbErpSales.SalesOrderModel, $root.pbcommon.CommonResult, request, callback);
+            return this.rpcCall(createSalesOrder, $root.pbErpSales.CreateSalesOrderArgs, $root.pbcommon.CommonResult, request, callback);
         }, "name", { value: "CreateSalesOrder" });
 
         /**
@@ -40666,7 +41124,7 @@ $root.pbErpSales = (function() {
          * @function createSalesOrder
          * @memberof pbErpSales.SalesService
          * @instance
-         * @param {pbErpSales.ISalesOrderModel} request SalesOrderModel message or plain object
+         * @param {pbErpSales.ICreateSalesOrderArgs} request CreateSalesOrderArgs message or plain object
          * @returns {Promise<pbcommon.CommonResult>} Promise
          * @variation 2
          */
