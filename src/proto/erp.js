@@ -2781,6 +2781,7 @@ $root.pbErpInventory = (function() {
          * @property {string|null} [locationZone] StockMovementModel locationZone
          * @property {string|null} [toLocationName] StockMovementModel toLocationName
          * @property {string|null} [toLocationZone] StockMovementModel toLocationZone
+         * @property {number|Long|null} [batchId] StockMovementModel batchId
          */
 
         /**
@@ -2959,6 +2960,14 @@ $root.pbErpInventory = (function() {
         StockMovementModel.prototype.toLocationZone = "";
 
         /**
+         * StockMovementModel batchId.
+         * @member {number|Long} batchId
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.batchId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new StockMovementModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.StockMovementModel
@@ -3022,6 +3031,8 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 19, wireType 2 =*/154).string(message.toLocationName);
             if (message.toLocationZone != null && Object.hasOwnProperty.call(message, "toLocationZone"))
                 writer.uint32(/* id 20, wireType 2 =*/162).string(message.toLocationZone);
+            if (message.batchId != null && Object.hasOwnProperty.call(message, "batchId"))
+                writer.uint32(/* id 21, wireType 0 =*/168).int64(message.batchId);
             return writer;
         };
 
@@ -3138,6 +3149,10 @@ $root.pbErpInventory = (function() {
                         message.toLocationZone = reader.string();
                         break;
                     }
+                case 21: {
+                        message.batchId = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -3241,6 +3256,9 @@ $root.pbErpInventory = (function() {
             if (message.toLocationZone != null && message.hasOwnProperty("toLocationZone"))
                 if (!$util.isString(message.toLocationZone))
                     return "toLocationZone: string expected";
+            if (message.batchId != null && message.hasOwnProperty("batchId"))
+                if (!$util.isInteger(message.batchId) && !(message.batchId && $util.isInteger(message.batchId.low) && $util.isInteger(message.batchId.high)))
+                    return "batchId: integer|Long expected";
             return null;
         };
 
@@ -3350,6 +3368,15 @@ $root.pbErpInventory = (function() {
                 message.toLocationName = String(object.toLocationName);
             if (object.toLocationZone != null)
                 message.toLocationZone = String(object.toLocationZone);
+            if (object.batchId != null)
+                if ($util.Long)
+                    (message.batchId = $util.Long.fromValue(object.batchId)).unsigned = false;
+                else if (typeof object.batchId === "string")
+                    message.batchId = parseInt(object.batchId, 10);
+                else if (typeof object.batchId === "number")
+                    message.batchId = object.batchId;
+                else if (typeof object.batchId === "object")
+                    message.batchId = new $util.LongBits(object.batchId.low >>> 0, object.batchId.high >>> 0).toNumber();
             return message;
         };
 
@@ -3403,6 +3430,11 @@ $root.pbErpInventory = (function() {
                 object.locationZone = "";
                 object.toLocationName = "";
                 object.toLocationZone = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.batchId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.batchId = options.longs === String ? "0" : 0;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -3456,6 +3488,11 @@ $root.pbErpInventory = (function() {
                 object.toLocationName = message.toLocationName;
             if (message.toLocationZone != null && message.hasOwnProperty("toLocationZone"))
                 object.toLocationZone = message.toLocationZone;
+            if (message.batchId != null && message.hasOwnProperty("batchId"))
+                if (typeof message.batchId === "number")
+                    object.batchId = options.longs === String ? String(message.batchId) : message.batchId;
+                else
+                    object.batchId = options.longs === String ? $util.Long.prototype.toString.call(message.batchId) : options.longs === Number ? new $util.LongBits(message.batchId.low >>> 0, message.batchId.high >>> 0).toNumber() : message.batchId;
             return object;
         };
 
@@ -12100,22 +12137,28 @@ $root.pbErpProduct = (function() {
          * @property {string|null} [updatedAt] ProductModel updatedAt
          * @property {string|null} [code] ProductModel code
          * @property {string|null} [name] ProductModel name
-         * @property {string|null} [category] ProductModel category
          * @property {string|null} [spec] ProductModel spec
          * @property {string|null} [unit] ProductModel unit
          * @property {number|null} [costPrice] ProductModel costPrice
-         * @property {number|null} [salePrice] ProductModel salePrice
          * @property {number|Long|null} [stock] ProductModel stock
          * @property {number|Long|null} [minStock] ProductModel minStock
          * @property {number|Long|null} [maxStock] ProductModel maxStock
          * @property {string|null} [avgCost] ProductModel avgCost
          * @property {string|null} [supplier] ProductModel supplier
          * @property {string|null} [location] ProductModel location
-         * @property {number|null} [totalValue] ProductModel totalValue
-         * @property {pbErpCommon.InventoryStatus|null} [status] ProductModel status
-         * @property {number|Long|null} [monthSales] ProductModel monthSales
-         * @property {boolean|null} [isHot] ProductModel isHot
+         * @property {number|null} [status] ProductModel status
          * @property {string|null} [remark] ProductModel remark
+         * @property {number|Long|null} [categoryId] ProductModel categoryId
+         * @property {string|null} [categoryName] ProductModel categoryName
+         * @property {string|null} [brand] ProductModel brand
+         * @property {number|Long|null} [mainUnitId] ProductModel mainUnitId
+         * @property {number|Long|null} [reorderPoint] ProductModel reorderPoint
+         * @property {number|Long|null} [safetyStock] ProductModel safetyStock
+         * @property {string|null} [abcClass] ProductModel abcClass
+         * @property {number|null} [leadTimeDays] ProductModel leadTimeDays
+         * @property {number|null} [moq] ProductModel moq
+         * @property {number|null} [standardCost] ProductModel standardCost
+         * @property {boolean|null} [enableBatch] ProductModel enableBatch
          */
 
         /**
@@ -12174,14 +12217,6 @@ $root.pbErpProduct = (function() {
         ProductModel.prototype.name = "";
 
         /**
-         * ProductModel category.
-         * @member {string} category
-         * @memberof pbErpProduct.ProductModel
-         * @instance
-         */
-        ProductModel.prototype.category = "";
-
-        /**
          * ProductModel spec.
          * @member {string} spec
          * @memberof pbErpProduct.ProductModel
@@ -12204,14 +12239,6 @@ $root.pbErpProduct = (function() {
          * @instance
          */
         ProductModel.prototype.costPrice = 0;
-
-        /**
-         * ProductModel salePrice.
-         * @member {number} salePrice
-         * @memberof pbErpProduct.ProductModel
-         * @instance
-         */
-        ProductModel.prototype.salePrice = 0;
 
         /**
          * ProductModel stock.
@@ -12262,36 +12289,12 @@ $root.pbErpProduct = (function() {
         ProductModel.prototype.location = "";
 
         /**
-         * ProductModel totalValue.
-         * @member {number} totalValue
-         * @memberof pbErpProduct.ProductModel
-         * @instance
-         */
-        ProductModel.prototype.totalValue = 0;
-
-        /**
          * ProductModel status.
-         * @member {pbErpCommon.InventoryStatus} status
+         * @member {number} status
          * @memberof pbErpProduct.ProductModel
          * @instance
          */
         ProductModel.prototype.status = 0;
-
-        /**
-         * ProductModel monthSales.
-         * @member {number|Long} monthSales
-         * @memberof pbErpProduct.ProductModel
-         * @instance
-         */
-        ProductModel.prototype.monthSales = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
-
-        /**
-         * ProductModel isHot.
-         * @member {boolean} isHot
-         * @memberof pbErpProduct.ProductModel
-         * @instance
-         */
-        ProductModel.prototype.isHot = false;
 
         /**
          * ProductModel remark.
@@ -12300,6 +12303,94 @@ $root.pbErpProduct = (function() {
          * @instance
          */
         ProductModel.prototype.remark = "";
+
+        /**
+         * ProductModel categoryId.
+         * @member {number|Long} categoryId
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.categoryId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductModel categoryName.
+         * @member {string} categoryName
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.categoryName = "";
+
+        /**
+         * ProductModel brand.
+         * @member {string} brand
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.brand = "";
+
+        /**
+         * ProductModel mainUnitId.
+         * @member {number|Long} mainUnitId
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.mainUnitId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductModel reorderPoint.
+         * @member {number|Long} reorderPoint
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.reorderPoint = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductModel safetyStock.
+         * @member {number|Long} safetyStock
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.safetyStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductModel abcClass.
+         * @member {string} abcClass
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.abcClass = "";
+
+        /**
+         * ProductModel leadTimeDays.
+         * @member {number} leadTimeDays
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.leadTimeDays = 0;
+
+        /**
+         * ProductModel moq.
+         * @member {number} moq
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.moq = 0;
+
+        /**
+         * ProductModel standardCost.
+         * @member {number} standardCost
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.standardCost = 0;
+
+        /**
+         * ProductModel enableBatch.
+         * @member {boolean} enableBatch
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.enableBatch = false;
 
         /**
          * Creates a new ProductModel instance using the specified properties.
@@ -12335,16 +12426,12 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 4, wireType 2 =*/34).string(message.code);
             if (message.name != null && Object.hasOwnProperty.call(message, "name"))
                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.name);
-            if (message.category != null && Object.hasOwnProperty.call(message, "category"))
-                writer.uint32(/* id 6, wireType 2 =*/50).string(message.category);
             if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.spec);
             if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
                 writer.uint32(/* id 8, wireType 2 =*/66).string(message.unit);
             if (message.costPrice != null && Object.hasOwnProperty.call(message, "costPrice"))
                 writer.uint32(/* id 9, wireType 1 =*/73).double(message.costPrice);
-            if (message.salePrice != null && Object.hasOwnProperty.call(message, "salePrice"))
-                writer.uint32(/* id 10, wireType 1 =*/81).double(message.salePrice);
             if (message.stock != null && Object.hasOwnProperty.call(message, "stock"))
                 writer.uint32(/* id 11, wireType 0 =*/88).int64(message.stock);
             if (message.minStock != null && Object.hasOwnProperty.call(message, "minStock"))
@@ -12357,16 +12444,32 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 15, wireType 2 =*/122).string(message.supplier);
             if (message.location != null && Object.hasOwnProperty.call(message, "location"))
                 writer.uint32(/* id 16, wireType 2 =*/130).string(message.location);
-            if (message.totalValue != null && Object.hasOwnProperty.call(message, "totalValue"))
-                writer.uint32(/* id 17, wireType 1 =*/137).double(message.totalValue);
             if (message.status != null && Object.hasOwnProperty.call(message, "status"))
                 writer.uint32(/* id 18, wireType 0 =*/144).int32(message.status);
-            if (message.monthSales != null && Object.hasOwnProperty.call(message, "monthSales"))
-                writer.uint32(/* id 19, wireType 0 =*/152).int64(message.monthSales);
-            if (message.isHot != null && Object.hasOwnProperty.call(message, "isHot"))
-                writer.uint32(/* id 20, wireType 0 =*/160).bool(message.isHot);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 21, wireType 2 =*/170).string(message.remark);
+            if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId"))
+                writer.uint32(/* id 22, wireType 0 =*/176).int64(message.categoryId);
+            if (message.categoryName != null && Object.hasOwnProperty.call(message, "categoryName"))
+                writer.uint32(/* id 23, wireType 2 =*/186).string(message.categoryName);
+            if (message.brand != null && Object.hasOwnProperty.call(message, "brand"))
+                writer.uint32(/* id 24, wireType 2 =*/194).string(message.brand);
+            if (message.mainUnitId != null && Object.hasOwnProperty.call(message, "mainUnitId"))
+                writer.uint32(/* id 25, wireType 0 =*/200).int64(message.mainUnitId);
+            if (message.reorderPoint != null && Object.hasOwnProperty.call(message, "reorderPoint"))
+                writer.uint32(/* id 26, wireType 0 =*/208).int64(message.reorderPoint);
+            if (message.safetyStock != null && Object.hasOwnProperty.call(message, "safetyStock"))
+                writer.uint32(/* id 27, wireType 0 =*/216).int64(message.safetyStock);
+            if (message.abcClass != null && Object.hasOwnProperty.call(message, "abcClass"))
+                writer.uint32(/* id 28, wireType 2 =*/226).string(message.abcClass);
+            if (message.leadTimeDays != null && Object.hasOwnProperty.call(message, "leadTimeDays"))
+                writer.uint32(/* id 29, wireType 0 =*/232).int32(message.leadTimeDays);
+            if (message.moq != null && Object.hasOwnProperty.call(message, "moq"))
+                writer.uint32(/* id 30, wireType 0 =*/240).int32(message.moq);
+            if (message.standardCost != null && Object.hasOwnProperty.call(message, "standardCost"))
+                writer.uint32(/* id 31, wireType 1 =*/249).double(message.standardCost);
+            if (message.enableBatch != null && Object.hasOwnProperty.call(message, "enableBatch"))
+                writer.uint32(/* id 32, wireType 0 =*/256).bool(message.enableBatch);
             return writer;
         };
 
@@ -12423,10 +12526,6 @@ $root.pbErpProduct = (function() {
                         message.name = reader.string();
                         break;
                     }
-                case 6: {
-                        message.category = reader.string();
-                        break;
-                    }
                 case 7: {
                         message.spec = reader.string();
                         break;
@@ -12437,10 +12536,6 @@ $root.pbErpProduct = (function() {
                     }
                 case 9: {
                         message.costPrice = reader.double();
-                        break;
-                    }
-                case 10: {
-                        message.salePrice = reader.double();
                         break;
                     }
                 case 11: {
@@ -12467,24 +12562,56 @@ $root.pbErpProduct = (function() {
                         message.location = reader.string();
                         break;
                     }
-                case 17: {
-                        message.totalValue = reader.double();
-                        break;
-                    }
                 case 18: {
                         message.status = reader.int32();
                         break;
                     }
-                case 19: {
-                        message.monthSales = reader.int64();
-                        break;
-                    }
-                case 20: {
-                        message.isHot = reader.bool();
-                        break;
-                    }
                 case 21: {
                         message.remark = reader.string();
+                        break;
+                    }
+                case 22: {
+                        message.categoryId = reader.int64();
+                        break;
+                    }
+                case 23: {
+                        message.categoryName = reader.string();
+                        break;
+                    }
+                case 24: {
+                        message.brand = reader.string();
+                        break;
+                    }
+                case 25: {
+                        message.mainUnitId = reader.int64();
+                        break;
+                    }
+                case 26: {
+                        message.reorderPoint = reader.int64();
+                        break;
+                    }
+                case 27: {
+                        message.safetyStock = reader.int64();
+                        break;
+                    }
+                case 28: {
+                        message.abcClass = reader.string();
+                        break;
+                    }
+                case 29: {
+                        message.leadTimeDays = reader.int32();
+                        break;
+                    }
+                case 30: {
+                        message.moq = reader.int32();
+                        break;
+                    }
+                case 31: {
+                        message.standardCost = reader.double();
+                        break;
+                    }
+                case 32: {
+                        message.enableBatch = reader.bool();
                         break;
                     }
                 default:
@@ -12537,9 +12664,6 @@ $root.pbErpProduct = (function() {
             if (message.name != null && message.hasOwnProperty("name"))
                 if (!$util.isString(message.name))
                     return "name: string expected";
-            if (message.category != null && message.hasOwnProperty("category"))
-                if (!$util.isString(message.category))
-                    return "category: string expected";
             if (message.spec != null && message.hasOwnProperty("spec"))
                 if (!$util.isString(message.spec))
                     return "spec: string expected";
@@ -12549,9 +12673,6 @@ $root.pbErpProduct = (function() {
             if (message.costPrice != null && message.hasOwnProperty("costPrice"))
                 if (typeof message.costPrice !== "number")
                     return "costPrice: number expected";
-            if (message.salePrice != null && message.hasOwnProperty("salePrice"))
-                if (typeof message.salePrice !== "number")
-                    return "salePrice: number expected";
             if (message.stock != null && message.hasOwnProperty("stock"))
                 if (!$util.isInteger(message.stock) && !(message.stock && $util.isInteger(message.stock.low) && $util.isInteger(message.stock.high)))
                     return "stock: integer|Long expected";
@@ -12570,28 +12691,45 @@ $root.pbErpProduct = (function() {
             if (message.location != null && message.hasOwnProperty("location"))
                 if (!$util.isString(message.location))
                     return "location: string expected";
-            if (message.totalValue != null && message.hasOwnProperty("totalValue"))
-                if (typeof message.totalValue !== "number")
-                    return "totalValue: number expected";
             if (message.status != null && message.hasOwnProperty("status"))
-                switch (message.status) {
-                default:
-                    return "status: enum value expected";
-                case 0:
-                case 1:
-                case 2:
-                case 3:
-                    break;
-                }
-            if (message.monthSales != null && message.hasOwnProperty("monthSales"))
-                if (!$util.isInteger(message.monthSales) && !(message.monthSales && $util.isInteger(message.monthSales.low) && $util.isInteger(message.monthSales.high)))
-                    return "monthSales: integer|Long expected";
-            if (message.isHot != null && message.hasOwnProperty("isHot"))
-                if (typeof message.isHot !== "boolean")
-                    return "isHot: boolean expected";
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.categoryId != null && message.hasOwnProperty("categoryId"))
+                if (!$util.isInteger(message.categoryId) && !(message.categoryId && $util.isInteger(message.categoryId.low) && $util.isInteger(message.categoryId.high)))
+                    return "categoryId: integer|Long expected";
+            if (message.categoryName != null && message.hasOwnProperty("categoryName"))
+                if (!$util.isString(message.categoryName))
+                    return "categoryName: string expected";
+            if (message.brand != null && message.hasOwnProperty("brand"))
+                if (!$util.isString(message.brand))
+                    return "brand: string expected";
+            if (message.mainUnitId != null && message.hasOwnProperty("mainUnitId"))
+                if (!$util.isInteger(message.mainUnitId) && !(message.mainUnitId && $util.isInteger(message.mainUnitId.low) && $util.isInteger(message.mainUnitId.high)))
+                    return "mainUnitId: integer|Long expected";
+            if (message.reorderPoint != null && message.hasOwnProperty("reorderPoint"))
+                if (!$util.isInteger(message.reorderPoint) && !(message.reorderPoint && $util.isInteger(message.reorderPoint.low) && $util.isInteger(message.reorderPoint.high)))
+                    return "reorderPoint: integer|Long expected";
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (!$util.isInteger(message.safetyStock) && !(message.safetyStock && $util.isInteger(message.safetyStock.low) && $util.isInteger(message.safetyStock.high)))
+                    return "safetyStock: integer|Long expected";
+            if (message.abcClass != null && message.hasOwnProperty("abcClass"))
+                if (!$util.isString(message.abcClass))
+                    return "abcClass: string expected";
+            if (message.leadTimeDays != null && message.hasOwnProperty("leadTimeDays"))
+                if (!$util.isInteger(message.leadTimeDays))
+                    return "leadTimeDays: integer expected";
+            if (message.moq != null && message.hasOwnProperty("moq"))
+                if (!$util.isInteger(message.moq))
+                    return "moq: integer expected";
+            if (message.standardCost != null && message.hasOwnProperty("standardCost"))
+                if (typeof message.standardCost !== "number")
+                    return "standardCost: number expected";
+            if (message.enableBatch != null && message.hasOwnProperty("enableBatch"))
+                if (typeof message.enableBatch !== "boolean")
+                    return "enableBatch: boolean expected";
             return null;
         };
 
@@ -12624,16 +12762,12 @@ $root.pbErpProduct = (function() {
                 message.code = String(object.code);
             if (object.name != null)
                 message.name = String(object.name);
-            if (object.category != null)
-                message.category = String(object.category);
             if (object.spec != null)
                 message.spec = String(object.spec);
             if (object.unit != null)
                 message.unit = String(object.unit);
             if (object.costPrice != null)
                 message.costPrice = Number(object.costPrice);
-            if (object.salePrice != null)
-                message.salePrice = Number(object.salePrice);
             if (object.stock != null)
                 if ($util.Long)
                     (message.stock = $util.Long.fromValue(object.stock)).unsigned = false;
@@ -12667,45 +12801,60 @@ $root.pbErpProduct = (function() {
                 message.supplier = String(object.supplier);
             if (object.location != null)
                 message.location = String(object.location);
-            if (object.totalValue != null)
-                message.totalValue = Number(object.totalValue);
-            switch (object.status) {
-            default:
-                if (typeof object.status === "number") {
-                    message.status = object.status;
-                    break;
-                }
-                break;
-            case "INVENTORY_UNKNOWN":
-            case 0:
-                message.status = 0;
-                break;
-            case "INVENTORY_NORMAL":
-            case 1:
-                message.status = 1;
-                break;
-            case "INVENTORY_LOW":
-            case 2:
-                message.status = 2;
-                break;
-            case "INVENTORY_CRITICAL":
-            case 3:
-                message.status = 3;
-                break;
-            }
-            if (object.monthSales != null)
-                if ($util.Long)
-                    (message.monthSales = $util.Long.fromValue(object.monthSales)).unsigned = false;
-                else if (typeof object.monthSales === "string")
-                    message.monthSales = parseInt(object.monthSales, 10);
-                else if (typeof object.monthSales === "number")
-                    message.monthSales = object.monthSales;
-                else if (typeof object.monthSales === "object")
-                    message.monthSales = new $util.LongBits(object.monthSales.low >>> 0, object.monthSales.high >>> 0).toNumber();
-            if (object.isHot != null)
-                message.isHot = Boolean(object.isHot);
+            if (object.status != null)
+                message.status = object.status | 0;
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.categoryId != null)
+                if ($util.Long)
+                    (message.categoryId = $util.Long.fromValue(object.categoryId)).unsigned = false;
+                else if (typeof object.categoryId === "string")
+                    message.categoryId = parseInt(object.categoryId, 10);
+                else if (typeof object.categoryId === "number")
+                    message.categoryId = object.categoryId;
+                else if (typeof object.categoryId === "object")
+                    message.categoryId = new $util.LongBits(object.categoryId.low >>> 0, object.categoryId.high >>> 0).toNumber();
+            if (object.categoryName != null)
+                message.categoryName = String(object.categoryName);
+            if (object.brand != null)
+                message.brand = String(object.brand);
+            if (object.mainUnitId != null)
+                if ($util.Long)
+                    (message.mainUnitId = $util.Long.fromValue(object.mainUnitId)).unsigned = false;
+                else if (typeof object.mainUnitId === "string")
+                    message.mainUnitId = parseInt(object.mainUnitId, 10);
+                else if (typeof object.mainUnitId === "number")
+                    message.mainUnitId = object.mainUnitId;
+                else if (typeof object.mainUnitId === "object")
+                    message.mainUnitId = new $util.LongBits(object.mainUnitId.low >>> 0, object.mainUnitId.high >>> 0).toNumber();
+            if (object.reorderPoint != null)
+                if ($util.Long)
+                    (message.reorderPoint = $util.Long.fromValue(object.reorderPoint)).unsigned = false;
+                else if (typeof object.reorderPoint === "string")
+                    message.reorderPoint = parseInt(object.reorderPoint, 10);
+                else if (typeof object.reorderPoint === "number")
+                    message.reorderPoint = object.reorderPoint;
+                else if (typeof object.reorderPoint === "object")
+                    message.reorderPoint = new $util.LongBits(object.reorderPoint.low >>> 0, object.reorderPoint.high >>> 0).toNumber();
+            if (object.safetyStock != null)
+                if ($util.Long)
+                    (message.safetyStock = $util.Long.fromValue(object.safetyStock)).unsigned = false;
+                else if (typeof object.safetyStock === "string")
+                    message.safetyStock = parseInt(object.safetyStock, 10);
+                else if (typeof object.safetyStock === "number")
+                    message.safetyStock = object.safetyStock;
+                else if (typeof object.safetyStock === "object")
+                    message.safetyStock = new $util.LongBits(object.safetyStock.low >>> 0, object.safetyStock.high >>> 0).toNumber();
+            if (object.abcClass != null)
+                message.abcClass = String(object.abcClass);
+            if (object.leadTimeDays != null)
+                message.leadTimeDays = object.leadTimeDays | 0;
+            if (object.moq != null)
+                message.moq = object.moq | 0;
+            if (object.standardCost != null)
+                message.standardCost = Number(object.standardCost);
+            if (object.enableBatch != null)
+                message.enableBatch = Boolean(object.enableBatch);
             return message;
         };
 
@@ -12732,11 +12881,9 @@ $root.pbErpProduct = (function() {
                 object.updatedAt = "";
                 object.code = "";
                 object.name = "";
-                object.category = "";
                 object.spec = "";
                 object.unit = "";
                 object.costPrice = 0;
-                object.salePrice = 0;
                 if ($util.Long) {
                     var long = new $util.Long(0, 0, false);
                     object.stock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
@@ -12755,15 +12902,35 @@ $root.pbErpProduct = (function() {
                 object.avgCost = "";
                 object.supplier = "";
                 object.location = "";
-                object.totalValue = 0;
-                object.status = options.enums === String ? "INVENTORY_UNKNOWN" : 0;
+                object.status = 0;
+                object.remark = "";
                 if ($util.Long) {
                     var long = new $util.Long(0, 0, false);
-                    object.monthSales = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                    object.categoryId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                 } else
-                    object.monthSales = options.longs === String ? "0" : 0;
-                object.isHot = false;
-                object.remark = "";
+                    object.categoryId = options.longs === String ? "0" : 0;
+                object.categoryName = "";
+                object.brand = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.mainUnitId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.mainUnitId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.reorderPoint = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.reorderPoint = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.safetyStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.safetyStock = options.longs === String ? "0" : 0;
+                object.abcClass = "";
+                object.leadTimeDays = 0;
+                object.moq = 0;
+                object.standardCost = 0;
+                object.enableBatch = false;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -12778,16 +12945,12 @@ $root.pbErpProduct = (function() {
                 object.code = message.code;
             if (message.name != null && message.hasOwnProperty("name"))
                 object.name = message.name;
-            if (message.category != null && message.hasOwnProperty("category"))
-                object.category = message.category;
             if (message.spec != null && message.hasOwnProperty("spec"))
                 object.spec = message.spec;
             if (message.unit != null && message.hasOwnProperty("unit"))
                 object.unit = message.unit;
             if (message.costPrice != null && message.hasOwnProperty("costPrice"))
                 object.costPrice = options.json && !isFinite(message.costPrice) ? String(message.costPrice) : message.costPrice;
-            if (message.salePrice != null && message.hasOwnProperty("salePrice"))
-                object.salePrice = options.json && !isFinite(message.salePrice) ? String(message.salePrice) : message.salePrice;
             if (message.stock != null && message.hasOwnProperty("stock"))
                 if (typeof message.stock === "number")
                     object.stock = options.longs === String ? String(message.stock) : message.stock;
@@ -12809,19 +12972,44 @@ $root.pbErpProduct = (function() {
                 object.supplier = message.supplier;
             if (message.location != null && message.hasOwnProperty("location"))
                 object.location = message.location;
-            if (message.totalValue != null && message.hasOwnProperty("totalValue"))
-                object.totalValue = options.json && !isFinite(message.totalValue) ? String(message.totalValue) : message.totalValue;
             if (message.status != null && message.hasOwnProperty("status"))
-                object.status = options.enums === String ? $root.pbErpCommon.InventoryStatus[message.status] === undefined ? message.status : $root.pbErpCommon.InventoryStatus[message.status] : message.status;
-            if (message.monthSales != null && message.hasOwnProperty("monthSales"))
-                if (typeof message.monthSales === "number")
-                    object.monthSales = options.longs === String ? String(message.monthSales) : message.monthSales;
-                else
-                    object.monthSales = options.longs === String ? $util.Long.prototype.toString.call(message.monthSales) : options.longs === Number ? new $util.LongBits(message.monthSales.low >>> 0, message.monthSales.high >>> 0).toNumber() : message.monthSales;
-            if (message.isHot != null && message.hasOwnProperty("isHot"))
-                object.isHot = message.isHot;
+                object.status = message.status;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.categoryId != null && message.hasOwnProperty("categoryId"))
+                if (typeof message.categoryId === "number")
+                    object.categoryId = options.longs === String ? String(message.categoryId) : message.categoryId;
+                else
+                    object.categoryId = options.longs === String ? $util.Long.prototype.toString.call(message.categoryId) : options.longs === Number ? new $util.LongBits(message.categoryId.low >>> 0, message.categoryId.high >>> 0).toNumber() : message.categoryId;
+            if (message.categoryName != null && message.hasOwnProperty("categoryName"))
+                object.categoryName = message.categoryName;
+            if (message.brand != null && message.hasOwnProperty("brand"))
+                object.brand = message.brand;
+            if (message.mainUnitId != null && message.hasOwnProperty("mainUnitId"))
+                if (typeof message.mainUnitId === "number")
+                    object.mainUnitId = options.longs === String ? String(message.mainUnitId) : message.mainUnitId;
+                else
+                    object.mainUnitId = options.longs === String ? $util.Long.prototype.toString.call(message.mainUnitId) : options.longs === Number ? new $util.LongBits(message.mainUnitId.low >>> 0, message.mainUnitId.high >>> 0).toNumber() : message.mainUnitId;
+            if (message.reorderPoint != null && message.hasOwnProperty("reorderPoint"))
+                if (typeof message.reorderPoint === "number")
+                    object.reorderPoint = options.longs === String ? String(message.reorderPoint) : message.reorderPoint;
+                else
+                    object.reorderPoint = options.longs === String ? $util.Long.prototype.toString.call(message.reorderPoint) : options.longs === Number ? new $util.LongBits(message.reorderPoint.low >>> 0, message.reorderPoint.high >>> 0).toNumber() : message.reorderPoint;
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (typeof message.safetyStock === "number")
+                    object.safetyStock = options.longs === String ? String(message.safetyStock) : message.safetyStock;
+                else
+                    object.safetyStock = options.longs === String ? $util.Long.prototype.toString.call(message.safetyStock) : options.longs === Number ? new $util.LongBits(message.safetyStock.low >>> 0, message.safetyStock.high >>> 0).toNumber() : message.safetyStock;
+            if (message.abcClass != null && message.hasOwnProperty("abcClass"))
+                object.abcClass = message.abcClass;
+            if (message.leadTimeDays != null && message.hasOwnProperty("leadTimeDays"))
+                object.leadTimeDays = message.leadTimeDays;
+            if (message.moq != null && message.hasOwnProperty("moq"))
+                object.moq = message.moq;
+            if (message.standardCost != null && message.hasOwnProperty("standardCost"))
+                object.standardCost = options.json && !isFinite(message.standardCost) ? String(message.standardCost) : message.standardCost;
+            if (message.enableBatch != null && message.hasOwnProperty("enableBatch"))
+                object.enableBatch = message.enableBatch;
             return object;
         };
 
@@ -12864,6 +13052,7 @@ $root.pbErpProduct = (function() {
          * @property {pbErpProduct.IProductModel|null} [query] FindProductArgs query
          * @property {string|null} [keyword] FindProductArgs keyword
          * @property {Array.<string>|null} [categories] FindProductArgs categories
+         * @property {Array.<number|Long>|null} [categoryIds] FindProductArgs categoryIds
          */
 
         /**
@@ -12876,6 +13065,7 @@ $root.pbErpProduct = (function() {
          */
         function FindProductArgs(properties) {
             this.categories = [];
+            this.categoryIds = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -12915,6 +13105,14 @@ $root.pbErpProduct = (function() {
         FindProductArgs.prototype.categories = $util.emptyArray;
 
         /**
+         * FindProductArgs categoryIds.
+         * @member {Array.<number|Long>} categoryIds
+         * @memberof pbErpProduct.FindProductArgs
+         * @instance
+         */
+        FindProductArgs.prototype.categoryIds = $util.emptyArray;
+
+        /**
          * Creates a new FindProductArgs instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.FindProductArgs
@@ -12947,6 +13145,12 @@ $root.pbErpProduct = (function() {
             if (message.categories != null && message.categories.length)
                 for (var i = 0; i < message.categories.length; ++i)
                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.categories[i]);
+            if (message.categoryIds != null && message.categoryIds.length) {
+                writer.uint32(/* id 5, wireType 2 =*/42).fork();
+                for (var i = 0; i < message.categoryIds.length; ++i)
+                    writer.int64(message.categoryIds[i]);
+                writer.ldelim();
+            }
             return writer;
         };
 
@@ -12999,6 +13203,17 @@ $root.pbErpProduct = (function() {
                         if (!(message.categories && message.categories.length))
                             message.categories = [];
                         message.categories.push(reader.string());
+                        break;
+                    }
+                case 5: {
+                        if (!(message.categoryIds && message.categoryIds.length))
+                            message.categoryIds = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.categoryIds.push(reader.int64());
+                        } else
+                            message.categoryIds.push(reader.int64());
                         break;
                     }
                 default:
@@ -13056,6 +13271,13 @@ $root.pbErpProduct = (function() {
                     if (!$util.isString(message.categories[i]))
                         return "categories: string[] expected";
             }
+            if (message.categoryIds != null && message.hasOwnProperty("categoryIds")) {
+                if (!Array.isArray(message.categoryIds))
+                    return "categoryIds: array expected";
+                for (var i = 0; i < message.categoryIds.length; ++i)
+                    if (!$util.isInteger(message.categoryIds[i]) && !(message.categoryIds[i] && $util.isInteger(message.categoryIds[i].low) && $util.isInteger(message.categoryIds[i].high)))
+                        return "categoryIds: integer|Long[] expected";
+            }
             return null;
         };
 
@@ -13090,6 +13312,20 @@ $root.pbErpProduct = (function() {
                 for (var i = 0; i < object.categories.length; ++i)
                     message.categories[i] = String(object.categories[i]);
             }
+            if (object.categoryIds) {
+                if (!Array.isArray(object.categoryIds))
+                    throw TypeError(".pbErpProduct.FindProductArgs.categoryIds: array expected");
+                message.categoryIds = [];
+                for (var i = 0; i < object.categoryIds.length; ++i)
+                    if ($util.Long)
+                        (message.categoryIds[i] = $util.Long.fromValue(object.categoryIds[i])).unsigned = false;
+                    else if (typeof object.categoryIds[i] === "string")
+                        message.categoryIds[i] = parseInt(object.categoryIds[i], 10);
+                    else if (typeof object.categoryIds[i] === "number")
+                        message.categoryIds[i] = object.categoryIds[i];
+                    else if (typeof object.categoryIds[i] === "object")
+                        message.categoryIds[i] = new $util.LongBits(object.categoryIds[i].low >>> 0, object.categoryIds[i].high >>> 0).toNumber();
+            }
             return message;
         };
 
@@ -13106,8 +13342,10 @@ $root.pbErpProduct = (function() {
             if (!options)
                 options = {};
             var object = {};
-            if (options.arrays || options.defaults)
+            if (options.arrays || options.defaults) {
                 object.categories = [];
+                object.categoryIds = [];
+            }
             if (options.defaults) {
                 object.pageInfo = null;
                 object.query = null;
@@ -13123,6 +13361,14 @@ $root.pbErpProduct = (function() {
                 object.categories = [];
                 for (var j = 0; j < message.categories.length; ++j)
                     object.categories[j] = message.categories[j];
+            }
+            if (message.categoryIds && message.categoryIds.length) {
+                object.categoryIds = [];
+                for (var j = 0; j < message.categoryIds.length; ++j)
+                    if (typeof message.categoryIds[j] === "number")
+                        object.categoryIds[j] = options.longs === String ? String(message.categoryIds[j]) : message.categoryIds[j];
+                    else
+                        object.categoryIds[j] = options.longs === String ? $util.Long.prototype.toString.call(message.categoryIds[j]) : options.longs === Number ? new $util.LongBits(message.categoryIds[j].low >>> 0, message.categoryIds[j].high >>> 0).toNumber() : message.categoryIds[j];
             }
             return object;
         };
@@ -15499,6 +15745,270 @@ $root.pbErpProduct = (function() {
          * @instance
          * @param {pbErpProduct.IFindProductSkuByBarcodeArgs} request FindProductSkuByBarcodeArgs message or plain object
          * @returns {Promise<pbErpProduct.FindProductSkuByBarcodeReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#createProductBatch}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef CreateProductBatchCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls CreateProductBatch.
+         * @function createProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductBatch} request ProductBatch message or plain object
+         * @param {pbErpProduct.ProductService.CreateProductBatchCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.createProductBatch = function createProductBatch(request, callback) {
+            return this.rpcCall(createProductBatch, $root.pbErpProduct.ProductBatch, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "CreateProductBatch" });
+
+        /**
+         * Calls CreateProductBatch.
+         * @function createProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductBatch} request ProductBatch message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#updateProductBatch}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef UpdateProductBatchCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateProductBatch.
+         * @function updateProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductBatch} request ProductBatch message or plain object
+         * @param {pbErpProduct.ProductService.UpdateProductBatchCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.updateProductBatch = function updateProductBatch(request, callback) {
+            return this.rpcCall(updateProductBatch, $root.pbErpProduct.ProductBatch, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateProductBatch" });
+
+        /**
+         * Calls UpdateProductBatch.
+         * @function updateProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IProductBatch} request ProductBatch message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#deleteProductBatch}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef DeleteProductBatchCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteProductBatch.
+         * @function deleteProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @param {pbErpProduct.ProductService.DeleteProductBatchCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.deleteProductBatch = function deleteProductBatch(request, callback) {
+            return this.rpcCall(deleteProductBatch, $root.pbcommon.IdArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteProductBatch" });
+
+        /**
+         * Calls DeleteProductBatch.
+         * @function deleteProductBatch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#findProductBatchList}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef FindProductBatchListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpProduct.FindProductBatchReply} [response] FindProductBatchReply
+         */
+
+        /**
+         * Calls FindProductBatchList.
+         * @function findProductBatchList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindProductBatchArgs} request FindProductBatchArgs message or plain object
+         * @param {pbErpProduct.ProductService.FindProductBatchListCallback} callback Node-style callback called with the error, if any, and FindProductBatchReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.findProductBatchList = function findProductBatchList(request, callback) {
+            return this.rpcCall(findProductBatchList, $root.pbErpProduct.FindProductBatchArgs, $root.pbErpProduct.FindProductBatchReply, request, callback);
+        }, "name", { value: "FindProductBatchList" });
+
+        /**
+         * Calls FindProductBatchList.
+         * @function findProductBatchList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindProductBatchArgs} request FindProductBatchArgs message or plain object
+         * @returns {Promise<pbErpProduct.FindProductBatchReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#createUom}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef CreateUomCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls CreateUom.
+         * @function createUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IUom} request Uom message or plain object
+         * @param {pbErpProduct.ProductService.CreateUomCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.createUom = function createUom(request, callback) {
+            return this.rpcCall(createUom, $root.pbErpProduct.Uom, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "CreateUom" });
+
+        /**
+         * Calls CreateUom.
+         * @function createUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IUom} request Uom message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#updateUom}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef UpdateUomCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateUom.
+         * @function updateUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IUom} request Uom message or plain object
+         * @param {pbErpProduct.ProductService.UpdateUomCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.updateUom = function updateUom(request, callback) {
+            return this.rpcCall(updateUom, $root.pbErpProduct.Uom, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateUom" });
+
+        /**
+         * Calls UpdateUom.
+         * @function updateUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IUom} request Uom message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#deleteUom}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef DeleteUomCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteUom.
+         * @function deleteUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @param {pbErpProduct.ProductService.DeleteUomCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.deleteUom = function deleteUom(request, callback) {
+            return this.rpcCall(deleteUom, $root.pbcommon.IdArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteUom" });
+
+        /**
+         * Calls DeleteUom.
+         * @function deleteUom
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#findUomList}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef FindUomListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpProduct.FindUomReply} [response] FindUomReply
+         */
+
+        /**
+         * Calls FindUomList.
+         * @function findUomList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindUomArgs} request FindUomArgs message or plain object
+         * @param {pbErpProduct.ProductService.FindUomListCallback} callback Node-style callback called with the error, if any, and FindUomReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.findUomList = function findUomList(request, callback) {
+            return this.rpcCall(findUomList, $root.pbErpProduct.FindUomArgs, $root.pbErpProduct.FindUomReply, request, callback);
+        }, "name", { value: "FindUomList" });
+
+        /**
+         * Calls FindUomList.
+         * @function findUomList
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IFindUomArgs} request FindUomArgs message or plain object
+         * @returns {Promise<pbErpProduct.FindUomReply>} Promise
          * @variation 2
          */
 
@@ -19841,6 +20351,2405 @@ $root.pbErpProduct = (function() {
         };
 
         return FindProductSkuByBarcodeReply;
+    })();
+
+    pbErpProduct.ProductBatch = (function() {
+
+        /**
+         * Properties of a ProductBatch.
+         * @memberof pbErpProduct
+         * @interface IProductBatch
+         * @property {number|Long|null} [id] ProductBatch id
+         * @property {string|null} [createdAt] ProductBatch createdAt
+         * @property {string|null} [updatedAt] ProductBatch updatedAt
+         * @property {number|Long|null} [skuId] ProductBatch skuId
+         * @property {string|null} [batchNo] ProductBatch batchNo
+         * @property {string|null} [productionDate] ProductBatch productionDate
+         * @property {string|null} [expiryDate] ProductBatch expiryDate
+         * @property {number|null} [inboundCost] ProductBatch inboundCost
+         * @property {number|null} [status] ProductBatch status
+         * @property {number|Long|null} [initialQty] ProductBatch initialQty
+         * @property {string|null} [remark] ProductBatch remark
+         */
+
+        /**
+         * Constructs a new ProductBatch.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ProductBatch.
+         * @implements IProductBatch
+         * @constructor
+         * @param {pbErpProduct.IProductBatch=} [properties] Properties to set
+         */
+        function ProductBatch(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ProductBatch id.
+         * @member {number|Long} id
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductBatch createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.createdAt = "";
+
+        /**
+         * ProductBatch updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.updatedAt = "";
+
+        /**
+         * ProductBatch skuId.
+         * @member {number|Long} skuId
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.skuId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductBatch batchNo.
+         * @member {string} batchNo
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.batchNo = "";
+
+        /**
+         * ProductBatch productionDate.
+         * @member {string} productionDate
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.productionDate = "";
+
+        /**
+         * ProductBatch expiryDate.
+         * @member {string} expiryDate
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.expiryDate = "";
+
+        /**
+         * ProductBatch inboundCost.
+         * @member {number} inboundCost
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.inboundCost = 0;
+
+        /**
+         * ProductBatch status.
+         * @member {number} status
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.status = 0;
+
+        /**
+         * ProductBatch initialQty.
+         * @member {number|Long} initialQty
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.initialQty = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductBatch remark.
+         * @member {string} remark
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         */
+        ProductBatch.prototype.remark = "";
+
+        /**
+         * Creates a new ProductBatch instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {pbErpProduct.IProductBatch=} [properties] Properties to set
+         * @returns {pbErpProduct.ProductBatch} ProductBatch instance
+         */
+        ProductBatch.create = function create(properties) {
+            return new ProductBatch(properties);
+        };
+
+        /**
+         * Encodes the specified ProductBatch message. Does not implicitly {@link pbErpProduct.ProductBatch.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {pbErpProduct.IProductBatch} message ProductBatch message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductBatch.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.skuId);
+            if (message.batchNo != null && Object.hasOwnProperty.call(message, "batchNo"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.batchNo);
+            if (message.productionDate != null && Object.hasOwnProperty.call(message, "productionDate"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.productionDate);
+            if (message.expiryDate != null && Object.hasOwnProperty.call(message, "expiryDate"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.expiryDate);
+            if (message.inboundCost != null && Object.hasOwnProperty.call(message, "inboundCost"))
+                writer.uint32(/* id 8, wireType 1 =*/65).double(message.inboundCost);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.status);
+            if (message.initialQty != null && Object.hasOwnProperty.call(message, "initialQty"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int64(message.initialQty);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 11, wireType 2 =*/90).string(message.remark);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ProductBatch message, length delimited. Does not implicitly {@link pbErpProduct.ProductBatch.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {pbErpProduct.IProductBatch} message ProductBatch message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductBatch.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ProductBatch message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ProductBatch} ProductBatch
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductBatch.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ProductBatch();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.skuId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.batchNo = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.productionDate = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.expiryDate = reader.string();
+                        break;
+                    }
+                case 8: {
+                        message.inboundCost = reader.double();
+                        break;
+                    }
+                case 9: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                case 10: {
+                        message.initialQty = reader.int64();
+                        break;
+                    }
+                case 11: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ProductBatch message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ProductBatch} ProductBatch
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductBatch.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ProductBatch message.
+         * @function verify
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ProductBatch.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isInteger(message.skuId) && !(message.skuId && $util.isInteger(message.skuId.low) && $util.isInteger(message.skuId.high)))
+                    return "skuId: integer|Long expected";
+            if (message.batchNo != null && message.hasOwnProperty("batchNo"))
+                if (!$util.isString(message.batchNo))
+                    return "batchNo: string expected";
+            if (message.productionDate != null && message.hasOwnProperty("productionDate"))
+                if (!$util.isString(message.productionDate))
+                    return "productionDate: string expected";
+            if (message.expiryDate != null && message.hasOwnProperty("expiryDate"))
+                if (!$util.isString(message.expiryDate))
+                    return "expiryDate: string expected";
+            if (message.inboundCost != null && message.hasOwnProperty("inboundCost"))
+                if (typeof message.inboundCost !== "number")
+                    return "inboundCost: number expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            if (message.initialQty != null && message.hasOwnProperty("initialQty"))
+                if (!$util.isInteger(message.initialQty) && !(message.initialQty && $util.isInteger(message.initialQty.low) && $util.isInteger(message.initialQty.high)))
+                    return "initialQty: integer|Long expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a ProductBatch message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ProductBatch} ProductBatch
+         */
+        ProductBatch.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ProductBatch)
+                return object;
+            var message = new $root.pbErpProduct.ProductBatch();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.skuId != null)
+                if ($util.Long)
+                    (message.skuId = $util.Long.fromValue(object.skuId)).unsigned = false;
+                else if (typeof object.skuId === "string")
+                    message.skuId = parseInt(object.skuId, 10);
+                else if (typeof object.skuId === "number")
+                    message.skuId = object.skuId;
+                else if (typeof object.skuId === "object")
+                    message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
+            if (object.batchNo != null)
+                message.batchNo = String(object.batchNo);
+            if (object.productionDate != null)
+                message.productionDate = String(object.productionDate);
+            if (object.expiryDate != null)
+                message.expiryDate = String(object.expiryDate);
+            if (object.inboundCost != null)
+                message.inboundCost = Number(object.inboundCost);
+            if (object.status != null)
+                message.status = object.status | 0;
+            if (object.initialQty != null)
+                if ($util.Long)
+                    (message.initialQty = $util.Long.fromValue(object.initialQty)).unsigned = false;
+                else if (typeof object.initialQty === "string")
+                    message.initialQty = parseInt(object.initialQty, 10);
+                else if (typeof object.initialQty === "number")
+                    message.initialQty = object.initialQty;
+                else if (typeof object.initialQty === "object")
+                    message.initialQty = new $util.LongBits(object.initialQty.low >>> 0, object.initialQty.high >>> 0).toNumber();
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ProductBatch message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {pbErpProduct.ProductBatch} message ProductBatch
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ProductBatch.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.skuId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.skuId = options.longs === String ? "0" : 0;
+                object.batchNo = "";
+                object.productionDate = "";
+                object.expiryDate = "";
+                object.inboundCost = 0;
+                object.status = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.initialQty = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.initialQty = options.longs === String ? "0" : 0;
+                object.remark = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (typeof message.skuId === "number")
+                    object.skuId = options.longs === String ? String(message.skuId) : message.skuId;
+                else
+                    object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
+            if (message.batchNo != null && message.hasOwnProperty("batchNo"))
+                object.batchNo = message.batchNo;
+            if (message.productionDate != null && message.hasOwnProperty("productionDate"))
+                object.productionDate = message.productionDate;
+            if (message.expiryDate != null && message.hasOwnProperty("expiryDate"))
+                object.expiryDate = message.expiryDate;
+            if (message.inboundCost != null && message.hasOwnProperty("inboundCost"))
+                object.inboundCost = options.json && !isFinite(message.inboundCost) ? String(message.inboundCost) : message.inboundCost;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            if (message.initialQty != null && message.hasOwnProperty("initialQty"))
+                if (typeof message.initialQty === "number")
+                    object.initialQty = options.longs === String ? String(message.initialQty) : message.initialQty;
+                else
+                    object.initialQty = options.longs === String ? $util.Long.prototype.toString.call(message.initialQty) : options.longs === Number ? new $util.LongBits(message.initialQty.low >>> 0, message.initialQty.high >>> 0).toNumber() : message.initialQty;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            return object;
+        };
+
+        /**
+         * Converts this ProductBatch to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ProductBatch
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ProductBatch.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ProductBatch
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ProductBatch
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ProductBatch.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ProductBatch";
+        };
+
+        return ProductBatch;
+    })();
+
+    pbErpProduct.FindProductBatchArgs = (function() {
+
+        /**
+         * Properties of a FindProductBatchArgs.
+         * @memberof pbErpProduct
+         * @interface IFindProductBatchArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindProductBatchArgs pageInfo
+         * @property {number|Long|null} [skuId] FindProductBatchArgs skuId
+         * @property {number|null} [status] FindProductBatchArgs status
+         * @property {string|null} [keyword] FindProductBatchArgs keyword
+         */
+
+        /**
+         * Constructs a new FindProductBatchArgs.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindProductBatchArgs.
+         * @implements IFindProductBatchArgs
+         * @constructor
+         * @param {pbErpProduct.IFindProductBatchArgs=} [properties] Properties to set
+         */
+        function FindProductBatchArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductBatchArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @instance
+         */
+        FindProductBatchArgs.prototype.pageInfo = null;
+
+        /**
+         * FindProductBatchArgs skuId.
+         * @member {number|Long} skuId
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @instance
+         */
+        FindProductBatchArgs.prototype.skuId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindProductBatchArgs status.
+         * @member {number} status
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @instance
+         */
+        FindProductBatchArgs.prototype.status = 0;
+
+        /**
+         * FindProductBatchArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @instance
+         */
+        FindProductBatchArgs.prototype.keyword = "";
+
+        /**
+         * Creates a new FindProductBatchArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {pbErpProduct.IFindProductBatchArgs=} [properties] Properties to set
+         * @returns {pbErpProduct.FindProductBatchArgs} FindProductBatchArgs instance
+         */
+        FindProductBatchArgs.create = function create(properties) {
+            return new FindProductBatchArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductBatchArgs message. Does not implicitly {@link pbErpProduct.FindProductBatchArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {pbErpProduct.IFindProductBatchArgs} message FindProductBatchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductBatchArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.skuId);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.status);
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.keyword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductBatchArgs message, length delimited. Does not implicitly {@link pbErpProduct.FindProductBatchArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {pbErpProduct.IFindProductBatchArgs} message FindProductBatchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductBatchArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductBatchArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindProductBatchArgs} FindProductBatchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductBatchArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindProductBatchArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.skuId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductBatchArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindProductBatchArgs} FindProductBatchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductBatchArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductBatchArgs message.
+         * @function verify
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductBatchArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isInteger(message.skuId) && !(message.skuId && $util.isInteger(message.skuId.low) && $util.isInteger(message.skuId.high)))
+                    return "skuId: integer|Long expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductBatchArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindProductBatchArgs} FindProductBatchArgs
+         */
+        FindProductBatchArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindProductBatchArgs)
+                return object;
+            var message = new $root.pbErpProduct.FindProductBatchArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpProduct.FindProductBatchArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.skuId != null)
+                if ($util.Long)
+                    (message.skuId = $util.Long.fromValue(object.skuId)).unsigned = false;
+                else if (typeof object.skuId === "string")
+                    message.skuId = parseInt(object.skuId, 10);
+                else if (typeof object.skuId === "number")
+                    message.skuId = object.skuId;
+                else if (typeof object.skuId === "object")
+                    message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
+            if (object.status != null)
+                message.status = object.status | 0;
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductBatchArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {pbErpProduct.FindProductBatchArgs} message FindProductBatchArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductBatchArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.skuId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.skuId = options.longs === String ? "0" : 0;
+                object.status = 0;
+                object.keyword = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (typeof message.skuId === "number")
+                    object.skuId = options.longs === String ? String(message.skuId) : message.skuId;
+                else
+                    object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductBatchArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductBatchArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductBatchArgs
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindProductBatchArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductBatchArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindProductBatchArgs";
+        };
+
+        return FindProductBatchArgs;
+    })();
+
+    pbErpProduct.FindProductBatchReply = (function() {
+
+        /**
+         * Properties of a FindProductBatchReply.
+         * @memberof pbErpProduct
+         * @interface IFindProductBatchReply
+         * @property {pbcommon.EnumCode|null} [code] FindProductBatchReply code
+         * @property {string|null} [msg] FindProductBatchReply msg
+         * @property {pbErpProduct.IProductBatch|null} [data] FindProductBatchReply data
+         * @property {Array.<pbErpProduct.IProductBatch>|null} [list] FindProductBatchReply list
+         * @property {number|Long|null} [total] FindProductBatchReply total
+         */
+
+        /**
+         * Constructs a new FindProductBatchReply.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindProductBatchReply.
+         * @implements IFindProductBatchReply
+         * @constructor
+         * @param {pbErpProduct.IFindProductBatchReply=} [properties] Properties to set
+         */
+        function FindProductBatchReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductBatchReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         */
+        FindProductBatchReply.prototype.code = 0;
+
+        /**
+         * FindProductBatchReply msg.
+         * @member {string} msg
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         */
+        FindProductBatchReply.prototype.msg = "";
+
+        /**
+         * FindProductBatchReply data.
+         * @member {pbErpProduct.IProductBatch|null|undefined} data
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         */
+        FindProductBatchReply.prototype.data = null;
+
+        /**
+         * FindProductBatchReply list.
+         * @member {Array.<pbErpProduct.IProductBatch>} list
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         */
+        FindProductBatchReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindProductBatchReply total.
+         * @member {number|Long} total
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         */
+        FindProductBatchReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindProductBatchReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {pbErpProduct.IFindProductBatchReply=} [properties] Properties to set
+         * @returns {pbErpProduct.FindProductBatchReply} FindProductBatchReply instance
+         */
+        FindProductBatchReply.create = function create(properties) {
+            return new FindProductBatchReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductBatchReply message. Does not implicitly {@link pbErpProduct.FindProductBatchReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {pbErpProduct.IFindProductBatchReply} message FindProductBatchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductBatchReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpProduct.ProductBatch.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpProduct.ProductBatch.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductBatchReply message, length delimited. Does not implicitly {@link pbErpProduct.FindProductBatchReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {pbErpProduct.IFindProductBatchReply} message FindProductBatchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductBatchReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductBatchReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindProductBatchReply} FindProductBatchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductBatchReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindProductBatchReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbErpProduct.ProductBatch.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpProduct.ProductBatch.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductBatchReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindProductBatchReply} FindProductBatchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductBatchReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductBatchReply message.
+         * @function verify
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductBatchReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpProduct.ProductBatch.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpProduct.ProductBatch.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductBatchReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindProductBatchReply} FindProductBatchReply
+         */
+        FindProductBatchReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindProductBatchReply)
+                return object;
+            var message = new $root.pbErpProduct.FindProductBatchReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpProduct.FindProductBatchReply.data: object expected");
+                message.data = $root.pbErpProduct.ProductBatch.fromObject(object.data);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpProduct.FindProductBatchReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpProduct.FindProductBatchReply.list: object expected");
+                    message.list[i] = $root.pbErpProduct.ProductBatch.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductBatchReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {pbErpProduct.FindProductBatchReply} message FindProductBatchReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductBatchReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpProduct.ProductBatch.toObject(message.data, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpProduct.ProductBatch.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductBatchReply to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductBatchReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductBatchReply
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindProductBatchReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductBatchReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindProductBatchReply";
+        };
+
+        return FindProductBatchReply;
+    })();
+
+    pbErpProduct.Uom = (function() {
+
+        /**
+         * Properties of an Uom.
+         * @memberof pbErpProduct
+         * @interface IUom
+         * @property {number|Long|null} [id] Uom id
+         * @property {string|null} [name] Uom name
+         * @property {string|null} [code] Uom code
+         * @property {number|null} [status] Uom status
+         * @property {string|null} [remark] Uom remark
+         */
+
+        /**
+         * Constructs a new Uom.
+         * @memberof pbErpProduct
+         * @classdesc Represents an Uom.
+         * @implements IUom
+         * @constructor
+         * @param {pbErpProduct.IUom=} [properties] Properties to set
+         */
+        function Uom(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Uom id.
+         * @member {number|Long} id
+         * @memberof pbErpProduct.Uom
+         * @instance
+         */
+        Uom.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Uom name.
+         * @member {string} name
+         * @memberof pbErpProduct.Uom
+         * @instance
+         */
+        Uom.prototype.name = "";
+
+        /**
+         * Uom code.
+         * @member {string} code
+         * @memberof pbErpProduct.Uom
+         * @instance
+         */
+        Uom.prototype.code = "";
+
+        /**
+         * Uom status.
+         * @member {number} status
+         * @memberof pbErpProduct.Uom
+         * @instance
+         */
+        Uom.prototype.status = 0;
+
+        /**
+         * Uom remark.
+         * @member {string} remark
+         * @memberof pbErpProduct.Uom
+         * @instance
+         */
+        Uom.prototype.remark = "";
+
+        /**
+         * Creates a new Uom instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {pbErpProduct.IUom=} [properties] Properties to set
+         * @returns {pbErpProduct.Uom} Uom instance
+         */
+        Uom.create = function create(properties) {
+            return new Uom(properties);
+        };
+
+        /**
+         * Encodes the specified Uom message. Does not implicitly {@link pbErpProduct.Uom.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {pbErpProduct.IUom} message Uom message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Uom.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.name);
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.code);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.status);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.remark);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified Uom message, length delimited. Does not implicitly {@link pbErpProduct.Uom.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {pbErpProduct.IUom} message Uom message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Uom.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an Uom message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.Uom} Uom
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Uom.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.Uom();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.name = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.code = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an Uom message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.Uom} Uom
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Uom.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an Uom message.
+         * @function verify
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        Uom.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.name != null && message.hasOwnProperty("name"))
+                if (!$util.isString(message.name))
+                    return "name: string expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                if (!$util.isString(message.code))
+                    return "code: string expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            return null;
+        };
+
+        /**
+         * Creates an Uom message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.Uom} Uom
+         */
+        Uom.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.Uom)
+                return object;
+            var message = new $root.pbErpProduct.Uom();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.name != null)
+                message.name = String(object.name);
+            if (object.code != null)
+                message.code = String(object.code);
+            if (object.status != null)
+                message.status = object.status | 0;
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an Uom message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {pbErpProduct.Uom} message Uom
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        Uom.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.name = "";
+                object.code = "";
+                object.status = 0;
+                object.remark = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.name != null && message.hasOwnProperty("name"))
+                object.name = message.name;
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = message.code;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            return object;
+        };
+
+        /**
+         * Converts this Uom to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.Uom
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        Uom.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for Uom
+         * @function getTypeUrl
+         * @memberof pbErpProduct.Uom
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        Uom.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.Uom";
+        };
+
+        return Uom;
+    })();
+
+    pbErpProduct.FindUomArgs = (function() {
+
+        /**
+         * Properties of a FindUomArgs.
+         * @memberof pbErpProduct
+         * @interface IFindUomArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindUomArgs pageInfo
+         * @property {pbErpProduct.IUom|null} [query] FindUomArgs query
+         */
+
+        /**
+         * Constructs a new FindUomArgs.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindUomArgs.
+         * @implements IFindUomArgs
+         * @constructor
+         * @param {pbErpProduct.IFindUomArgs=} [properties] Properties to set
+         */
+        function FindUomArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindUomArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpProduct.FindUomArgs
+         * @instance
+         */
+        FindUomArgs.prototype.pageInfo = null;
+
+        /**
+         * FindUomArgs query.
+         * @member {pbErpProduct.IUom|null|undefined} query
+         * @memberof pbErpProduct.FindUomArgs
+         * @instance
+         */
+        FindUomArgs.prototype.query = null;
+
+        /**
+         * Creates a new FindUomArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {pbErpProduct.IFindUomArgs=} [properties] Properties to set
+         * @returns {pbErpProduct.FindUomArgs} FindUomArgs instance
+         */
+        FindUomArgs.create = function create(properties) {
+            return new FindUomArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindUomArgs message. Does not implicitly {@link pbErpProduct.FindUomArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {pbErpProduct.IFindUomArgs} message FindUomArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindUomArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.query != null && Object.hasOwnProperty.call(message, "query"))
+                $root.pbErpProduct.Uom.encode(message.query, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindUomArgs message, length delimited. Does not implicitly {@link pbErpProduct.FindUomArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {pbErpProduct.IFindUomArgs} message FindUomArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindUomArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindUomArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindUomArgs} FindUomArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindUomArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindUomArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.query = $root.pbErpProduct.Uom.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindUomArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindUomArgs} FindUomArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindUomArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindUomArgs message.
+         * @function verify
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindUomArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.query != null && message.hasOwnProperty("query")) {
+                var error = $root.pbErpProduct.Uom.verify(message.query);
+                if (error)
+                    return "query." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindUomArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindUomArgs} FindUomArgs
+         */
+        FindUomArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindUomArgs)
+                return object;
+            var message = new $root.pbErpProduct.FindUomArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpProduct.FindUomArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.query != null) {
+                if (typeof object.query !== "object")
+                    throw TypeError(".pbErpProduct.FindUomArgs.query: object expected");
+                message.query = $root.pbErpProduct.Uom.fromObject(object.query);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindUomArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {pbErpProduct.FindUomArgs} message FindUomArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindUomArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                object.query = null;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.query != null && message.hasOwnProperty("query"))
+                object.query = $root.pbErpProduct.Uom.toObject(message.query, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindUomArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindUomArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindUomArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindUomArgs
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindUomArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindUomArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindUomArgs";
+        };
+
+        return FindUomArgs;
+    })();
+
+    pbErpProduct.FindUomReply = (function() {
+
+        /**
+         * Properties of a FindUomReply.
+         * @memberof pbErpProduct
+         * @interface IFindUomReply
+         * @property {pbcommon.EnumCode|null} [code] FindUomReply code
+         * @property {string|null} [msg] FindUomReply msg
+         * @property {pbErpProduct.IUom|null} [data] FindUomReply data
+         * @property {Array.<pbErpProduct.IUom>|null} [list] FindUomReply list
+         * @property {number|Long|null} [total] FindUomReply total
+         */
+
+        /**
+         * Constructs a new FindUomReply.
+         * @memberof pbErpProduct
+         * @classdesc Represents a FindUomReply.
+         * @implements IFindUomReply
+         * @constructor
+         * @param {pbErpProduct.IFindUomReply=} [properties] Properties to set
+         */
+        function FindUomReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindUomReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         */
+        FindUomReply.prototype.code = 0;
+
+        /**
+         * FindUomReply msg.
+         * @member {string} msg
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         */
+        FindUomReply.prototype.msg = "";
+
+        /**
+         * FindUomReply data.
+         * @member {pbErpProduct.IUom|null|undefined} data
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         */
+        FindUomReply.prototype.data = null;
+
+        /**
+         * FindUomReply list.
+         * @member {Array.<pbErpProduct.IUom>} list
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         */
+        FindUomReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindUomReply total.
+         * @member {number|Long} total
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         */
+        FindUomReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindUomReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {pbErpProduct.IFindUomReply=} [properties] Properties to set
+         * @returns {pbErpProduct.FindUomReply} FindUomReply instance
+         */
+        FindUomReply.create = function create(properties) {
+            return new FindUomReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindUomReply message. Does not implicitly {@link pbErpProduct.FindUomReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {pbErpProduct.IFindUomReply} message FindUomReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindUomReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpProduct.Uom.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpProduct.Uom.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindUomReply message, length delimited. Does not implicitly {@link pbErpProduct.FindUomReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {pbErpProduct.IFindUomReply} message FindUomReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindUomReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindUomReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.FindUomReply} FindUomReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindUomReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.FindUomReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbErpProduct.Uom.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpProduct.Uom.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindUomReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.FindUomReply} FindUomReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindUomReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindUomReply message.
+         * @function verify
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindUomReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpProduct.Uom.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpProduct.Uom.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindUomReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.FindUomReply} FindUomReply
+         */
+        FindUomReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.FindUomReply)
+                return object;
+            var message = new $root.pbErpProduct.FindUomReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpProduct.FindUomReply.data: object expected");
+                message.data = $root.pbErpProduct.Uom.fromObject(object.data);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpProduct.FindUomReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpProduct.FindUomReply.list: object expected");
+                    message.list[i] = $root.pbErpProduct.Uom.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindUomReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {pbErpProduct.FindUomReply} message FindUomReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindUomReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpProduct.Uom.toObject(message.data, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpProduct.Uom.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindUomReply to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.FindUomReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindUomReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindUomReply
+         * @function getTypeUrl
+         * @memberof pbErpProduct.FindUomReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindUomReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.FindUomReply";
+        };
+
+        return FindUomReply;
     })();
 
     return pbErpProduct;
