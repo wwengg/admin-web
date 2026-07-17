@@ -2072,6 +2072,7 @@ $root.pbErpCommon = (function() {
      * @property {number} MOVEMENT_IN=1 MOVEMENT_IN value
      * @property {number} MOVEMENT_OUT=2 MOVEMENT_OUT value
      * @property {number} MOVEMENT_TRANSFER=3 MOVEMENT_TRANSFER value
+     * @property {number} MOVEMENT_STOCKTAKE=4 MOVEMENT_STOCKTAKE value
      */
     pbErpCommon.MovementType = (function() {
         var valuesById = {}, values = Object.create(valuesById);
@@ -2079,6 +2080,7 @@ $root.pbErpCommon = (function() {
         values[valuesById[1] = "MOVEMENT_IN"] = 1;
         values[valuesById[2] = "MOVEMENT_OUT"] = 2;
         values[valuesById[3] = "MOVEMENT_TRANSFER"] = 3;
+        values[valuesById[4] = "MOVEMENT_STOCKTAKE"] = 4;
         return values;
     })();
 
@@ -3043,6 +3045,7 @@ $root.pbErpInventory = (function() {
                 case 1:
                 case 2:
                 case 3:
+                case 4:
                     break;
                 }
             if (message.quantity != null && message.hasOwnProperty("quantity"))
@@ -3120,6 +3123,10 @@ $root.pbErpInventory = (function() {
             case "MOVEMENT_TRANSFER":
             case 3:
                 message.type = 3;
+                break;
+            case "MOVEMENT_STOCKTAKE":
+            case 4:
+                message.type = 4;
                 break;
             }
             if (object.quantity != null)
@@ -5285,6 +5292,7 @@ $root.pbErpInventory = (function() {
                     case 1:
                     case 2:
                     case 3:
+                    case 4:
                         break;
                     }
             }
@@ -5350,6 +5358,10 @@ $root.pbErpInventory = (function() {
                     case "MOVEMENT_TRANSFER":
                     case 3:
                         message.types[i] = 3;
+                        break;
+                    case "MOVEMENT_STOCKTAKE":
+                    case 4:
+                        message.types[i] = 4;
                         break;
                     }
             }
@@ -9752,6 +9764,7 @@ $root.pbErpInventory = (function() {
          * @property {number|Long|null} [lockedQuantity] InventoryLocationModel lockedQuantity
          * @property {string|null} [unit] InventoryLocationModel unit
          * @property {string|null} [updatedAt] InventoryLocationModel updatedAt
+         * @property {Array.<string>|null} [barcodes] InventoryLocationModel barcodes
          */
 
         /**
@@ -9763,6 +9776,7 @@ $root.pbErpInventory = (function() {
          * @param {pbErpInventory.IInventoryLocationModel=} [properties] Properties to set
          */
         function InventoryLocationModel(properties) {
+            this.barcodes = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -9850,6 +9864,14 @@ $root.pbErpInventory = (function() {
         InventoryLocationModel.prototype.updatedAt = "";
 
         /**
+         * InventoryLocationModel barcodes.
+         * @member {Array.<string>} barcodes
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.barcodes = $util.emptyArray;
+
+        /**
          * Creates a new InventoryLocationModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.InventoryLocationModel
@@ -9893,6 +9915,9 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 9, wireType 2 =*/74).string(message.unit);
             if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
                 writer.uint32(/* id 10, wireType 2 =*/82).string(message.updatedAt);
+            if (message.barcodes != null && message.barcodes.length)
+                for (var i = 0; i < message.barcodes.length; ++i)
+                    writer.uint32(/* id 11, wireType 2 =*/90).string(message.barcodes[i]);
             return writer;
         };
 
@@ -9969,6 +9994,12 @@ $root.pbErpInventory = (function() {
                         message.updatedAt = reader.string();
                         break;
                     }
+                case 11: {
+                        if (!(message.barcodes && message.barcodes.length))
+                            message.barcodes = [];
+                        message.barcodes.push(reader.string());
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -10034,6 +10065,13 @@ $root.pbErpInventory = (function() {
             if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
                 if (!$util.isString(message.updatedAt))
                     return "updatedAt: string expected";
+            if (message.barcodes != null && message.hasOwnProperty("barcodes")) {
+                if (!Array.isArray(message.barcodes))
+                    return "barcodes: array expected";
+                for (var i = 0; i < message.barcodes.length; ++i)
+                    if (!$util.isString(message.barcodes[i]))
+                        return "barcodes: string[] expected";
+            }
             return null;
         };
 
@@ -10097,6 +10135,13 @@ $root.pbErpInventory = (function() {
                 message.unit = String(object.unit);
             if (object.updatedAt != null)
                 message.updatedAt = String(object.updatedAt);
+            if (object.barcodes) {
+                if (!Array.isArray(object.barcodes))
+                    throw TypeError(".pbErpInventory.InventoryLocationModel.barcodes: array expected");
+                message.barcodes = [];
+                for (var i = 0; i < object.barcodes.length; ++i)
+                    message.barcodes[i] = String(object.barcodes[i]);
+            }
             return message;
         };
 
@@ -10113,6 +10158,8 @@ $root.pbErpInventory = (function() {
             if (!options)
                 options = {};
             var object = {};
+            if (options.arrays || options.defaults)
+                object.barcodes = [];
             if (options.defaults) {
                 if ($util.Long) {
                     var long = new $util.Long(0, 0, false);
@@ -10173,6 +10220,11 @@ $root.pbErpInventory = (function() {
                 object.unit = message.unit;
             if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
                 object.updatedAt = message.updatedAt;
+            if (message.barcodes && message.barcodes.length) {
+                object.barcodes = [];
+                for (var j = 0; j < message.barcodes.length; ++j)
+                    object.barcodes[j] = message.barcodes[j];
+            }
             return object;
         };
 
@@ -10973,6 +11025,8 @@ $root.pbErpInventory = (function() {
          * @interface IStocktakeItem
          * @property {string|null} [productCode] StocktakeItem productCode
          * @property {number|Long|null} [actualQuantity] StocktakeItem actualQuantity
+         * @property {number|Long|null} [locationId] StocktakeItem locationId
+         * @property {number|Long|null} [systemQuantity] StocktakeItem systemQuantity
          */
 
         /**
@@ -11007,6 +11061,22 @@ $root.pbErpInventory = (function() {
         StocktakeItem.prototype.actualQuantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
 
         /**
+         * StocktakeItem locationId.
+         * @member {number|Long} locationId
+         * @memberof pbErpInventory.StocktakeItem
+         * @instance
+         */
+        StocktakeItem.prototype.locationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * StocktakeItem systemQuantity.
+         * @member {number|Long} systemQuantity
+         * @memberof pbErpInventory.StocktakeItem
+         * @instance
+         */
+        StocktakeItem.prototype.systemQuantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new StocktakeItem instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.StocktakeItem
@@ -11034,6 +11104,10 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.productCode);
             if (message.actualQuantity != null && Object.hasOwnProperty.call(message, "actualQuantity"))
                 writer.uint32(/* id 2, wireType 0 =*/16).int64(message.actualQuantity);
+            if (message.locationId != null && Object.hasOwnProperty.call(message, "locationId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.locationId);
+            if (message.systemQuantity != null && Object.hasOwnProperty.call(message, "systemQuantity"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.systemQuantity);
             return writer;
         };
 
@@ -11078,6 +11152,14 @@ $root.pbErpInventory = (function() {
                         message.actualQuantity = reader.int64();
                         break;
                     }
+                case 3: {
+                        message.locationId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.systemQuantity = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -11119,6 +11201,12 @@ $root.pbErpInventory = (function() {
             if (message.actualQuantity != null && message.hasOwnProperty("actualQuantity"))
                 if (!$util.isInteger(message.actualQuantity) && !(message.actualQuantity && $util.isInteger(message.actualQuantity.low) && $util.isInteger(message.actualQuantity.high)))
                     return "actualQuantity: integer|Long expected";
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (!$util.isInteger(message.locationId) && !(message.locationId && $util.isInteger(message.locationId.low) && $util.isInteger(message.locationId.high)))
+                    return "locationId: integer|Long expected";
+            if (message.systemQuantity != null && message.hasOwnProperty("systemQuantity"))
+                if (!$util.isInteger(message.systemQuantity) && !(message.systemQuantity && $util.isInteger(message.systemQuantity.low) && $util.isInteger(message.systemQuantity.high)))
+                    return "systemQuantity: integer|Long expected";
             return null;
         };
 
@@ -11145,6 +11233,24 @@ $root.pbErpInventory = (function() {
                     message.actualQuantity = object.actualQuantity;
                 else if (typeof object.actualQuantity === "object")
                     message.actualQuantity = new $util.LongBits(object.actualQuantity.low >>> 0, object.actualQuantity.high >>> 0).toNumber();
+            if (object.locationId != null)
+                if ($util.Long)
+                    (message.locationId = $util.Long.fromValue(object.locationId)).unsigned = false;
+                else if (typeof object.locationId === "string")
+                    message.locationId = parseInt(object.locationId, 10);
+                else if (typeof object.locationId === "number")
+                    message.locationId = object.locationId;
+                else if (typeof object.locationId === "object")
+                    message.locationId = new $util.LongBits(object.locationId.low >>> 0, object.locationId.high >>> 0).toNumber();
+            if (object.systemQuantity != null)
+                if ($util.Long)
+                    (message.systemQuantity = $util.Long.fromValue(object.systemQuantity)).unsigned = false;
+                else if (typeof object.systemQuantity === "string")
+                    message.systemQuantity = parseInt(object.systemQuantity, 10);
+                else if (typeof object.systemQuantity === "number")
+                    message.systemQuantity = object.systemQuantity;
+                else if (typeof object.systemQuantity === "object")
+                    message.systemQuantity = new $util.LongBits(object.systemQuantity.low >>> 0, object.systemQuantity.high >>> 0).toNumber();
             return message;
         };
 
@@ -11168,6 +11274,16 @@ $root.pbErpInventory = (function() {
                     object.actualQuantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                 } else
                     object.actualQuantity = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.locationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.locationId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.systemQuantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.systemQuantity = options.longs === String ? "0" : 0;
             }
             if (message.productCode != null && message.hasOwnProperty("productCode"))
                 object.productCode = message.productCode;
@@ -11176,6 +11292,16 @@ $root.pbErpInventory = (function() {
                     object.actualQuantity = options.longs === String ? String(message.actualQuantity) : message.actualQuantity;
                 else
                     object.actualQuantity = options.longs === String ? $util.Long.prototype.toString.call(message.actualQuantity) : options.longs === Number ? new $util.LongBits(message.actualQuantity.low >>> 0, message.actualQuantity.high >>> 0).toNumber() : message.actualQuantity;
+            if (message.locationId != null && message.hasOwnProperty("locationId"))
+                if (typeof message.locationId === "number")
+                    object.locationId = options.longs === String ? String(message.locationId) : message.locationId;
+                else
+                    object.locationId = options.longs === String ? $util.Long.prototype.toString.call(message.locationId) : options.longs === Number ? new $util.LongBits(message.locationId.low >>> 0, message.locationId.high >>> 0).toNumber() : message.locationId;
+            if (message.systemQuantity != null && message.hasOwnProperty("systemQuantity"))
+                if (typeof message.systemQuantity === "number")
+                    object.systemQuantity = options.longs === String ? String(message.systemQuantity) : message.systemQuantity;
+                else
+                    object.systemQuantity = options.longs === String ? $util.Long.prototype.toString.call(message.systemQuantity) : options.longs === Number ? new $util.LongBits(message.systemQuantity.low >>> 0, message.systemQuantity.high >>> 0).toNumber() : message.systemQuantity;
             return object;
         };
 
@@ -15307,6 +15433,7 @@ $root.pbErpProduct = (function() {
                 case 1:
                 case 2:
                 case 3:
+                case 4:
                     break;
                 }
             if (message.refNo != null && message.hasOwnProperty("refNo"))
@@ -15370,6 +15497,10 @@ $root.pbErpProduct = (function() {
             case "MOVEMENT_TRANSFER":
             case 3:
                 message.type = 3;
+                break;
+            case "MOVEMENT_STOCKTAKE":
+            case 4:
+                message.type = 4;
                 break;
             }
             if (object.refNo != null)
