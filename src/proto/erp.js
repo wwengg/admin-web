@@ -12159,6 +12159,7 @@ $root.pbErpProduct = (function() {
          * @property {number|null} [moq] ProductModel moq
          * @property {number|null} [standardCost] ProductModel standardCost
          * @property {boolean|null} [enableBatch] ProductModel enableBatch
+         * @property {string|null} [mainImageUrl] ProductModel mainImageUrl
          */
 
         /**
@@ -12393,6 +12394,14 @@ $root.pbErpProduct = (function() {
         ProductModel.prototype.enableBatch = false;
 
         /**
+         * ProductModel mainImageUrl.
+         * @member {string} mainImageUrl
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.mainImageUrl = "";
+
+        /**
          * Creates a new ProductModel instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductModel
@@ -12470,6 +12479,8 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 31, wireType 1 =*/249).double(message.standardCost);
             if (message.enableBatch != null && Object.hasOwnProperty.call(message, "enableBatch"))
                 writer.uint32(/* id 32, wireType 0 =*/256).bool(message.enableBatch);
+            if (message.mainImageUrl != null && Object.hasOwnProperty.call(message, "mainImageUrl"))
+                writer.uint32(/* id 33, wireType 2 =*/266).string(message.mainImageUrl);
             return writer;
         };
 
@@ -12614,6 +12625,10 @@ $root.pbErpProduct = (function() {
                         message.enableBatch = reader.bool();
                         break;
                     }
+                case 33: {
+                        message.mainImageUrl = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -12730,6 +12745,9 @@ $root.pbErpProduct = (function() {
             if (message.enableBatch != null && message.hasOwnProperty("enableBatch"))
                 if (typeof message.enableBatch !== "boolean")
                     return "enableBatch: boolean expected";
+            if (message.mainImageUrl != null && message.hasOwnProperty("mainImageUrl"))
+                if (!$util.isString(message.mainImageUrl))
+                    return "mainImageUrl: string expected";
             return null;
         };
 
@@ -12855,6 +12873,8 @@ $root.pbErpProduct = (function() {
                 message.standardCost = Number(object.standardCost);
             if (object.enableBatch != null)
                 message.enableBatch = Boolean(object.enableBatch);
+            if (object.mainImageUrl != null)
+                message.mainImageUrl = String(object.mainImageUrl);
             return message;
         };
 
@@ -12931,6 +12951,7 @@ $root.pbErpProduct = (function() {
                 object.moq = 0;
                 object.standardCost = 0;
                 object.enableBatch = false;
+                object.mainImageUrl = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -13010,6 +13031,8 @@ $root.pbErpProduct = (function() {
                 object.standardCost = options.json && !isFinite(message.standardCost) ? String(message.standardCost) : message.standardCost;
             if (message.enableBatch != null && message.hasOwnProperty("enableBatch"))
                 object.enableBatch = message.enableBatch;
+            if (message.mainImageUrl != null && message.hasOwnProperty("mainImageUrl"))
+                object.mainImageUrl = message.mainImageUrl;
             return object;
         };
 
