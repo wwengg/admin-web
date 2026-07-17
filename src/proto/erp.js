@@ -44607,4 +44607,3543 @@ $root.pbErpPrintTemplate = (function() {
     return pbErpPrintTemplate;
 })();
 
+$root.pbErpFinance = (function() {
+
+    /**
+     * Namespace pbErpFinance.
+     * @exports pbErpFinance
+     * @namespace
+     */
+    var pbErpFinance = {};
+
+    pbErpFinance.FinanceQueryArgs = (function() {
+
+        /**
+         * Properties of a FinanceQueryArgs.
+         * @memberof pbErpFinance
+         * @interface IFinanceQueryArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FinanceQueryArgs pageInfo
+         * @property {string|null} [keyword] FinanceQueryArgs keyword
+         * @property {string|null} [startDate] FinanceQueryArgs startDate
+         * @property {string|null} [endDate] FinanceQueryArgs endDate
+         * @property {boolean|null} [overdueOnly] FinanceQueryArgs overdueOnly
+         */
+
+        /**
+         * Constructs a new FinanceQueryArgs.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FinanceQueryArgs.
+         * @implements IFinanceQueryArgs
+         * @constructor
+         * @param {pbErpFinance.IFinanceQueryArgs=} [properties] Properties to set
+         */
+        function FinanceQueryArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FinanceQueryArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         */
+        FinanceQueryArgs.prototype.pageInfo = null;
+
+        /**
+         * FinanceQueryArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         */
+        FinanceQueryArgs.prototype.keyword = "";
+
+        /**
+         * FinanceQueryArgs startDate.
+         * @member {string} startDate
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         */
+        FinanceQueryArgs.prototype.startDate = "";
+
+        /**
+         * FinanceQueryArgs endDate.
+         * @member {string} endDate
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         */
+        FinanceQueryArgs.prototype.endDate = "";
+
+        /**
+         * FinanceQueryArgs overdueOnly.
+         * @member {boolean} overdueOnly
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         */
+        FinanceQueryArgs.prototype.overdueOnly = false;
+
+        /**
+         * Creates a new FinanceQueryArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {pbErpFinance.IFinanceQueryArgs=} [properties] Properties to set
+         * @returns {pbErpFinance.FinanceQueryArgs} FinanceQueryArgs instance
+         */
+        FinanceQueryArgs.create = function create(properties) {
+            return new FinanceQueryArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FinanceQueryArgs message. Does not implicitly {@link pbErpFinance.FinanceQueryArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {pbErpFinance.IFinanceQueryArgs} message FinanceQueryArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FinanceQueryArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyword);
+            if (message.startDate != null && Object.hasOwnProperty.call(message, "startDate"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.startDate);
+            if (message.endDate != null && Object.hasOwnProperty.call(message, "endDate"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.endDate);
+            if (message.overdueOnly != null && Object.hasOwnProperty.call(message, "overdueOnly"))
+                writer.uint32(/* id 5, wireType 0 =*/40).bool(message.overdueOnly);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FinanceQueryArgs message, length delimited. Does not implicitly {@link pbErpFinance.FinanceQueryArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {pbErpFinance.IFinanceQueryArgs} message FinanceQueryArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FinanceQueryArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FinanceQueryArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FinanceQueryArgs} FinanceQueryArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FinanceQueryArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FinanceQueryArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.startDate = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.endDate = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.overdueOnly = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FinanceQueryArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FinanceQueryArgs} FinanceQueryArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FinanceQueryArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FinanceQueryArgs message.
+         * @function verify
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FinanceQueryArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                if (!$util.isString(message.startDate))
+                    return "startDate: string expected";
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                if (!$util.isString(message.endDate))
+                    return "endDate: string expected";
+            if (message.overdueOnly != null && message.hasOwnProperty("overdueOnly"))
+                if (typeof message.overdueOnly !== "boolean")
+                    return "overdueOnly: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a FinanceQueryArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FinanceQueryArgs} FinanceQueryArgs
+         */
+        FinanceQueryArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FinanceQueryArgs)
+                return object;
+            var message = new $root.pbErpFinance.FinanceQueryArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpFinance.FinanceQueryArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            if (object.startDate != null)
+                message.startDate = String(object.startDate);
+            if (object.endDate != null)
+                message.endDate = String(object.endDate);
+            if (object.overdueOnly != null)
+                message.overdueOnly = Boolean(object.overdueOnly);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FinanceQueryArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {pbErpFinance.FinanceQueryArgs} message FinanceQueryArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FinanceQueryArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                object.keyword = "";
+                object.startDate = "";
+                object.endDate = "";
+                object.overdueOnly = false;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                object.startDate = message.startDate;
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                object.endDate = message.endDate;
+            if (message.overdueOnly != null && message.hasOwnProperty("overdueOnly"))
+                object.overdueOnly = message.overdueOnly;
+            return object;
+        };
+
+        /**
+         * Converts this FinanceQueryArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FinanceQueryArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FinanceQueryArgs
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FinanceQueryArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FinanceQueryArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FinanceQueryArgs";
+        };
+
+        return FinanceQueryArgs;
+    })();
+
+    pbErpFinance.ARItem = (function() {
+
+        /**
+         * Properties of a ARItem.
+         * @memberof pbErpFinance
+         * @interface IARItem
+         * @property {number|Long|null} [orderId] ARItem orderId
+         * @property {string|null} [orderCode] ARItem orderCode
+         * @property {number|Long|null} [customerId] ARItem customerId
+         * @property {string|null} [customerName] ARItem customerName
+         * @property {number|null} [totalAmount] ARItem totalAmount
+         * @property {number|null} [paidAmount] ARItem paidAmount
+         * @property {number|null} [outstanding] ARItem outstanding
+         * @property {string|null} [orderDate] ARItem orderDate
+         * @property {number|null} [daysOverdue] ARItem daysOverdue
+         */
+
+        /**
+         * Constructs a new ARItem.
+         * @memberof pbErpFinance
+         * @classdesc Represents a ARItem.
+         * @implements IARItem
+         * @constructor
+         * @param {pbErpFinance.IARItem=} [properties] Properties to set
+         */
+        function ARItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ARItem orderId.
+         * @member {number|Long} orderId
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.orderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ARItem orderCode.
+         * @member {string} orderCode
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.orderCode = "";
+
+        /**
+         * ARItem customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ARItem customerName.
+         * @member {string} customerName
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.customerName = "";
+
+        /**
+         * ARItem totalAmount.
+         * @member {number} totalAmount
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.totalAmount = 0;
+
+        /**
+         * ARItem paidAmount.
+         * @member {number} paidAmount
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.paidAmount = 0;
+
+        /**
+         * ARItem outstanding.
+         * @member {number} outstanding
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.outstanding = 0;
+
+        /**
+         * ARItem orderDate.
+         * @member {string} orderDate
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.orderDate = "";
+
+        /**
+         * ARItem daysOverdue.
+         * @member {number} daysOverdue
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.daysOverdue = 0;
+
+        /**
+         * Creates a new ARItem instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {pbErpFinance.IARItem=} [properties] Properties to set
+         * @returns {pbErpFinance.ARItem} ARItem instance
+         */
+        ARItem.create = function create(properties) {
+            return new ARItem(properties);
+        };
+
+        /**
+         * Encodes the specified ARItem message. Does not implicitly {@link pbErpFinance.ARItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {pbErpFinance.IARItem} message ARItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ARItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.orderId != null && Object.hasOwnProperty.call(message, "orderId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.orderId);
+            if (message.orderCode != null && Object.hasOwnProperty.call(message, "orderCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.orderCode);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.customerId);
+            if (message.customerName != null && Object.hasOwnProperty.call(message, "customerName"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.customerName);
+            if (message.totalAmount != null && Object.hasOwnProperty.call(message, "totalAmount"))
+                writer.uint32(/* id 5, wireType 1 =*/41).double(message.totalAmount);
+            if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
+                writer.uint32(/* id 6, wireType 1 =*/49).double(message.paidAmount);
+            if (message.outstanding != null && Object.hasOwnProperty.call(message, "outstanding"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.outstanding);
+            if (message.orderDate != null && Object.hasOwnProperty.call(message, "orderDate"))
+                writer.uint32(/* id 8, wireType 2 =*/66).string(message.orderDate);
+            if (message.daysOverdue != null && Object.hasOwnProperty.call(message, "daysOverdue"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.daysOverdue);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ARItem message, length delimited. Does not implicitly {@link pbErpFinance.ARItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {pbErpFinance.IARItem} message ARItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ARItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ARItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.ARItem} ARItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ARItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.ARItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.orderId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.orderCode = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.customerName = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.totalAmount = reader.double();
+                        break;
+                    }
+                case 6: {
+                        message.paidAmount = reader.double();
+                        break;
+                    }
+                case 7: {
+                        message.outstanding = reader.double();
+                        break;
+                    }
+                case 8: {
+                        message.orderDate = reader.string();
+                        break;
+                    }
+                case 9: {
+                        message.daysOverdue = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ARItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.ARItem} ARItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ARItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ARItem message.
+         * @function verify
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ARItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (!$util.isInteger(message.orderId) && !(message.orderId && $util.isInteger(message.orderId.low) && $util.isInteger(message.orderId.high)))
+                    return "orderId: integer|Long expected";
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                if (!$util.isString(message.orderCode))
+                    return "orderCode: string expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                if (!$util.isString(message.customerName))
+                    return "customerName: string expected";
+            if (message.totalAmount != null && message.hasOwnProperty("totalAmount"))
+                if (typeof message.totalAmount !== "number")
+                    return "totalAmount: number expected";
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                if (typeof message.paidAmount !== "number")
+                    return "paidAmount: number expected";
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                if (typeof message.outstanding !== "number")
+                    return "outstanding: number expected";
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                if (!$util.isString(message.orderDate))
+                    return "orderDate: string expected";
+            if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
+                if (!$util.isInteger(message.daysOverdue))
+                    return "daysOverdue: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ARItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.ARItem} ARItem
+         */
+        ARItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.ARItem)
+                return object;
+            var message = new $root.pbErpFinance.ARItem();
+            if (object.orderId != null)
+                if ($util.Long)
+                    (message.orderId = $util.Long.fromValue(object.orderId)).unsigned = false;
+                else if (typeof object.orderId === "string")
+                    message.orderId = parseInt(object.orderId, 10);
+                else if (typeof object.orderId === "number")
+                    message.orderId = object.orderId;
+                else if (typeof object.orderId === "object")
+                    message.orderId = new $util.LongBits(object.orderId.low >>> 0, object.orderId.high >>> 0).toNumber();
+            if (object.orderCode != null)
+                message.orderCode = String(object.orderCode);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.customerName != null)
+                message.customerName = String(object.customerName);
+            if (object.totalAmount != null)
+                message.totalAmount = Number(object.totalAmount);
+            if (object.paidAmount != null)
+                message.paidAmount = Number(object.paidAmount);
+            if (object.outstanding != null)
+                message.outstanding = Number(object.outstanding);
+            if (object.orderDate != null)
+                message.orderDate = String(object.orderDate);
+            if (object.daysOverdue != null)
+                message.daysOverdue = object.daysOverdue | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ARItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {pbErpFinance.ARItem} message ARItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ARItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orderId = options.longs === String ? "0" : 0;
+                object.orderCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.customerName = "";
+                object.totalAmount = 0;
+                object.paidAmount = 0;
+                object.outstanding = 0;
+                object.orderDate = "";
+                object.daysOverdue = 0;
+            }
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (typeof message.orderId === "number")
+                    object.orderId = options.longs === String ? String(message.orderId) : message.orderId;
+                else
+                    object.orderId = options.longs === String ? $util.Long.prototype.toString.call(message.orderId) : options.longs === Number ? new $util.LongBits(message.orderId.low >>> 0, message.orderId.high >>> 0).toNumber() : message.orderId;
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                object.orderCode = message.orderCode;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                object.customerName = message.customerName;
+            if (message.totalAmount != null && message.hasOwnProperty("totalAmount"))
+                object.totalAmount = options.json && !isFinite(message.totalAmount) ? String(message.totalAmount) : message.totalAmount;
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                object.outstanding = options.json && !isFinite(message.outstanding) ? String(message.outstanding) : message.outstanding;
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                object.orderDate = message.orderDate;
+            if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
+                object.daysOverdue = message.daysOverdue;
+            return object;
+        };
+
+        /**
+         * Converts this ARItem to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ARItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ARItem
+         * @function getTypeUrl
+         * @memberof pbErpFinance.ARItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ARItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.ARItem";
+        };
+
+        return ARItem;
+    })();
+
+    pbErpFinance.APItem = (function() {
+
+        /**
+         * Properties of a APItem.
+         * @memberof pbErpFinance
+         * @interface IAPItem
+         * @property {number|Long|null} [orderId] APItem orderId
+         * @property {string|null} [orderCode] APItem orderCode
+         * @property {number|Long|null} [supplierId] APItem supplierId
+         * @property {string|null} [supplierName] APItem supplierName
+         * @property {number|null} [totalAmount] APItem totalAmount
+         * @property {number|null} [paidAmount] APItem paidAmount
+         * @property {number|null} [outstanding] APItem outstanding
+         * @property {string|null} [orderDate] APItem orderDate
+         * @property {number|null} [daysOverdue] APItem daysOverdue
+         */
+
+        /**
+         * Constructs a new APItem.
+         * @memberof pbErpFinance
+         * @classdesc Represents a APItem.
+         * @implements IAPItem
+         * @constructor
+         * @param {pbErpFinance.IAPItem=} [properties] Properties to set
+         */
+        function APItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * APItem orderId.
+         * @member {number|Long} orderId
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.orderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * APItem orderCode.
+         * @member {string} orderCode
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.orderCode = "";
+
+        /**
+         * APItem supplierId.
+         * @member {number|Long} supplierId
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.supplierId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * APItem supplierName.
+         * @member {string} supplierName
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.supplierName = "";
+
+        /**
+         * APItem totalAmount.
+         * @member {number} totalAmount
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.totalAmount = 0;
+
+        /**
+         * APItem paidAmount.
+         * @member {number} paidAmount
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.paidAmount = 0;
+
+        /**
+         * APItem outstanding.
+         * @member {number} outstanding
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.outstanding = 0;
+
+        /**
+         * APItem orderDate.
+         * @member {string} orderDate
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.orderDate = "";
+
+        /**
+         * APItem daysOverdue.
+         * @member {number} daysOverdue
+         * @memberof pbErpFinance.APItem
+         * @instance
+         */
+        APItem.prototype.daysOverdue = 0;
+
+        /**
+         * Creates a new APItem instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {pbErpFinance.IAPItem=} [properties] Properties to set
+         * @returns {pbErpFinance.APItem} APItem instance
+         */
+        APItem.create = function create(properties) {
+            return new APItem(properties);
+        };
+
+        /**
+         * Encodes the specified APItem message. Does not implicitly {@link pbErpFinance.APItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {pbErpFinance.IAPItem} message APItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        APItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.orderId != null && Object.hasOwnProperty.call(message, "orderId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.orderId);
+            if (message.orderCode != null && Object.hasOwnProperty.call(message, "orderCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.orderCode);
+            if (message.supplierId != null && Object.hasOwnProperty.call(message, "supplierId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.supplierId);
+            if (message.supplierName != null && Object.hasOwnProperty.call(message, "supplierName"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.supplierName);
+            if (message.totalAmount != null && Object.hasOwnProperty.call(message, "totalAmount"))
+                writer.uint32(/* id 5, wireType 1 =*/41).double(message.totalAmount);
+            if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
+                writer.uint32(/* id 6, wireType 1 =*/49).double(message.paidAmount);
+            if (message.outstanding != null && Object.hasOwnProperty.call(message, "outstanding"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.outstanding);
+            if (message.orderDate != null && Object.hasOwnProperty.call(message, "orderDate"))
+                writer.uint32(/* id 8, wireType 2 =*/66).string(message.orderDate);
+            if (message.daysOverdue != null && Object.hasOwnProperty.call(message, "daysOverdue"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.daysOverdue);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified APItem message, length delimited. Does not implicitly {@link pbErpFinance.APItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {pbErpFinance.IAPItem} message APItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        APItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a APItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.APItem} APItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        APItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.APItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.orderId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.orderCode = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.supplierId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.supplierName = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.totalAmount = reader.double();
+                        break;
+                    }
+                case 6: {
+                        message.paidAmount = reader.double();
+                        break;
+                    }
+                case 7: {
+                        message.outstanding = reader.double();
+                        break;
+                    }
+                case 8: {
+                        message.orderDate = reader.string();
+                        break;
+                    }
+                case 9: {
+                        message.daysOverdue = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a APItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.APItem} APItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        APItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a APItem message.
+         * @function verify
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        APItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (!$util.isInteger(message.orderId) && !(message.orderId && $util.isInteger(message.orderId.low) && $util.isInteger(message.orderId.high)))
+                    return "orderId: integer|Long expected";
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                if (!$util.isString(message.orderCode))
+                    return "orderCode: string expected";
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (!$util.isInteger(message.supplierId) && !(message.supplierId && $util.isInteger(message.supplierId.low) && $util.isInteger(message.supplierId.high)))
+                    return "supplierId: integer|Long expected";
+            if (message.supplierName != null && message.hasOwnProperty("supplierName"))
+                if (!$util.isString(message.supplierName))
+                    return "supplierName: string expected";
+            if (message.totalAmount != null && message.hasOwnProperty("totalAmount"))
+                if (typeof message.totalAmount !== "number")
+                    return "totalAmount: number expected";
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                if (typeof message.paidAmount !== "number")
+                    return "paidAmount: number expected";
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                if (typeof message.outstanding !== "number")
+                    return "outstanding: number expected";
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                if (!$util.isString(message.orderDate))
+                    return "orderDate: string expected";
+            if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
+                if (!$util.isInteger(message.daysOverdue))
+                    return "daysOverdue: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a APItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.APItem} APItem
+         */
+        APItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.APItem)
+                return object;
+            var message = new $root.pbErpFinance.APItem();
+            if (object.orderId != null)
+                if ($util.Long)
+                    (message.orderId = $util.Long.fromValue(object.orderId)).unsigned = false;
+                else if (typeof object.orderId === "string")
+                    message.orderId = parseInt(object.orderId, 10);
+                else if (typeof object.orderId === "number")
+                    message.orderId = object.orderId;
+                else if (typeof object.orderId === "object")
+                    message.orderId = new $util.LongBits(object.orderId.low >>> 0, object.orderId.high >>> 0).toNumber();
+            if (object.orderCode != null)
+                message.orderCode = String(object.orderCode);
+            if (object.supplierId != null)
+                if ($util.Long)
+                    (message.supplierId = $util.Long.fromValue(object.supplierId)).unsigned = false;
+                else if (typeof object.supplierId === "string")
+                    message.supplierId = parseInt(object.supplierId, 10);
+                else if (typeof object.supplierId === "number")
+                    message.supplierId = object.supplierId;
+                else if (typeof object.supplierId === "object")
+                    message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
+            if (object.supplierName != null)
+                message.supplierName = String(object.supplierName);
+            if (object.totalAmount != null)
+                message.totalAmount = Number(object.totalAmount);
+            if (object.paidAmount != null)
+                message.paidAmount = Number(object.paidAmount);
+            if (object.outstanding != null)
+                message.outstanding = Number(object.outstanding);
+            if (object.orderDate != null)
+                message.orderDate = String(object.orderDate);
+            if (object.daysOverdue != null)
+                message.daysOverdue = object.daysOverdue | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a APItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {pbErpFinance.APItem} message APItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        APItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orderId = options.longs === String ? "0" : 0;
+                object.orderCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.supplierId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.supplierId = options.longs === String ? "0" : 0;
+                object.supplierName = "";
+                object.totalAmount = 0;
+                object.paidAmount = 0;
+                object.outstanding = 0;
+                object.orderDate = "";
+                object.daysOverdue = 0;
+            }
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (typeof message.orderId === "number")
+                    object.orderId = options.longs === String ? String(message.orderId) : message.orderId;
+                else
+                    object.orderId = options.longs === String ? $util.Long.prototype.toString.call(message.orderId) : options.longs === Number ? new $util.LongBits(message.orderId.low >>> 0, message.orderId.high >>> 0).toNumber() : message.orderId;
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                object.orderCode = message.orderCode;
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (typeof message.supplierId === "number")
+                    object.supplierId = options.longs === String ? String(message.supplierId) : message.supplierId;
+                else
+                    object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
+            if (message.supplierName != null && message.hasOwnProperty("supplierName"))
+                object.supplierName = message.supplierName;
+            if (message.totalAmount != null && message.hasOwnProperty("totalAmount"))
+                object.totalAmount = options.json && !isFinite(message.totalAmount) ? String(message.totalAmount) : message.totalAmount;
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                object.outstanding = options.json && !isFinite(message.outstanding) ? String(message.outstanding) : message.outstanding;
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                object.orderDate = message.orderDate;
+            if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
+                object.daysOverdue = message.daysOverdue;
+            return object;
+        };
+
+        /**
+         * Converts this APItem to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.APItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        APItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for APItem
+         * @function getTypeUrl
+         * @memberof pbErpFinance.APItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        APItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.APItem";
+        };
+
+        return APItem;
+    })();
+
+    pbErpFinance.FinanceOverviewReply = (function() {
+
+        /**
+         * Properties of a FinanceOverviewReply.
+         * @memberof pbErpFinance
+         * @interface IFinanceOverviewReply
+         * @property {pbcommon.EnumCode|null} [code] FinanceOverviewReply code
+         * @property {string|null} [msg] FinanceOverviewReply msg
+         * @property {number|null} [arTotal] FinanceOverviewReply arTotal
+         * @property {number|null} [apTotal] FinanceOverviewReply apTotal
+         * @property {number|null} [arCount] FinanceOverviewReply arCount
+         * @property {number|null} [apCount] FinanceOverviewReply apCount
+         * @property {number|null} [arThisMonth] FinanceOverviewReply arThisMonth
+         * @property {number|null} [apThisMonth] FinanceOverviewReply apThisMonth
+         * @property {Array.<pbErpFinance.ITopReceivable>|null} [topReceivables] FinanceOverviewReply topReceivables
+         * @property {Array.<pbErpFinance.ITopPayable>|null} [topPayables] FinanceOverviewReply topPayables
+         */
+
+        /**
+         * Constructs a new FinanceOverviewReply.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FinanceOverviewReply.
+         * @implements IFinanceOverviewReply
+         * @constructor
+         * @param {pbErpFinance.IFinanceOverviewReply=} [properties] Properties to set
+         */
+        function FinanceOverviewReply(properties) {
+            this.topReceivables = [];
+            this.topPayables = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FinanceOverviewReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.code = 0;
+
+        /**
+         * FinanceOverviewReply msg.
+         * @member {string} msg
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.msg = "";
+
+        /**
+         * FinanceOverviewReply arTotal.
+         * @member {number} arTotal
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.arTotal = 0;
+
+        /**
+         * FinanceOverviewReply apTotal.
+         * @member {number} apTotal
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.apTotal = 0;
+
+        /**
+         * FinanceOverviewReply arCount.
+         * @member {number} arCount
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.arCount = 0;
+
+        /**
+         * FinanceOverviewReply apCount.
+         * @member {number} apCount
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.apCount = 0;
+
+        /**
+         * FinanceOverviewReply arThisMonth.
+         * @member {number} arThisMonth
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.arThisMonth = 0;
+
+        /**
+         * FinanceOverviewReply apThisMonth.
+         * @member {number} apThisMonth
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.apThisMonth = 0;
+
+        /**
+         * FinanceOverviewReply topReceivables.
+         * @member {Array.<pbErpFinance.ITopReceivable>} topReceivables
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.topReceivables = $util.emptyArray;
+
+        /**
+         * FinanceOverviewReply topPayables.
+         * @member {Array.<pbErpFinance.ITopPayable>} topPayables
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         */
+        FinanceOverviewReply.prototype.topPayables = $util.emptyArray;
+
+        /**
+         * Creates a new FinanceOverviewReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {pbErpFinance.IFinanceOverviewReply=} [properties] Properties to set
+         * @returns {pbErpFinance.FinanceOverviewReply} FinanceOverviewReply instance
+         */
+        FinanceOverviewReply.create = function create(properties) {
+            return new FinanceOverviewReply(properties);
+        };
+
+        /**
+         * Encodes the specified FinanceOverviewReply message. Does not implicitly {@link pbErpFinance.FinanceOverviewReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {pbErpFinance.IFinanceOverviewReply} message FinanceOverviewReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FinanceOverviewReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.arTotal != null && Object.hasOwnProperty.call(message, "arTotal"))
+                writer.uint32(/* id 3, wireType 1 =*/25).double(message.arTotal);
+            if (message.apTotal != null && Object.hasOwnProperty.call(message, "apTotal"))
+                writer.uint32(/* id 4, wireType 1 =*/33).double(message.apTotal);
+            if (message.arCount != null && Object.hasOwnProperty.call(message, "arCount"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.arCount);
+            if (message.apCount != null && Object.hasOwnProperty.call(message, "apCount"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.apCount);
+            if (message.arThisMonth != null && Object.hasOwnProperty.call(message, "arThisMonth"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.arThisMonth);
+            if (message.apThisMonth != null && Object.hasOwnProperty.call(message, "apThisMonth"))
+                writer.uint32(/* id 8, wireType 1 =*/65).double(message.apThisMonth);
+            if (message.topReceivables != null && message.topReceivables.length)
+                for (var i = 0; i < message.topReceivables.length; ++i)
+                    $root.pbErpFinance.TopReceivable.encode(message.topReceivables[i], writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
+            if (message.topPayables != null && message.topPayables.length)
+                for (var i = 0; i < message.topPayables.length; ++i)
+                    $root.pbErpFinance.TopPayable.encode(message.topPayables[i], writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FinanceOverviewReply message, length delimited. Does not implicitly {@link pbErpFinance.FinanceOverviewReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {pbErpFinance.IFinanceOverviewReply} message FinanceOverviewReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FinanceOverviewReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FinanceOverviewReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FinanceOverviewReply} FinanceOverviewReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FinanceOverviewReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FinanceOverviewReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.arTotal = reader.double();
+                        break;
+                    }
+                case 4: {
+                        message.apTotal = reader.double();
+                        break;
+                    }
+                case 5: {
+                        message.arCount = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.apCount = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.arThisMonth = reader.double();
+                        break;
+                    }
+                case 8: {
+                        message.apThisMonth = reader.double();
+                        break;
+                    }
+                case 9: {
+                        if (!(message.topReceivables && message.topReceivables.length))
+                            message.topReceivables = [];
+                        message.topReceivables.push($root.pbErpFinance.TopReceivable.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 10: {
+                        if (!(message.topPayables && message.topPayables.length))
+                            message.topPayables = [];
+                        message.topPayables.push($root.pbErpFinance.TopPayable.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FinanceOverviewReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FinanceOverviewReply} FinanceOverviewReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FinanceOverviewReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FinanceOverviewReply message.
+         * @function verify
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FinanceOverviewReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.arTotal != null && message.hasOwnProperty("arTotal"))
+                if (typeof message.arTotal !== "number")
+                    return "arTotal: number expected";
+            if (message.apTotal != null && message.hasOwnProperty("apTotal"))
+                if (typeof message.apTotal !== "number")
+                    return "apTotal: number expected";
+            if (message.arCount != null && message.hasOwnProperty("arCount"))
+                if (!$util.isInteger(message.arCount))
+                    return "arCount: integer expected";
+            if (message.apCount != null && message.hasOwnProperty("apCount"))
+                if (!$util.isInteger(message.apCount))
+                    return "apCount: integer expected";
+            if (message.arThisMonth != null && message.hasOwnProperty("arThisMonth"))
+                if (typeof message.arThisMonth !== "number")
+                    return "arThisMonth: number expected";
+            if (message.apThisMonth != null && message.hasOwnProperty("apThisMonth"))
+                if (typeof message.apThisMonth !== "number")
+                    return "apThisMonth: number expected";
+            if (message.topReceivables != null && message.hasOwnProperty("topReceivables")) {
+                if (!Array.isArray(message.topReceivables))
+                    return "topReceivables: array expected";
+                for (var i = 0; i < message.topReceivables.length; ++i) {
+                    var error = $root.pbErpFinance.TopReceivable.verify(message.topReceivables[i]);
+                    if (error)
+                        return "topReceivables." + error;
+                }
+            }
+            if (message.topPayables != null && message.hasOwnProperty("topPayables")) {
+                if (!Array.isArray(message.topPayables))
+                    return "topPayables: array expected";
+                for (var i = 0; i < message.topPayables.length; ++i) {
+                    var error = $root.pbErpFinance.TopPayable.verify(message.topPayables[i]);
+                    if (error)
+                        return "topPayables." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FinanceOverviewReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FinanceOverviewReply} FinanceOverviewReply
+         */
+        FinanceOverviewReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FinanceOverviewReply)
+                return object;
+            var message = new $root.pbErpFinance.FinanceOverviewReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.arTotal != null)
+                message.arTotal = Number(object.arTotal);
+            if (object.apTotal != null)
+                message.apTotal = Number(object.apTotal);
+            if (object.arCount != null)
+                message.arCount = object.arCount | 0;
+            if (object.apCount != null)
+                message.apCount = object.apCount | 0;
+            if (object.arThisMonth != null)
+                message.arThisMonth = Number(object.arThisMonth);
+            if (object.apThisMonth != null)
+                message.apThisMonth = Number(object.apThisMonth);
+            if (object.topReceivables) {
+                if (!Array.isArray(object.topReceivables))
+                    throw TypeError(".pbErpFinance.FinanceOverviewReply.topReceivables: array expected");
+                message.topReceivables = [];
+                for (var i = 0; i < object.topReceivables.length; ++i) {
+                    if (typeof object.topReceivables[i] !== "object")
+                        throw TypeError(".pbErpFinance.FinanceOverviewReply.topReceivables: object expected");
+                    message.topReceivables[i] = $root.pbErpFinance.TopReceivable.fromObject(object.topReceivables[i]);
+                }
+            }
+            if (object.topPayables) {
+                if (!Array.isArray(object.topPayables))
+                    throw TypeError(".pbErpFinance.FinanceOverviewReply.topPayables: array expected");
+                message.topPayables = [];
+                for (var i = 0; i < object.topPayables.length; ++i) {
+                    if (typeof object.topPayables[i] !== "object")
+                        throw TypeError(".pbErpFinance.FinanceOverviewReply.topPayables: object expected");
+                    message.topPayables[i] = $root.pbErpFinance.TopPayable.fromObject(object.topPayables[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FinanceOverviewReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {pbErpFinance.FinanceOverviewReply} message FinanceOverviewReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FinanceOverviewReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults) {
+                object.topReceivables = [];
+                object.topPayables = [];
+            }
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.arTotal = 0;
+                object.apTotal = 0;
+                object.arCount = 0;
+                object.apCount = 0;
+                object.arThisMonth = 0;
+                object.apThisMonth = 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.arTotal != null && message.hasOwnProperty("arTotal"))
+                object.arTotal = options.json && !isFinite(message.arTotal) ? String(message.arTotal) : message.arTotal;
+            if (message.apTotal != null && message.hasOwnProperty("apTotal"))
+                object.apTotal = options.json && !isFinite(message.apTotal) ? String(message.apTotal) : message.apTotal;
+            if (message.arCount != null && message.hasOwnProperty("arCount"))
+                object.arCount = message.arCount;
+            if (message.apCount != null && message.hasOwnProperty("apCount"))
+                object.apCount = message.apCount;
+            if (message.arThisMonth != null && message.hasOwnProperty("arThisMonth"))
+                object.arThisMonth = options.json && !isFinite(message.arThisMonth) ? String(message.arThisMonth) : message.arThisMonth;
+            if (message.apThisMonth != null && message.hasOwnProperty("apThisMonth"))
+                object.apThisMonth = options.json && !isFinite(message.apThisMonth) ? String(message.apThisMonth) : message.apThisMonth;
+            if (message.topReceivables && message.topReceivables.length) {
+                object.topReceivables = [];
+                for (var j = 0; j < message.topReceivables.length; ++j)
+                    object.topReceivables[j] = $root.pbErpFinance.TopReceivable.toObject(message.topReceivables[j], options);
+            }
+            if (message.topPayables && message.topPayables.length) {
+                object.topPayables = [];
+                for (var j = 0; j < message.topPayables.length; ++j)
+                    object.topPayables[j] = $root.pbErpFinance.TopPayable.toObject(message.topPayables[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this FinanceOverviewReply to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FinanceOverviewReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FinanceOverviewReply
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FinanceOverviewReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FinanceOverviewReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FinanceOverviewReply";
+        };
+
+        return FinanceOverviewReply;
+    })();
+
+    pbErpFinance.TopReceivable = (function() {
+
+        /**
+         * Properties of a TopReceivable.
+         * @memberof pbErpFinance
+         * @interface ITopReceivable
+         * @property {number|Long|null} [customerId] TopReceivable customerId
+         * @property {string|null} [customerName] TopReceivable customerName
+         * @property {number|null} [outstanding] TopReceivable outstanding
+         * @property {number|null} [orderCount] TopReceivable orderCount
+         */
+
+        /**
+         * Constructs a new TopReceivable.
+         * @memberof pbErpFinance
+         * @classdesc Represents a TopReceivable.
+         * @implements ITopReceivable
+         * @constructor
+         * @param {pbErpFinance.ITopReceivable=} [properties] Properties to set
+         */
+        function TopReceivable(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * TopReceivable customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.TopReceivable
+         * @instance
+         */
+        TopReceivable.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * TopReceivable customerName.
+         * @member {string} customerName
+         * @memberof pbErpFinance.TopReceivable
+         * @instance
+         */
+        TopReceivable.prototype.customerName = "";
+
+        /**
+         * TopReceivable outstanding.
+         * @member {number} outstanding
+         * @memberof pbErpFinance.TopReceivable
+         * @instance
+         */
+        TopReceivable.prototype.outstanding = 0;
+
+        /**
+         * TopReceivable orderCount.
+         * @member {number} orderCount
+         * @memberof pbErpFinance.TopReceivable
+         * @instance
+         */
+        TopReceivable.prototype.orderCount = 0;
+
+        /**
+         * Creates a new TopReceivable instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {pbErpFinance.ITopReceivable=} [properties] Properties to set
+         * @returns {pbErpFinance.TopReceivable} TopReceivable instance
+         */
+        TopReceivable.create = function create(properties) {
+            return new TopReceivable(properties);
+        };
+
+        /**
+         * Encodes the specified TopReceivable message. Does not implicitly {@link pbErpFinance.TopReceivable.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {pbErpFinance.ITopReceivable} message TopReceivable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TopReceivable.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.customerId);
+            if (message.customerName != null && Object.hasOwnProperty.call(message, "customerName"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.customerName);
+            if (message.outstanding != null && Object.hasOwnProperty.call(message, "outstanding"))
+                writer.uint32(/* id 3, wireType 1 =*/25).double(message.outstanding);
+            if (message.orderCount != null && Object.hasOwnProperty.call(message, "orderCount"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.orderCount);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TopReceivable message, length delimited. Does not implicitly {@link pbErpFinance.TopReceivable.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {pbErpFinance.ITopReceivable} message TopReceivable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TopReceivable.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a TopReceivable message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.TopReceivable} TopReceivable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TopReceivable.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.TopReceivable();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.customerName = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.outstanding = reader.double();
+                        break;
+                    }
+                case 4: {
+                        message.orderCount = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a TopReceivable message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.TopReceivable} TopReceivable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TopReceivable.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a TopReceivable message.
+         * @function verify
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TopReceivable.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                if (!$util.isString(message.customerName))
+                    return "customerName: string expected";
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                if (typeof message.outstanding !== "number")
+                    return "outstanding: number expected";
+            if (message.orderCount != null && message.hasOwnProperty("orderCount"))
+                if (!$util.isInteger(message.orderCount))
+                    return "orderCount: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a TopReceivable message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.TopReceivable} TopReceivable
+         */
+        TopReceivable.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.TopReceivable)
+                return object;
+            var message = new $root.pbErpFinance.TopReceivable();
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.customerName != null)
+                message.customerName = String(object.customerName);
+            if (object.outstanding != null)
+                message.outstanding = Number(object.outstanding);
+            if (object.orderCount != null)
+                message.orderCount = object.orderCount | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TopReceivable message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {pbErpFinance.TopReceivable} message TopReceivable
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TopReceivable.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.customerName = "";
+                object.outstanding = 0;
+                object.orderCount = 0;
+            }
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                object.customerName = message.customerName;
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                object.outstanding = options.json && !isFinite(message.outstanding) ? String(message.outstanding) : message.outstanding;
+            if (message.orderCount != null && message.hasOwnProperty("orderCount"))
+                object.orderCount = message.orderCount;
+            return object;
+        };
+
+        /**
+         * Converts this TopReceivable to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.TopReceivable
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TopReceivable.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for TopReceivable
+         * @function getTypeUrl
+         * @memberof pbErpFinance.TopReceivable
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        TopReceivable.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.TopReceivable";
+        };
+
+        return TopReceivable;
+    })();
+
+    pbErpFinance.TopPayable = (function() {
+
+        /**
+         * Properties of a TopPayable.
+         * @memberof pbErpFinance
+         * @interface ITopPayable
+         * @property {number|Long|null} [supplierId] TopPayable supplierId
+         * @property {string|null} [supplierName] TopPayable supplierName
+         * @property {number|null} [outstanding] TopPayable outstanding
+         * @property {number|null} [orderCount] TopPayable orderCount
+         */
+
+        /**
+         * Constructs a new TopPayable.
+         * @memberof pbErpFinance
+         * @classdesc Represents a TopPayable.
+         * @implements ITopPayable
+         * @constructor
+         * @param {pbErpFinance.ITopPayable=} [properties] Properties to set
+         */
+        function TopPayable(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * TopPayable supplierId.
+         * @member {number|Long} supplierId
+         * @memberof pbErpFinance.TopPayable
+         * @instance
+         */
+        TopPayable.prototype.supplierId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * TopPayable supplierName.
+         * @member {string} supplierName
+         * @memberof pbErpFinance.TopPayable
+         * @instance
+         */
+        TopPayable.prototype.supplierName = "";
+
+        /**
+         * TopPayable outstanding.
+         * @member {number} outstanding
+         * @memberof pbErpFinance.TopPayable
+         * @instance
+         */
+        TopPayable.prototype.outstanding = 0;
+
+        /**
+         * TopPayable orderCount.
+         * @member {number} orderCount
+         * @memberof pbErpFinance.TopPayable
+         * @instance
+         */
+        TopPayable.prototype.orderCount = 0;
+
+        /**
+         * Creates a new TopPayable instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {pbErpFinance.ITopPayable=} [properties] Properties to set
+         * @returns {pbErpFinance.TopPayable} TopPayable instance
+         */
+        TopPayable.create = function create(properties) {
+            return new TopPayable(properties);
+        };
+
+        /**
+         * Encodes the specified TopPayable message. Does not implicitly {@link pbErpFinance.TopPayable.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {pbErpFinance.ITopPayable} message TopPayable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TopPayable.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.supplierId != null && Object.hasOwnProperty.call(message, "supplierId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.supplierId);
+            if (message.supplierName != null && Object.hasOwnProperty.call(message, "supplierName"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.supplierName);
+            if (message.outstanding != null && Object.hasOwnProperty.call(message, "outstanding"))
+                writer.uint32(/* id 3, wireType 1 =*/25).double(message.outstanding);
+            if (message.orderCount != null && Object.hasOwnProperty.call(message, "orderCount"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.orderCount);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TopPayable message, length delimited. Does not implicitly {@link pbErpFinance.TopPayable.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {pbErpFinance.ITopPayable} message TopPayable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TopPayable.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a TopPayable message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.TopPayable} TopPayable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TopPayable.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.TopPayable();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.supplierId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.supplierName = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.outstanding = reader.double();
+                        break;
+                    }
+                case 4: {
+                        message.orderCount = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a TopPayable message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.TopPayable} TopPayable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TopPayable.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a TopPayable message.
+         * @function verify
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TopPayable.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (!$util.isInteger(message.supplierId) && !(message.supplierId && $util.isInteger(message.supplierId.low) && $util.isInteger(message.supplierId.high)))
+                    return "supplierId: integer|Long expected";
+            if (message.supplierName != null && message.hasOwnProperty("supplierName"))
+                if (!$util.isString(message.supplierName))
+                    return "supplierName: string expected";
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                if (typeof message.outstanding !== "number")
+                    return "outstanding: number expected";
+            if (message.orderCount != null && message.hasOwnProperty("orderCount"))
+                if (!$util.isInteger(message.orderCount))
+                    return "orderCount: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a TopPayable message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.TopPayable} TopPayable
+         */
+        TopPayable.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.TopPayable)
+                return object;
+            var message = new $root.pbErpFinance.TopPayable();
+            if (object.supplierId != null)
+                if ($util.Long)
+                    (message.supplierId = $util.Long.fromValue(object.supplierId)).unsigned = false;
+                else if (typeof object.supplierId === "string")
+                    message.supplierId = parseInt(object.supplierId, 10);
+                else if (typeof object.supplierId === "number")
+                    message.supplierId = object.supplierId;
+                else if (typeof object.supplierId === "object")
+                    message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
+            if (object.supplierName != null)
+                message.supplierName = String(object.supplierName);
+            if (object.outstanding != null)
+                message.outstanding = Number(object.outstanding);
+            if (object.orderCount != null)
+                message.orderCount = object.orderCount | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TopPayable message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {pbErpFinance.TopPayable} message TopPayable
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TopPayable.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.supplierId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.supplierId = options.longs === String ? "0" : 0;
+                object.supplierName = "";
+                object.outstanding = 0;
+                object.orderCount = 0;
+            }
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (typeof message.supplierId === "number")
+                    object.supplierId = options.longs === String ? String(message.supplierId) : message.supplierId;
+                else
+                    object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
+            if (message.supplierName != null && message.hasOwnProperty("supplierName"))
+                object.supplierName = message.supplierName;
+            if (message.outstanding != null && message.hasOwnProperty("outstanding"))
+                object.outstanding = options.json && !isFinite(message.outstanding) ? String(message.outstanding) : message.outstanding;
+            if (message.orderCount != null && message.hasOwnProperty("orderCount"))
+                object.orderCount = message.orderCount;
+            return object;
+        };
+
+        /**
+         * Converts this TopPayable to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.TopPayable
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TopPayable.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for TopPayable
+         * @function getTypeUrl
+         * @memberof pbErpFinance.TopPayable
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        TopPayable.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.TopPayable";
+        };
+
+        return TopPayable;
+    })();
+
+    pbErpFinance.ARListReply = (function() {
+
+        /**
+         * Properties of a ARListReply.
+         * @memberof pbErpFinance
+         * @interface IARListReply
+         * @property {pbcommon.EnumCode|null} [code] ARListReply code
+         * @property {string|null} [msg] ARListReply msg
+         * @property {number|Long|null} [total] ARListReply total
+         * @property {Array.<pbErpFinance.IARItem>|null} [list] ARListReply list
+         */
+
+        /**
+         * Constructs a new ARListReply.
+         * @memberof pbErpFinance
+         * @classdesc Represents a ARListReply.
+         * @implements IARListReply
+         * @constructor
+         * @param {pbErpFinance.IARListReply=} [properties] Properties to set
+         */
+        function ARListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ARListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpFinance.ARListReply
+         * @instance
+         */
+        ARListReply.prototype.code = 0;
+
+        /**
+         * ARListReply msg.
+         * @member {string} msg
+         * @memberof pbErpFinance.ARListReply
+         * @instance
+         */
+        ARListReply.prototype.msg = "";
+
+        /**
+         * ARListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpFinance.ARListReply
+         * @instance
+         */
+        ARListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ARListReply list.
+         * @member {Array.<pbErpFinance.IARItem>} list
+         * @memberof pbErpFinance.ARListReply
+         * @instance
+         */
+        ARListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * Creates a new ARListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {pbErpFinance.IARListReply=} [properties] Properties to set
+         * @returns {pbErpFinance.ARListReply} ARListReply instance
+         */
+        ARListReply.create = function create(properties) {
+            return new ARListReply(properties);
+        };
+
+        /**
+         * Encodes the specified ARListReply message. Does not implicitly {@link pbErpFinance.ARListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {pbErpFinance.IARListReply} message ARListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ARListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.total);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpFinance.ARItem.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ARListReply message, length delimited. Does not implicitly {@link pbErpFinance.ARListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {pbErpFinance.IARListReply} message ARListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ARListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ARListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.ARListReply} ARListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ARListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.ARListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpFinance.ARItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ARListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.ARListReply} ARListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ARListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ARListReply message.
+         * @function verify
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ARListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpFinance.ARItem.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ARListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.ARListReply} ARListReply
+         */
+        ARListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.ARListReply)
+                return object;
+            var message = new $root.pbErpFinance.ARListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpFinance.ARListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpFinance.ARListReply.list: object expected");
+                    message.list[i] = $root.pbErpFinance.ARItem.fromObject(object.list[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ARListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {pbErpFinance.ARListReply} message ARListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ARListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpFinance.ARItem.toObject(message.list[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this ARListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.ARListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ARListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ARListReply
+         * @function getTypeUrl
+         * @memberof pbErpFinance.ARListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ARListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.ARListReply";
+        };
+
+        return ARListReply;
+    })();
+
+    pbErpFinance.APListReply = (function() {
+
+        /**
+         * Properties of a APListReply.
+         * @memberof pbErpFinance
+         * @interface IAPListReply
+         * @property {pbcommon.EnumCode|null} [code] APListReply code
+         * @property {string|null} [msg] APListReply msg
+         * @property {number|Long|null} [total] APListReply total
+         * @property {Array.<pbErpFinance.IAPItem>|null} [list] APListReply list
+         */
+
+        /**
+         * Constructs a new APListReply.
+         * @memberof pbErpFinance
+         * @classdesc Represents a APListReply.
+         * @implements IAPListReply
+         * @constructor
+         * @param {pbErpFinance.IAPListReply=} [properties] Properties to set
+         */
+        function APListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * APListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpFinance.APListReply
+         * @instance
+         */
+        APListReply.prototype.code = 0;
+
+        /**
+         * APListReply msg.
+         * @member {string} msg
+         * @memberof pbErpFinance.APListReply
+         * @instance
+         */
+        APListReply.prototype.msg = "";
+
+        /**
+         * APListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpFinance.APListReply
+         * @instance
+         */
+        APListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * APListReply list.
+         * @member {Array.<pbErpFinance.IAPItem>} list
+         * @memberof pbErpFinance.APListReply
+         * @instance
+         */
+        APListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * Creates a new APListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {pbErpFinance.IAPListReply=} [properties] Properties to set
+         * @returns {pbErpFinance.APListReply} APListReply instance
+         */
+        APListReply.create = function create(properties) {
+            return new APListReply(properties);
+        };
+
+        /**
+         * Encodes the specified APListReply message. Does not implicitly {@link pbErpFinance.APListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {pbErpFinance.IAPListReply} message APListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        APListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.total);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpFinance.APItem.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified APListReply message, length delimited. Does not implicitly {@link pbErpFinance.APListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {pbErpFinance.IAPListReply} message APListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        APListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a APListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.APListReply} APListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        APListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.APListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpFinance.APItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a APListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.APListReply} APListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        APListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a APListReply message.
+         * @function verify
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        APListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpFinance.APItem.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a APListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.APListReply} APListReply
+         */
+        APListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.APListReply)
+                return object;
+            var message = new $root.pbErpFinance.APListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpFinance.APListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpFinance.APListReply.list: object expected");
+                    message.list[i] = $root.pbErpFinance.APItem.fromObject(object.list[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a APListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {pbErpFinance.APListReply} message APListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        APListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpFinance.APItem.toObject(message.list[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this APListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.APListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        APListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for APListReply
+         * @function getTypeUrl
+         * @memberof pbErpFinance.APListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        APListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.APListReply";
+        };
+
+        return APListReply;
+    })();
+
+    pbErpFinance.FinanceService = (function() {
+
+        /**
+         * Constructs a new FinanceService service.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FinanceService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function FinanceService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (FinanceService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = FinanceService;
+
+        /**
+         * Creates new FinanceService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbErpFinance.FinanceService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {FinanceService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        FinanceService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#getFinanceOverview}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef GetFinanceOverviewCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpFinance.FinanceOverviewReply} [response] FinanceOverviewReply
+         */
+
+        /**
+         * Calls GetFinanceOverview.
+         * @function getFinanceOverview
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbcommon.IEmpty} request Empty message or plain object
+         * @param {pbErpFinance.FinanceService.GetFinanceOverviewCallback} callback Node-style callback called with the error, if any, and FinanceOverviewReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.getFinanceOverview = function getFinanceOverview(request, callback) {
+            return this.rpcCall(getFinanceOverview, $root.pbcommon.Empty, $root.pbErpFinance.FinanceOverviewReply, request, callback);
+        }, "name", { value: "GetFinanceOverview" });
+
+        /**
+         * Calls GetFinanceOverview.
+         * @function getFinanceOverview
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbcommon.IEmpty} request Empty message or plain object
+         * @returns {Promise<pbErpFinance.FinanceOverviewReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#getARList}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef GetARListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpFinance.ARListReply} [response] ARListReply
+         */
+
+        /**
+         * Calls GetARList.
+         * @function getARList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFinanceQueryArgs} request FinanceQueryArgs message or plain object
+         * @param {pbErpFinance.FinanceService.GetARListCallback} callback Node-style callback called with the error, if any, and ARListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.getARList = function getARList(request, callback) {
+            return this.rpcCall(getARList, $root.pbErpFinance.FinanceQueryArgs, $root.pbErpFinance.ARListReply, request, callback);
+        }, "name", { value: "GetARList" });
+
+        /**
+         * Calls GetARList.
+         * @function getARList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFinanceQueryArgs} request FinanceQueryArgs message or plain object
+         * @returns {Promise<pbErpFinance.ARListReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#getAPList}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef GetAPListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpFinance.APListReply} [response] APListReply
+         */
+
+        /**
+         * Calls GetAPList.
+         * @function getAPList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFinanceQueryArgs} request FinanceQueryArgs message or plain object
+         * @param {pbErpFinance.FinanceService.GetAPListCallback} callback Node-style callback called with the error, if any, and APListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.getAPList = function getAPList(request, callback) {
+            return this.rpcCall(getAPList, $root.pbErpFinance.FinanceQueryArgs, $root.pbErpFinance.APListReply, request, callback);
+        }, "name", { value: "GetAPList" });
+
+        /**
+         * Calls GetAPList.
+         * @function getAPList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFinanceQueryArgs} request FinanceQueryArgs message or plain object
+         * @returns {Promise<pbErpFinance.APListReply>} Promise
+         * @variation 2
+         */
+
+        return FinanceService;
+    })();
+
+    return pbErpFinance;
+})();
+
 module.exports = $root;
