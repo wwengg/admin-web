@@ -2777,6 +2777,10 @@ $root.pbErpInventory = (function() {
          * @property {string|null} [skuCode] StockMovementModel skuCode
          * @property {string|null} [barcode] StockMovementModel barcode
          * @property {string|null} [spec] StockMovementModel spec
+         * @property {string|null} [locationName] StockMovementModel locationName
+         * @property {string|null} [locationZone] StockMovementModel locationZone
+         * @property {string|null} [toLocationName] StockMovementModel toLocationName
+         * @property {string|null} [toLocationZone] StockMovementModel toLocationZone
          */
 
         /**
@@ -2923,6 +2927,38 @@ $root.pbErpInventory = (function() {
         StockMovementModel.prototype.spec = "";
 
         /**
+         * StockMovementModel locationName.
+         * @member {string} locationName
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.locationName = "";
+
+        /**
+         * StockMovementModel locationZone.
+         * @member {string} locationZone
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.locationZone = "";
+
+        /**
+         * StockMovementModel toLocationName.
+         * @member {string} toLocationName
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.toLocationName = "";
+
+        /**
+         * StockMovementModel toLocationZone.
+         * @member {string} toLocationZone
+         * @memberof pbErpInventory.StockMovementModel
+         * @instance
+         */
+        StockMovementModel.prototype.toLocationZone = "";
+
+        /**
          * Creates a new StockMovementModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.StockMovementModel
@@ -2978,6 +3014,14 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 15, wireType 2 =*/122).string(message.barcode);
             if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
                 writer.uint32(/* id 16, wireType 2 =*/130).string(message.spec);
+            if (message.locationName != null && Object.hasOwnProperty.call(message, "locationName"))
+                writer.uint32(/* id 17, wireType 2 =*/138).string(message.locationName);
+            if (message.locationZone != null && Object.hasOwnProperty.call(message, "locationZone"))
+                writer.uint32(/* id 18, wireType 2 =*/146).string(message.locationZone);
+            if (message.toLocationName != null && Object.hasOwnProperty.call(message, "toLocationName"))
+                writer.uint32(/* id 19, wireType 2 =*/154).string(message.toLocationName);
+            if (message.toLocationZone != null && Object.hasOwnProperty.call(message, "toLocationZone"))
+                writer.uint32(/* id 20, wireType 2 =*/162).string(message.toLocationZone);
             return writer;
         };
 
@@ -3078,6 +3122,22 @@ $root.pbErpInventory = (function() {
                         message.spec = reader.string();
                         break;
                     }
+                case 17: {
+                        message.locationName = reader.string();
+                        break;
+                    }
+                case 18: {
+                        message.locationZone = reader.string();
+                        break;
+                    }
+                case 19: {
+                        message.toLocationName = reader.string();
+                        break;
+                    }
+                case 20: {
+                        message.toLocationZone = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -3169,6 +3229,18 @@ $root.pbErpInventory = (function() {
             if (message.spec != null && message.hasOwnProperty("spec"))
                 if (!$util.isString(message.spec))
                     return "spec: string expected";
+            if (message.locationName != null && message.hasOwnProperty("locationName"))
+                if (!$util.isString(message.locationName))
+                    return "locationName: string expected";
+            if (message.locationZone != null && message.hasOwnProperty("locationZone"))
+                if (!$util.isString(message.locationZone))
+                    return "locationZone: string expected";
+            if (message.toLocationName != null && message.hasOwnProperty("toLocationName"))
+                if (!$util.isString(message.toLocationName))
+                    return "toLocationName: string expected";
+            if (message.toLocationZone != null && message.hasOwnProperty("toLocationZone"))
+                if (!$util.isString(message.toLocationZone))
+                    return "toLocationZone: string expected";
             return null;
         };
 
@@ -3270,6 +3342,14 @@ $root.pbErpInventory = (function() {
                 message.barcode = String(object.barcode);
             if (object.spec != null)
                 message.spec = String(object.spec);
+            if (object.locationName != null)
+                message.locationName = String(object.locationName);
+            if (object.locationZone != null)
+                message.locationZone = String(object.locationZone);
+            if (object.toLocationName != null)
+                message.toLocationName = String(object.toLocationName);
+            if (object.toLocationZone != null)
+                message.toLocationZone = String(object.toLocationZone);
             return message;
         };
 
@@ -3319,6 +3399,10 @@ $root.pbErpInventory = (function() {
                 object.skuCode = "";
                 object.barcode = "";
                 object.spec = "";
+                object.locationName = "";
+                object.locationZone = "";
+                object.toLocationName = "";
+                object.toLocationZone = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -3364,6 +3448,14 @@ $root.pbErpInventory = (function() {
                 object.barcode = message.barcode;
             if (message.spec != null && message.hasOwnProperty("spec"))
                 object.spec = message.spec;
+            if (message.locationName != null && message.hasOwnProperty("locationName"))
+                object.locationName = message.locationName;
+            if (message.locationZone != null && message.hasOwnProperty("locationZone"))
+                object.locationZone = message.locationZone;
+            if (message.toLocationName != null && message.hasOwnProperty("toLocationName"))
+                object.toLocationName = message.toLocationName;
+            if (message.toLocationZone != null && message.hasOwnProperty("toLocationZone"))
+                object.toLocationZone = message.toLocationZone;
             return object;
         };
 
