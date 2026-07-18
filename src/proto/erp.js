@@ -49769,4 +49769,1701 @@ $root.pbErpFinance = (function() {
     return pbErpFinance;
 })();
 
+$root.pbStats = (function() {
+
+    /**
+     * Namespace pbStats.
+     * @exports pbStats
+     * @namespace
+     */
+    var pbStats = {};
+
+    pbStats.GetDashboardArgs = (function() {
+
+        /**
+         * Properties of a GetDashboardArgs.
+         * @memberof pbStats
+         * @interface IGetDashboardArgs
+         * @property {string|null} [businessType] GetDashboardArgs businessType
+         * @property {string|null} [timeRange] GetDashboardArgs timeRange
+         */
+
+        /**
+         * Constructs a new GetDashboardArgs.
+         * @memberof pbStats
+         * @classdesc Represents a GetDashboardArgs.
+         * @implements IGetDashboardArgs
+         * @constructor
+         * @param {pbStats.IGetDashboardArgs=} [properties] Properties to set
+         */
+        function GetDashboardArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetDashboardArgs businessType.
+         * @member {string} businessType
+         * @memberof pbStats.GetDashboardArgs
+         * @instance
+         */
+        GetDashboardArgs.prototype.businessType = "";
+
+        /**
+         * GetDashboardArgs timeRange.
+         * @member {string} timeRange
+         * @memberof pbStats.GetDashboardArgs
+         * @instance
+         */
+        GetDashboardArgs.prototype.timeRange = "";
+
+        /**
+         * Creates a new GetDashboardArgs instance using the specified properties.
+         * @function create
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {pbStats.IGetDashboardArgs=} [properties] Properties to set
+         * @returns {pbStats.GetDashboardArgs} GetDashboardArgs instance
+         */
+        GetDashboardArgs.create = function create(properties) {
+            return new GetDashboardArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GetDashboardArgs message. Does not implicitly {@link pbStats.GetDashboardArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {pbStats.IGetDashboardArgs} message GetDashboardArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetDashboardArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.businessType != null && Object.hasOwnProperty.call(message, "businessType"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.businessType);
+            if (message.timeRange != null && Object.hasOwnProperty.call(message, "timeRange"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.timeRange);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetDashboardArgs message, length delimited. Does not implicitly {@link pbStats.GetDashboardArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {pbStats.IGetDashboardArgs} message GetDashboardArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetDashboardArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetDashboardArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbStats.GetDashboardArgs} GetDashboardArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetDashboardArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbStats.GetDashboardArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.businessType = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.timeRange = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetDashboardArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbStats.GetDashboardArgs} GetDashboardArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetDashboardArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetDashboardArgs message.
+         * @function verify
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetDashboardArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.businessType != null && message.hasOwnProperty("businessType"))
+                if (!$util.isString(message.businessType))
+                    return "businessType: string expected";
+            if (message.timeRange != null && message.hasOwnProperty("timeRange"))
+                if (!$util.isString(message.timeRange))
+                    return "timeRange: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a GetDashboardArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbStats.GetDashboardArgs} GetDashboardArgs
+         */
+        GetDashboardArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbStats.GetDashboardArgs)
+                return object;
+            var message = new $root.pbStats.GetDashboardArgs();
+            if (object.businessType != null)
+                message.businessType = String(object.businessType);
+            if (object.timeRange != null)
+                message.timeRange = String(object.timeRange);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetDashboardArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {pbStats.GetDashboardArgs} message GetDashboardArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetDashboardArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.businessType = "";
+                object.timeRange = "";
+            }
+            if (message.businessType != null && message.hasOwnProperty("businessType"))
+                object.businessType = message.businessType;
+            if (message.timeRange != null && message.hasOwnProperty("timeRange"))
+                object.timeRange = message.timeRange;
+            return object;
+        };
+
+        /**
+         * Converts this GetDashboardArgs to JSON.
+         * @function toJSON
+         * @memberof pbStats.GetDashboardArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetDashboardArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetDashboardArgs
+         * @function getTypeUrl
+         * @memberof pbStats.GetDashboardArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetDashboardArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbStats.GetDashboardArgs";
+        };
+
+        return GetDashboardArgs;
+    })();
+
+    pbStats.QuickStat = (function() {
+
+        /**
+         * Properties of a QuickStat.
+         * @memberof pbStats
+         * @interface IQuickStat
+         * @property {string|null} [key] QuickStat key
+         * @property {string|null} [title] QuickStat title
+         * @property {string|null} [value] QuickStat value
+         * @property {string|null} [subtitle] QuickStat subtitle
+         * @property {number|null} [change] QuickStat change
+         * @property {number|null} [trend] QuickStat trend
+         * @property {number|null} [rawValue] QuickStat rawValue
+         */
+
+        /**
+         * Constructs a new QuickStat.
+         * @memberof pbStats
+         * @classdesc Represents a QuickStat.
+         * @implements IQuickStat
+         * @constructor
+         * @param {pbStats.IQuickStat=} [properties] Properties to set
+         */
+        function QuickStat(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * QuickStat key.
+         * @member {string} key
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.key = "";
+
+        /**
+         * QuickStat title.
+         * @member {string} title
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.title = "";
+
+        /**
+         * QuickStat value.
+         * @member {string} value
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.value = "";
+
+        /**
+         * QuickStat subtitle.
+         * @member {string} subtitle
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.subtitle = "";
+
+        /**
+         * QuickStat change.
+         * @member {number} change
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.change = 0;
+
+        /**
+         * QuickStat trend.
+         * @member {number} trend
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.trend = 0;
+
+        /**
+         * QuickStat rawValue.
+         * @member {number} rawValue
+         * @memberof pbStats.QuickStat
+         * @instance
+         */
+        QuickStat.prototype.rawValue = 0;
+
+        /**
+         * Creates a new QuickStat instance using the specified properties.
+         * @function create
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {pbStats.IQuickStat=} [properties] Properties to set
+         * @returns {pbStats.QuickStat} QuickStat instance
+         */
+        QuickStat.create = function create(properties) {
+            return new QuickStat(properties);
+        };
+
+        /**
+         * Encodes the specified QuickStat message. Does not implicitly {@link pbStats.QuickStat.verify|verify} messages.
+         * @function encode
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {pbStats.IQuickStat} message QuickStat message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        QuickStat.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.key);
+            if (message.title != null && Object.hasOwnProperty.call(message, "title"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.title);
+            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.value);
+            if (message.subtitle != null && Object.hasOwnProperty.call(message, "subtitle"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.subtitle);
+            if (message.change != null && Object.hasOwnProperty.call(message, "change"))
+                writer.uint32(/* id 5, wireType 1 =*/41).double(message.change);
+            if (message.trend != null && Object.hasOwnProperty.call(message, "trend"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.trend);
+            if (message.rawValue != null && Object.hasOwnProperty.call(message, "rawValue"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.rawValue);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified QuickStat message, length delimited. Does not implicitly {@link pbStats.QuickStat.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {pbStats.IQuickStat} message QuickStat message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        QuickStat.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a QuickStat message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbStats.QuickStat} QuickStat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        QuickStat.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbStats.QuickStat();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.key = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.title = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.value = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.subtitle = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.change = reader.double();
+                        break;
+                    }
+                case 6: {
+                        message.trend = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.rawValue = reader.double();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a QuickStat message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbStats.QuickStat} QuickStat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        QuickStat.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a QuickStat message.
+         * @function verify
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        QuickStat.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.key != null && message.hasOwnProperty("key"))
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            if (message.title != null && message.hasOwnProperty("title"))
+                if (!$util.isString(message.title))
+                    return "title: string expected";
+            if (message.value != null && message.hasOwnProperty("value"))
+                if (!$util.isString(message.value))
+                    return "value: string expected";
+            if (message.subtitle != null && message.hasOwnProperty("subtitle"))
+                if (!$util.isString(message.subtitle))
+                    return "subtitle: string expected";
+            if (message.change != null && message.hasOwnProperty("change"))
+                if (typeof message.change !== "number")
+                    return "change: number expected";
+            if (message.trend != null && message.hasOwnProperty("trend"))
+                if (!$util.isInteger(message.trend))
+                    return "trend: integer expected";
+            if (message.rawValue != null && message.hasOwnProperty("rawValue"))
+                if (typeof message.rawValue !== "number")
+                    return "rawValue: number expected";
+            return null;
+        };
+
+        /**
+         * Creates a QuickStat message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbStats.QuickStat} QuickStat
+         */
+        QuickStat.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbStats.QuickStat)
+                return object;
+            var message = new $root.pbStats.QuickStat();
+            if (object.key != null)
+                message.key = String(object.key);
+            if (object.title != null)
+                message.title = String(object.title);
+            if (object.value != null)
+                message.value = String(object.value);
+            if (object.subtitle != null)
+                message.subtitle = String(object.subtitle);
+            if (object.change != null)
+                message.change = Number(object.change);
+            if (object.trend != null)
+                message.trend = object.trend | 0;
+            if (object.rawValue != null)
+                message.rawValue = Number(object.rawValue);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a QuickStat message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {pbStats.QuickStat} message QuickStat
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        QuickStat.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.key = "";
+                object.title = "";
+                object.value = "";
+                object.subtitle = "";
+                object.change = 0;
+                object.trend = 0;
+                object.rawValue = 0;
+            }
+            if (message.key != null && message.hasOwnProperty("key"))
+                object.key = message.key;
+            if (message.title != null && message.hasOwnProperty("title"))
+                object.title = message.title;
+            if (message.value != null && message.hasOwnProperty("value"))
+                object.value = message.value;
+            if (message.subtitle != null && message.hasOwnProperty("subtitle"))
+                object.subtitle = message.subtitle;
+            if (message.change != null && message.hasOwnProperty("change"))
+                object.change = options.json && !isFinite(message.change) ? String(message.change) : message.change;
+            if (message.trend != null && message.hasOwnProperty("trend"))
+                object.trend = message.trend;
+            if (message.rawValue != null && message.hasOwnProperty("rawValue"))
+                object.rawValue = options.json && !isFinite(message.rawValue) ? String(message.rawValue) : message.rawValue;
+            return object;
+        };
+
+        /**
+         * Converts this QuickStat to JSON.
+         * @function toJSON
+         * @memberof pbStats.QuickStat
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        QuickStat.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for QuickStat
+         * @function getTypeUrl
+         * @memberof pbStats.QuickStat
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        QuickStat.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbStats.QuickStat";
+        };
+
+        return QuickStat;
+    })();
+
+    pbStats.ChartPoint = (function() {
+
+        /**
+         * Properties of a ChartPoint.
+         * @memberof pbStats
+         * @interface IChartPoint
+         * @property {string|null} [label] ChartPoint label
+         * @property {number|null} [value] ChartPoint value
+         * @property {string|null} [timestamp] ChartPoint timestamp
+         */
+
+        /**
+         * Constructs a new ChartPoint.
+         * @memberof pbStats
+         * @classdesc Represents a ChartPoint.
+         * @implements IChartPoint
+         * @constructor
+         * @param {pbStats.IChartPoint=} [properties] Properties to set
+         */
+        function ChartPoint(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ChartPoint label.
+         * @member {string} label
+         * @memberof pbStats.ChartPoint
+         * @instance
+         */
+        ChartPoint.prototype.label = "";
+
+        /**
+         * ChartPoint value.
+         * @member {number} value
+         * @memberof pbStats.ChartPoint
+         * @instance
+         */
+        ChartPoint.prototype.value = 0;
+
+        /**
+         * ChartPoint timestamp.
+         * @member {string} timestamp
+         * @memberof pbStats.ChartPoint
+         * @instance
+         */
+        ChartPoint.prototype.timestamp = "";
+
+        /**
+         * Creates a new ChartPoint instance using the specified properties.
+         * @function create
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {pbStats.IChartPoint=} [properties] Properties to set
+         * @returns {pbStats.ChartPoint} ChartPoint instance
+         */
+        ChartPoint.create = function create(properties) {
+            return new ChartPoint(properties);
+        };
+
+        /**
+         * Encodes the specified ChartPoint message. Does not implicitly {@link pbStats.ChartPoint.verify|verify} messages.
+         * @function encode
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {pbStats.IChartPoint} message ChartPoint message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChartPoint.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.label != null && Object.hasOwnProperty.call(message, "label"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.label);
+            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                writer.uint32(/* id 2, wireType 1 =*/17).double(message.value);
+            if (message.timestamp != null && Object.hasOwnProperty.call(message, "timestamp"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.timestamp);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ChartPoint message, length delimited. Does not implicitly {@link pbStats.ChartPoint.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {pbStats.IChartPoint} message ChartPoint message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChartPoint.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ChartPoint message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbStats.ChartPoint} ChartPoint
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChartPoint.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbStats.ChartPoint();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.label = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.value = reader.double();
+                        break;
+                    }
+                case 3: {
+                        message.timestamp = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ChartPoint message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbStats.ChartPoint} ChartPoint
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChartPoint.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ChartPoint message.
+         * @function verify
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ChartPoint.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.label != null && message.hasOwnProperty("label"))
+                if (!$util.isString(message.label))
+                    return "label: string expected";
+            if (message.value != null && message.hasOwnProperty("value"))
+                if (typeof message.value !== "number")
+                    return "value: number expected";
+            if (message.timestamp != null && message.hasOwnProperty("timestamp"))
+                if (!$util.isString(message.timestamp))
+                    return "timestamp: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a ChartPoint message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbStats.ChartPoint} ChartPoint
+         */
+        ChartPoint.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbStats.ChartPoint)
+                return object;
+            var message = new $root.pbStats.ChartPoint();
+            if (object.label != null)
+                message.label = String(object.label);
+            if (object.value != null)
+                message.value = Number(object.value);
+            if (object.timestamp != null)
+                message.timestamp = String(object.timestamp);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ChartPoint message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {pbStats.ChartPoint} message ChartPoint
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ChartPoint.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.label = "";
+                object.value = 0;
+                object.timestamp = "";
+            }
+            if (message.label != null && message.hasOwnProperty("label"))
+                object.label = message.label;
+            if (message.value != null && message.hasOwnProperty("value"))
+                object.value = options.json && !isFinite(message.value) ? String(message.value) : message.value;
+            if (message.timestamp != null && message.hasOwnProperty("timestamp"))
+                object.timestamp = message.timestamp;
+            return object;
+        };
+
+        /**
+         * Converts this ChartPoint to JSON.
+         * @function toJSON
+         * @memberof pbStats.ChartPoint
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ChartPoint.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ChartPoint
+         * @function getTypeUrl
+         * @memberof pbStats.ChartPoint
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ChartPoint.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbStats.ChartPoint";
+        };
+
+        return ChartPoint;
+    })();
+
+    pbStats.ChartSeries = (function() {
+
+        /**
+         * Properties of a ChartSeries.
+         * @memberof pbStats
+         * @interface IChartSeries
+         * @property {string|null} [key] ChartSeries key
+         * @property {string|null} [title] ChartSeries title
+         * @property {Array.<pbStats.IChartPoint>|null} [points] ChartSeries points
+         */
+
+        /**
+         * Constructs a new ChartSeries.
+         * @memberof pbStats
+         * @classdesc Represents a ChartSeries.
+         * @implements IChartSeries
+         * @constructor
+         * @param {pbStats.IChartSeries=} [properties] Properties to set
+         */
+        function ChartSeries(properties) {
+            this.points = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ChartSeries key.
+         * @member {string} key
+         * @memberof pbStats.ChartSeries
+         * @instance
+         */
+        ChartSeries.prototype.key = "";
+
+        /**
+         * ChartSeries title.
+         * @member {string} title
+         * @memberof pbStats.ChartSeries
+         * @instance
+         */
+        ChartSeries.prototype.title = "";
+
+        /**
+         * ChartSeries points.
+         * @member {Array.<pbStats.IChartPoint>} points
+         * @memberof pbStats.ChartSeries
+         * @instance
+         */
+        ChartSeries.prototype.points = $util.emptyArray;
+
+        /**
+         * Creates a new ChartSeries instance using the specified properties.
+         * @function create
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {pbStats.IChartSeries=} [properties] Properties to set
+         * @returns {pbStats.ChartSeries} ChartSeries instance
+         */
+        ChartSeries.create = function create(properties) {
+            return new ChartSeries(properties);
+        };
+
+        /**
+         * Encodes the specified ChartSeries message. Does not implicitly {@link pbStats.ChartSeries.verify|verify} messages.
+         * @function encode
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {pbStats.IChartSeries} message ChartSeries message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChartSeries.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.key);
+            if (message.title != null && Object.hasOwnProperty.call(message, "title"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.title);
+            if (message.points != null && message.points.length)
+                for (var i = 0; i < message.points.length; ++i)
+                    $root.pbStats.ChartPoint.encode(message.points[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ChartSeries message, length delimited. Does not implicitly {@link pbStats.ChartSeries.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {pbStats.IChartSeries} message ChartSeries message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChartSeries.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ChartSeries message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbStats.ChartSeries} ChartSeries
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChartSeries.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbStats.ChartSeries();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.key = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.title = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.points && message.points.length))
+                            message.points = [];
+                        message.points.push($root.pbStats.ChartPoint.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ChartSeries message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbStats.ChartSeries} ChartSeries
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChartSeries.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ChartSeries message.
+         * @function verify
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ChartSeries.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.key != null && message.hasOwnProperty("key"))
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            if (message.title != null && message.hasOwnProperty("title"))
+                if (!$util.isString(message.title))
+                    return "title: string expected";
+            if (message.points != null && message.hasOwnProperty("points")) {
+                if (!Array.isArray(message.points))
+                    return "points: array expected";
+                for (var i = 0; i < message.points.length; ++i) {
+                    var error = $root.pbStats.ChartPoint.verify(message.points[i]);
+                    if (error)
+                        return "points." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ChartSeries message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbStats.ChartSeries} ChartSeries
+         */
+        ChartSeries.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbStats.ChartSeries)
+                return object;
+            var message = new $root.pbStats.ChartSeries();
+            if (object.key != null)
+                message.key = String(object.key);
+            if (object.title != null)
+                message.title = String(object.title);
+            if (object.points) {
+                if (!Array.isArray(object.points))
+                    throw TypeError(".pbStats.ChartSeries.points: array expected");
+                message.points = [];
+                for (var i = 0; i < object.points.length; ++i) {
+                    if (typeof object.points[i] !== "object")
+                        throw TypeError(".pbStats.ChartSeries.points: object expected");
+                    message.points[i] = $root.pbStats.ChartPoint.fromObject(object.points[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ChartSeries message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {pbStats.ChartSeries} message ChartSeries
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ChartSeries.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.points = [];
+            if (options.defaults) {
+                object.key = "";
+                object.title = "";
+            }
+            if (message.key != null && message.hasOwnProperty("key"))
+                object.key = message.key;
+            if (message.title != null && message.hasOwnProperty("title"))
+                object.title = message.title;
+            if (message.points && message.points.length) {
+                object.points = [];
+                for (var j = 0; j < message.points.length; ++j)
+                    object.points[j] = $root.pbStats.ChartPoint.toObject(message.points[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this ChartSeries to JSON.
+         * @function toJSON
+         * @memberof pbStats.ChartSeries
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ChartSeries.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ChartSeries
+         * @function getTypeUrl
+         * @memberof pbStats.ChartSeries
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ChartSeries.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbStats.ChartSeries";
+        };
+
+        return ChartSeries;
+    })();
+
+    pbStats.GetDashboardReply = (function() {
+
+        /**
+         * Properties of a GetDashboardReply.
+         * @memberof pbStats
+         * @interface IGetDashboardReply
+         * @property {pbcommon.EnumCode|null} [code] GetDashboardReply code
+         * @property {string|null} [msg] GetDashboardReply msg
+         * @property {Array.<pbStats.IQuickStat>|null} [quickStats] GetDashboardReply quickStats
+         * @property {Array.<pbStats.IChartSeries>|null} [chartSeries] GetDashboardReply chartSeries
+         */
+
+        /**
+         * Constructs a new GetDashboardReply.
+         * @memberof pbStats
+         * @classdesc Represents a GetDashboardReply.
+         * @implements IGetDashboardReply
+         * @constructor
+         * @param {pbStats.IGetDashboardReply=} [properties] Properties to set
+         */
+        function GetDashboardReply(properties) {
+            this.quickStats = [];
+            this.chartSeries = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetDashboardReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbStats.GetDashboardReply
+         * @instance
+         */
+        GetDashboardReply.prototype.code = 0;
+
+        /**
+         * GetDashboardReply msg.
+         * @member {string} msg
+         * @memberof pbStats.GetDashboardReply
+         * @instance
+         */
+        GetDashboardReply.prototype.msg = "";
+
+        /**
+         * GetDashboardReply quickStats.
+         * @member {Array.<pbStats.IQuickStat>} quickStats
+         * @memberof pbStats.GetDashboardReply
+         * @instance
+         */
+        GetDashboardReply.prototype.quickStats = $util.emptyArray;
+
+        /**
+         * GetDashboardReply chartSeries.
+         * @member {Array.<pbStats.IChartSeries>} chartSeries
+         * @memberof pbStats.GetDashboardReply
+         * @instance
+         */
+        GetDashboardReply.prototype.chartSeries = $util.emptyArray;
+
+        /**
+         * Creates a new GetDashboardReply instance using the specified properties.
+         * @function create
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {pbStats.IGetDashboardReply=} [properties] Properties to set
+         * @returns {pbStats.GetDashboardReply} GetDashboardReply instance
+         */
+        GetDashboardReply.create = function create(properties) {
+            return new GetDashboardReply(properties);
+        };
+
+        /**
+         * Encodes the specified GetDashboardReply message. Does not implicitly {@link pbStats.GetDashboardReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {pbStats.IGetDashboardReply} message GetDashboardReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetDashboardReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.quickStats != null && message.quickStats.length)
+                for (var i = 0; i < message.quickStats.length; ++i)
+                    $root.pbStats.QuickStat.encode(message.quickStats[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.chartSeries != null && message.chartSeries.length)
+                for (var i = 0; i < message.chartSeries.length; ++i)
+                    $root.pbStats.ChartSeries.encode(message.chartSeries[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetDashboardReply message, length delimited. Does not implicitly {@link pbStats.GetDashboardReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {pbStats.IGetDashboardReply} message GetDashboardReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetDashboardReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetDashboardReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbStats.GetDashboardReply} GetDashboardReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetDashboardReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbStats.GetDashboardReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.quickStats && message.quickStats.length))
+                            message.quickStats = [];
+                        message.quickStats.push($root.pbStats.QuickStat.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        if (!(message.chartSeries && message.chartSeries.length))
+                            message.chartSeries = [];
+                        message.chartSeries.push($root.pbStats.ChartSeries.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetDashboardReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbStats.GetDashboardReply} GetDashboardReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetDashboardReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetDashboardReply message.
+         * @function verify
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetDashboardReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.quickStats != null && message.hasOwnProperty("quickStats")) {
+                if (!Array.isArray(message.quickStats))
+                    return "quickStats: array expected";
+                for (var i = 0; i < message.quickStats.length; ++i) {
+                    var error = $root.pbStats.QuickStat.verify(message.quickStats[i]);
+                    if (error)
+                        return "quickStats." + error;
+                }
+            }
+            if (message.chartSeries != null && message.hasOwnProperty("chartSeries")) {
+                if (!Array.isArray(message.chartSeries))
+                    return "chartSeries: array expected";
+                for (var i = 0; i < message.chartSeries.length; ++i) {
+                    var error = $root.pbStats.ChartSeries.verify(message.chartSeries[i]);
+                    if (error)
+                        return "chartSeries." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GetDashboardReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbStats.GetDashboardReply} GetDashboardReply
+         */
+        GetDashboardReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbStats.GetDashboardReply)
+                return object;
+            var message = new $root.pbStats.GetDashboardReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.quickStats) {
+                if (!Array.isArray(object.quickStats))
+                    throw TypeError(".pbStats.GetDashboardReply.quickStats: array expected");
+                message.quickStats = [];
+                for (var i = 0; i < object.quickStats.length; ++i) {
+                    if (typeof object.quickStats[i] !== "object")
+                        throw TypeError(".pbStats.GetDashboardReply.quickStats: object expected");
+                    message.quickStats[i] = $root.pbStats.QuickStat.fromObject(object.quickStats[i]);
+                }
+            }
+            if (object.chartSeries) {
+                if (!Array.isArray(object.chartSeries))
+                    throw TypeError(".pbStats.GetDashboardReply.chartSeries: array expected");
+                message.chartSeries = [];
+                for (var i = 0; i < object.chartSeries.length; ++i) {
+                    if (typeof object.chartSeries[i] !== "object")
+                        throw TypeError(".pbStats.GetDashboardReply.chartSeries: object expected");
+                    message.chartSeries[i] = $root.pbStats.ChartSeries.fromObject(object.chartSeries[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetDashboardReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {pbStats.GetDashboardReply} message GetDashboardReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetDashboardReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults) {
+                object.quickStats = [];
+                object.chartSeries = [];
+            }
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.quickStats && message.quickStats.length) {
+                object.quickStats = [];
+                for (var j = 0; j < message.quickStats.length; ++j)
+                    object.quickStats[j] = $root.pbStats.QuickStat.toObject(message.quickStats[j], options);
+            }
+            if (message.chartSeries && message.chartSeries.length) {
+                object.chartSeries = [];
+                for (var j = 0; j < message.chartSeries.length; ++j)
+                    object.chartSeries[j] = $root.pbStats.ChartSeries.toObject(message.chartSeries[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this GetDashboardReply to JSON.
+         * @function toJSON
+         * @memberof pbStats.GetDashboardReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetDashboardReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetDashboardReply
+         * @function getTypeUrl
+         * @memberof pbStats.GetDashboardReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetDashboardReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbStats.GetDashboardReply";
+        };
+
+        return GetDashboardReply;
+    })();
+
+    pbStats.StatsService = (function() {
+
+        /**
+         * Constructs a new StatsService service.
+         * @memberof pbStats
+         * @classdesc Represents a StatsService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function StatsService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (StatsService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = StatsService;
+
+        /**
+         * Creates new StatsService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbStats.StatsService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {StatsService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        StatsService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbStats.StatsService#getDashboard}.
+         * @memberof pbStats.StatsService
+         * @typedef GetDashboardCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbStats.GetDashboardReply} [response] GetDashboardReply
+         */
+
+        /**
+         * Calls GetDashboard.
+         * @function getDashboard
+         * @memberof pbStats.StatsService
+         * @instance
+         * @param {pbStats.IGetDashboardArgs} request GetDashboardArgs message or plain object
+         * @param {pbStats.StatsService.GetDashboardCallback} callback Node-style callback called with the error, if any, and GetDashboardReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(StatsService.prototype.getDashboard = function getDashboard(request, callback) {
+            return this.rpcCall(getDashboard, $root.pbStats.GetDashboardArgs, $root.pbStats.GetDashboardReply, request, callback);
+        }, "name", { value: "GetDashboard" });
+
+        /**
+         * Calls GetDashboard.
+         * @function getDashboard
+         * @memberof pbStats.StatsService
+         * @instance
+         * @param {pbStats.IGetDashboardArgs} request GetDashboardArgs message or plain object
+         * @returns {Promise<pbStats.GetDashboardReply>} Promise
+         * @variation 2
+         */
+
+        return StatsService;
+    })();
+
+    return pbStats;
+})();
+
 module.exports = $root;
