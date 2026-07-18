@@ -12162,6 +12162,7 @@ $root.pbErpProduct = (function() {
          * @property {number|null} [standardCost] ProductModel standardCost
          * @property {boolean|null} [enableBatch] ProductModel enableBatch
          * @property {string|null} [mainImageUrl] ProductModel mainImageUrl
+         * @property {number|null} [skuCount] ProductModel skuCount
          */
 
         /**
@@ -12404,6 +12405,14 @@ $root.pbErpProduct = (function() {
         ProductModel.prototype.mainImageUrl = "";
 
         /**
+         * ProductModel skuCount.
+         * @member {number} skuCount
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.skuCount = 0;
+
+        /**
          * Creates a new ProductModel instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductModel
@@ -12483,6 +12492,8 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 32, wireType 0 =*/256).bool(message.enableBatch);
             if (message.mainImageUrl != null && Object.hasOwnProperty.call(message, "mainImageUrl"))
                 writer.uint32(/* id 33, wireType 2 =*/266).string(message.mainImageUrl);
+            if (message.skuCount != null && Object.hasOwnProperty.call(message, "skuCount"))
+                writer.uint32(/* id 34, wireType 0 =*/272).int32(message.skuCount);
             return writer;
         };
 
@@ -12631,6 +12642,10 @@ $root.pbErpProduct = (function() {
                         message.mainImageUrl = reader.string();
                         break;
                     }
+                case 34: {
+                        message.skuCount = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -12750,6 +12765,9 @@ $root.pbErpProduct = (function() {
             if (message.mainImageUrl != null && message.hasOwnProperty("mainImageUrl"))
                 if (!$util.isString(message.mainImageUrl))
                     return "mainImageUrl: string expected";
+            if (message.skuCount != null && message.hasOwnProperty("skuCount"))
+                if (!$util.isInteger(message.skuCount))
+                    return "skuCount: integer expected";
             return null;
         };
 
@@ -12877,6 +12895,8 @@ $root.pbErpProduct = (function() {
                 message.enableBatch = Boolean(object.enableBatch);
             if (object.mainImageUrl != null)
                 message.mainImageUrl = String(object.mainImageUrl);
+            if (object.skuCount != null)
+                message.skuCount = object.skuCount | 0;
             return message;
         };
 
@@ -12954,6 +12974,7 @@ $root.pbErpProduct = (function() {
                 object.standardCost = 0;
                 object.enableBatch = false;
                 object.mainImageUrl = "";
+                object.skuCount = 0;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -13035,6 +13056,8 @@ $root.pbErpProduct = (function() {
                 object.enableBatch = message.enableBatch;
             if (message.mainImageUrl != null && message.hasOwnProperty("mainImageUrl"))
                 object.mainImageUrl = message.mainImageUrl;
+            if (message.skuCount != null && message.hasOwnProperty("skuCount"))
+                object.skuCount = message.skuCount;
             return object;
         };
 
