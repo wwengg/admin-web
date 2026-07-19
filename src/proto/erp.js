@@ -30206,6 +30206,7 @@ $root.pbErpPurchase = (function() {
          * @property {string|null} [remark] PurchaseOrderModel remark
          * @property {number|Long|null} [supplierId] PurchaseOrderModel supplierId
          * @property {number|null} [paidAmount] PurchaseOrderModel paidAmount
+         * @property {string|null} [operator] PurchaseOrderModel operator
          */
 
         /**
@@ -30328,6 +30329,14 @@ $root.pbErpPurchase = (function() {
         PurchaseOrderModel.prototype.paidAmount = 0;
 
         /**
+         * PurchaseOrderModel operator.
+         * @member {string} operator
+         * @memberof pbErpPurchase.PurchaseOrderModel
+         * @instance
+         */
+        PurchaseOrderModel.prototype.operator = "";
+
+        /**
          * Creates a new PurchaseOrderModel instance using the specified properties.
          * @function create
          * @memberof pbErpPurchase.PurchaseOrderModel
@@ -30377,6 +30386,8 @@ $root.pbErpPurchase = (function() {
                 writer.uint32(/* id 12, wireType 0 =*/96).int64(message.supplierId);
             if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
                 writer.uint32(/* id 13, wireType 1 =*/105).double(message.paidAmount);
+            if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.operator);
             return writer;
         };
 
@@ -30465,6 +30476,10 @@ $root.pbErpPurchase = (function() {
                         message.paidAmount = reader.double();
                         break;
                     }
+                case 14: {
+                        message.operator = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -30548,6 +30563,9 @@ $root.pbErpPurchase = (function() {
             if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
                 if (typeof message.paidAmount !== "number")
                     return "paidAmount: number expected";
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                if (!$util.isString(message.operator))
+                    return "operator: string expected";
             return null;
         };
 
@@ -30633,6 +30651,8 @@ $root.pbErpPurchase = (function() {
                     message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
             if (object.paidAmount != null)
                 message.paidAmount = Number(object.paidAmount);
+            if (object.operator != null)
+                message.operator = String(object.operator);
             return message;
         };
 
@@ -30671,6 +30691,7 @@ $root.pbErpPurchase = (function() {
                 } else
                     object.supplierId = options.longs === String ? "0" : 0;
                 object.paidAmount = 0;
+                object.operator = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -30704,6 +30725,8 @@ $root.pbErpPurchase = (function() {
                     object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
             if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
                 object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                object.operator = message.operator;
             return object;
         };
 
@@ -35667,6 +35690,7 @@ $root.pbErpSales = (function() {
          * @property {string|null} [remark] SalesOrderModel remark
          * @property {number|Long|null} [customerId] SalesOrderModel customerId
          * @property {number|null} [paidAmount] SalesOrderModel paidAmount
+         * @property {string|null} [operator] SalesOrderModel operator
          */
 
         /**
@@ -35805,6 +35829,14 @@ $root.pbErpSales = (function() {
         SalesOrderModel.prototype.paidAmount = 0;
 
         /**
+         * SalesOrderModel operator.
+         * @member {string} operator
+         * @memberof pbErpSales.SalesOrderModel
+         * @instance
+         */
+        SalesOrderModel.prototype.operator = "";
+
+        /**
          * Creates a new SalesOrderModel instance using the specified properties.
          * @function create
          * @memberof pbErpSales.SalesOrderModel
@@ -35858,6 +35890,8 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 14, wireType 0 =*/112).int64(message.customerId);
             if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
                 writer.uint32(/* id 15, wireType 1 =*/121).double(message.paidAmount);
+            if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
+                writer.uint32(/* id 16, wireType 2 =*/130).string(message.operator);
             return writer;
         };
 
@@ -35954,6 +35988,10 @@ $root.pbErpSales = (function() {
                         message.paidAmount = reader.double();
                         break;
                     }
+                case 16: {
+                        message.operator = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -36045,6 +36083,9 @@ $root.pbErpSales = (function() {
             if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
                 if (typeof message.paidAmount !== "number")
                     return "paidAmount: number expected";
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                if (!$util.isString(message.operator))
+                    return "operator: string expected";
             return null;
         };
 
@@ -36142,6 +36183,8 @@ $root.pbErpSales = (function() {
                     message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
             if (object.paidAmount != null)
                 message.paidAmount = Number(object.paidAmount);
+            if (object.operator != null)
+                message.operator = String(object.operator);
             return message;
         };
 
@@ -36182,6 +36225,7 @@ $root.pbErpSales = (function() {
                 } else
                     object.customerId = options.longs === String ? "0" : 0;
                 object.paidAmount = 0;
+                object.operator = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -36219,6 +36263,8 @@ $root.pbErpSales = (function() {
                     object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
             if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
                 object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                object.operator = message.operator;
             return object;
         };
 
