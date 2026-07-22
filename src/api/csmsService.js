@@ -39,7 +39,7 @@ export function findRepairOrderById(data) {
     url: '/v2/csms/findRepairOrderById',
     method: 'post',
     buffer,
-    pb: 'pbCsms.FindRepairOrderReply'
+    pb: 'pbCsms.FindRepairOrderByIdReply'
   })
 }
 

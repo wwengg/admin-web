@@ -10012,6 +10012,7 @@ $root.pbErpInventory = (function() {
          * @property {string|null} [updatedAt] InventoryLocationModel updatedAt
          * @property {string|null} [barcode] InventoryLocationModel barcode
          * @property {string|null} [spec] InventoryLocationModel spec
+         * @property {string|null} [locationZone] InventoryLocationModel locationZone
          */
 
         /**
@@ -10126,6 +10127,14 @@ $root.pbErpInventory = (function() {
         InventoryLocationModel.prototype.spec = "";
 
         /**
+         * InventoryLocationModel locationZone.
+         * @member {string} locationZone
+         * @memberof pbErpInventory.InventoryLocationModel
+         * @instance
+         */
+        InventoryLocationModel.prototype.locationZone = "";
+
+        /**
          * Creates a new InventoryLocationModel instance using the specified properties.
          * @function create
          * @memberof pbErpInventory.InventoryLocationModel
@@ -10173,6 +10182,8 @@ $root.pbErpInventory = (function() {
                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.barcode);
             if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.spec);
+            if (message.locationZone != null && Object.hasOwnProperty.call(message, "locationZone"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.locationZone);
             return writer;
         };
 
@@ -10257,6 +10268,10 @@ $root.pbErpInventory = (function() {
                         message.spec = reader.string();
                         break;
                     }
+                case 13: {
+                        message.locationZone = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -10328,6 +10343,9 @@ $root.pbErpInventory = (function() {
             if (message.spec != null && message.hasOwnProperty("spec"))
                 if (!$util.isString(message.spec))
                     return "spec: string expected";
+            if (message.locationZone != null && message.hasOwnProperty("locationZone"))
+                if (!$util.isString(message.locationZone))
+                    return "locationZone: string expected";
             return null;
         };
 
@@ -10395,6 +10413,8 @@ $root.pbErpInventory = (function() {
                 message.barcode = String(object.barcode);
             if (object.spec != null)
                 message.spec = String(object.spec);
+            if (object.locationZone != null)
+                message.locationZone = String(object.locationZone);
             return message;
         };
 
@@ -10440,6 +10460,7 @@ $root.pbErpInventory = (function() {
                 object.updatedAt = "";
                 object.barcode = "";
                 object.spec = "";
+                object.locationZone = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -10477,6 +10498,8 @@ $root.pbErpInventory = (function() {
                 object.barcode = message.barcode;
             if (message.spec != null && message.hasOwnProperty("spec"))
                 object.spec = message.spec;
+            if (message.locationZone != null && message.hasOwnProperty("locationZone"))
+                object.locationZone = message.locationZone;
             return object;
         };
 
@@ -11017,6 +11040,750 @@ $root.pbErpInventory = (function() {
         };
 
         return FindInventoryByLocationReply;
+    })();
+
+    pbErpInventory.FindInventoryLocationBySkuArgs = (function() {
+
+        /**
+         * Properties of a FindInventoryLocationBySkuArgs.
+         * @memberof pbErpInventory
+         * @interface IFindInventoryLocationBySkuArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindInventoryLocationBySkuArgs pageInfo
+         * @property {string|null} [productCode] FindInventoryLocationBySkuArgs productCode
+         */
+
+        /**
+         * Constructs a new FindInventoryLocationBySkuArgs.
+         * @memberof pbErpInventory
+         * @classdesc Represents a FindInventoryLocationBySkuArgs.
+         * @implements IFindInventoryLocationBySkuArgs
+         * @constructor
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs=} [properties] Properties to set
+         */
+        function FindInventoryLocationBySkuArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindInventoryLocationBySkuArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @instance
+         */
+        FindInventoryLocationBySkuArgs.prototype.pageInfo = null;
+
+        /**
+         * FindInventoryLocationBySkuArgs productCode.
+         * @member {string} productCode
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @instance
+         */
+        FindInventoryLocationBySkuArgs.prototype.productCode = "";
+
+        /**
+         * Creates a new FindInventoryLocationBySkuArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs=} [properties] Properties to set
+         * @returns {pbErpInventory.FindInventoryLocationBySkuArgs} FindInventoryLocationBySkuArgs instance
+         */
+        FindInventoryLocationBySkuArgs.create = function create(properties) {
+            return new FindInventoryLocationBySkuArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindInventoryLocationBySkuArgs message. Does not implicitly {@link pbErpInventory.FindInventoryLocationBySkuArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs} message FindInventoryLocationBySkuArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryLocationBySkuArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.productCode);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindInventoryLocationBySkuArgs message, length delimited. Does not implicitly {@link pbErpInventory.FindInventoryLocationBySkuArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs} message FindInventoryLocationBySkuArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryLocationBySkuArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindInventoryLocationBySkuArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.FindInventoryLocationBySkuArgs} FindInventoryLocationBySkuArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryLocationBySkuArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.FindInventoryLocationBySkuArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindInventoryLocationBySkuArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.FindInventoryLocationBySkuArgs} FindInventoryLocationBySkuArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryLocationBySkuArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindInventoryLocationBySkuArgs message.
+         * @function verify
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindInventoryLocationBySkuArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindInventoryLocationBySkuArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.FindInventoryLocationBySkuArgs} FindInventoryLocationBySkuArgs
+         */
+        FindInventoryLocationBySkuArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.FindInventoryLocationBySkuArgs)
+                return object;
+            var message = new $root.pbErpInventory.FindInventoryLocationBySkuArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpInventory.FindInventoryLocationBySkuArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindInventoryLocationBySkuArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {pbErpInventory.FindInventoryLocationBySkuArgs} message FindInventoryLocationBySkuArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindInventoryLocationBySkuArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                object.productCode = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            return object;
+        };
+
+        /**
+         * Converts this FindInventoryLocationBySkuArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindInventoryLocationBySkuArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindInventoryLocationBySkuArgs
+         * @function getTypeUrl
+         * @memberof pbErpInventory.FindInventoryLocationBySkuArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindInventoryLocationBySkuArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.FindInventoryLocationBySkuArgs";
+        };
+
+        return FindInventoryLocationBySkuArgs;
+    })();
+
+    pbErpInventory.FindInventoryLocationBySkuReply = (function() {
+
+        /**
+         * Properties of a FindInventoryLocationBySkuReply.
+         * @memberof pbErpInventory
+         * @interface IFindInventoryLocationBySkuReply
+         * @property {pbcommon.EnumCode|null} [code] FindInventoryLocationBySkuReply code
+         * @property {string|null} [msg] FindInventoryLocationBySkuReply msg
+         * @property {Array.<pbErpInventory.IInventoryLocationModel>|null} [list] FindInventoryLocationBySkuReply list
+         * @property {number|Long|null} [total] FindInventoryLocationBySkuReply total
+         */
+
+        /**
+         * Constructs a new FindInventoryLocationBySkuReply.
+         * @memberof pbErpInventory
+         * @classdesc Represents a FindInventoryLocationBySkuReply.
+         * @implements IFindInventoryLocationBySkuReply
+         * @constructor
+         * @param {pbErpInventory.IFindInventoryLocationBySkuReply=} [properties] Properties to set
+         */
+        function FindInventoryLocationBySkuReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindInventoryLocationBySkuReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @instance
+         */
+        FindInventoryLocationBySkuReply.prototype.code = 0;
+
+        /**
+         * FindInventoryLocationBySkuReply msg.
+         * @member {string} msg
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @instance
+         */
+        FindInventoryLocationBySkuReply.prototype.msg = "";
+
+        /**
+         * FindInventoryLocationBySkuReply list.
+         * @member {Array.<pbErpInventory.IInventoryLocationModel>} list
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @instance
+         */
+        FindInventoryLocationBySkuReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindInventoryLocationBySkuReply total.
+         * @member {number|Long} total
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @instance
+         */
+        FindInventoryLocationBySkuReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindInventoryLocationBySkuReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuReply=} [properties] Properties to set
+         * @returns {pbErpInventory.FindInventoryLocationBySkuReply} FindInventoryLocationBySkuReply instance
+         */
+        FindInventoryLocationBySkuReply.create = function create(properties) {
+            return new FindInventoryLocationBySkuReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindInventoryLocationBySkuReply message. Does not implicitly {@link pbErpInventory.FindInventoryLocationBySkuReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuReply} message FindInventoryLocationBySkuReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryLocationBySkuReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpInventory.InventoryLocationModel.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindInventoryLocationBySkuReply message, length delimited. Does not implicitly {@link pbErpInventory.FindInventoryLocationBySkuReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {pbErpInventory.IFindInventoryLocationBySkuReply} message FindInventoryLocationBySkuReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindInventoryLocationBySkuReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindInventoryLocationBySkuReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpInventory.FindInventoryLocationBySkuReply} FindInventoryLocationBySkuReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryLocationBySkuReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpInventory.FindInventoryLocationBySkuReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpInventory.InventoryLocationModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindInventoryLocationBySkuReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpInventory.FindInventoryLocationBySkuReply} FindInventoryLocationBySkuReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindInventoryLocationBySkuReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindInventoryLocationBySkuReply message.
+         * @function verify
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindInventoryLocationBySkuReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpInventory.InventoryLocationModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindInventoryLocationBySkuReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpInventory.FindInventoryLocationBySkuReply} FindInventoryLocationBySkuReply
+         */
+        FindInventoryLocationBySkuReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpInventory.FindInventoryLocationBySkuReply)
+                return object;
+            var message = new $root.pbErpInventory.FindInventoryLocationBySkuReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpInventory.FindInventoryLocationBySkuReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpInventory.FindInventoryLocationBySkuReply.list: object expected");
+                    message.list[i] = $root.pbErpInventory.InventoryLocationModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindInventoryLocationBySkuReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {pbErpInventory.FindInventoryLocationBySkuReply} message FindInventoryLocationBySkuReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindInventoryLocationBySkuReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpInventory.InventoryLocationModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindInventoryLocationBySkuReply to JSON.
+         * @function toJSON
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindInventoryLocationBySkuReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindInventoryLocationBySkuReply
+         * @function getTypeUrl
+         * @memberof pbErpInventory.FindInventoryLocationBySkuReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindInventoryLocationBySkuReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpInventory.FindInventoryLocationBySkuReply";
+        };
+
+        return FindInventoryLocationBySkuReply;
     })();
 
     pbErpInventory.StocktakeArgs = (function() {
@@ -11912,6 +12679,39 @@ $root.pbErpInventory = (function() {
          * @instance
          * @param {pbErpInventory.IFindInventoryByLocationArgs} request FindInventoryByLocationArgs message or plain object
          * @returns {Promise<pbErpInventory.FindInventoryByLocationReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpInventory.InventoryService#findInventoryLocationBySku}.
+         * @memberof pbErpInventory.InventoryService
+         * @typedef FindInventoryLocationBySkuCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpInventory.FindInventoryLocationBySkuReply} [response] FindInventoryLocationBySkuReply
+         */
+
+        /**
+         * Calls FindInventoryLocationBySku.
+         * @function findInventoryLocationBySku
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs} request FindInventoryLocationBySkuArgs message or plain object
+         * @param {pbErpInventory.InventoryService.FindInventoryLocationBySkuCallback} callback Node-style callback called with the error, if any, and FindInventoryLocationBySkuReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(InventoryService.prototype.findInventoryLocationBySku = function findInventoryLocationBySku(request, callback) {
+            return this.rpcCall(findInventoryLocationBySku, $root.pbErpInventory.FindInventoryLocationBySkuArgs, $root.pbErpInventory.FindInventoryLocationBySkuReply, request, callback);
+        }, "name", { value: "FindInventoryLocationBySku" });
+
+        /**
+         * Calls FindInventoryLocationBySku.
+         * @function findInventoryLocationBySku
+         * @memberof pbErpInventory.InventoryService
+         * @instance
+         * @param {pbErpInventory.IFindInventoryLocationBySkuArgs} request FindInventoryLocationBySkuArgs message or plain object
+         * @returns {Promise<pbErpInventory.FindInventoryLocationBySkuReply>} Promise
          * @variation 2
          */
 
@@ -17626,6 +18426,7 @@ $root.pbErpProduct = (function() {
          * @property {number|null} [status] ProductSku status
          * @property {string|null} [productName] ProductSku productName
          * @property {string|null} [unit] ProductSku unit
+         * @property {number|null} [sort] ProductSku sort
          */
 
         /**
@@ -17773,6 +18574,14 @@ $root.pbErpProduct = (function() {
         ProductSku.prototype.unit = "";
 
         /**
+         * ProductSku sort.
+         * @member {number} sort
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.sort = 0;
+
+        /**
          * Creates a new ProductSku instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductSku
@@ -17829,6 +18638,8 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 15, wireType 2 =*/122).string(message.productName);
             if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
                 writer.uint32(/* id 16, wireType 2 =*/130).string(message.unit);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 17, wireType 0 =*/136).int32(message.sort);
             return writer;
         };
 
@@ -17948,6 +18759,10 @@ $root.pbErpProduct = (function() {
                         message.unit = reader.string();
                         break;
                     }
+                case 17: {
+                        message.sort = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -18036,6 +18851,9 @@ $root.pbErpProduct = (function() {
             if (message.unit != null && message.hasOwnProperty("unit"))
                 if (!$util.isString(message.unit))
                     return "unit: string expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
             return null;
         };
 
@@ -18109,6 +18927,8 @@ $root.pbErpProduct = (function() {
                 message.productName = String(object.productName);
             if (object.unit != null)
                 message.unit = String(object.unit);
+            if (object.sort != null)
+                message.sort = object.sort | 0;
             return message;
         };
 
@@ -18155,6 +18975,7 @@ $root.pbErpProduct = (function() {
                 object.status = 0;
                 object.productName = "";
                 object.unit = "";
+                object.sort = 0;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -18201,6 +19022,8 @@ $root.pbErpProduct = (function() {
                 object.productName = message.productName;
             if (message.unit != null && message.hasOwnProperty("unit"))
                 object.unit = message.unit;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
             return object;
         };
 
@@ -45072,6 +45895,7 @@ $root.pbErpFinance = (function() {
          * @property {number|null} [outstanding] ARItem outstanding
          * @property {string|null} [orderDate] ARItem orderDate
          * @property {number|null} [daysOverdue] ARItem daysOverdue
+         * @property {number|null} [orderType] ARItem orderType
          */
 
         /**
@@ -45162,6 +45986,14 @@ $root.pbErpFinance = (function() {
         ARItem.prototype.daysOverdue = 0;
 
         /**
+         * ARItem orderType.
+         * @member {number} orderType
+         * @memberof pbErpFinance.ARItem
+         * @instance
+         */
+        ARItem.prototype.orderType = 0;
+
+        /**
          * Creates a new ARItem instance using the specified properties.
          * @function create
          * @memberof pbErpFinance.ARItem
@@ -45203,6 +46035,8 @@ $root.pbErpFinance = (function() {
                 writer.uint32(/* id 8, wireType 2 =*/66).string(message.orderDate);
             if (message.daysOverdue != null && Object.hasOwnProperty.call(message, "daysOverdue"))
                 writer.uint32(/* id 9, wireType 0 =*/72).int32(message.daysOverdue);
+            if (message.orderType != null && Object.hasOwnProperty.call(message, "orderType"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.orderType);
             return writer;
         };
 
@@ -45275,6 +46109,10 @@ $root.pbErpFinance = (function() {
                         message.daysOverdue = reader.int32();
                         break;
                     }
+                case 10: {
+                        message.orderType = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -45337,6 +46175,9 @@ $root.pbErpFinance = (function() {
             if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
                 if (!$util.isInteger(message.daysOverdue))
                     return "daysOverdue: integer expected";
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                if (!$util.isInteger(message.orderType))
+                    return "orderType: integer expected";
             return null;
         };
 
@@ -45384,6 +46225,8 @@ $root.pbErpFinance = (function() {
                 message.orderDate = String(object.orderDate);
             if (object.daysOverdue != null)
                 message.daysOverdue = object.daysOverdue | 0;
+            if (object.orderType != null)
+                message.orderType = object.orderType | 0;
             return message;
         };
 
@@ -45418,6 +46261,7 @@ $root.pbErpFinance = (function() {
                 object.outstanding = 0;
                 object.orderDate = "";
                 object.daysOverdue = 0;
+                object.orderType = 0;
             }
             if (message.orderId != null && message.hasOwnProperty("orderId"))
                 if (typeof message.orderId === "number")
@@ -45443,6 +46287,8 @@ $root.pbErpFinance = (function() {
                 object.orderDate = message.orderDate;
             if (message.daysOverdue != null && message.hasOwnProperty("daysOverdue"))
                 object.daysOverdue = message.daysOverdue;
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                object.orderType = message.orderType;
             return object;
         };
 
@@ -48164,6 +49010,9 @@ $root.pbErpFinance = (function() {
          * @property {string|null} [paymentDate] PaymentRecord paymentDate
          * @property {string|null} [counterpartyName] PaymentRecord counterpartyName
          * @property {string|null} [remark] PaymentRecord remark
+         * @property {number|Long|null} [customerId] PaymentRecord customerId
+         * @property {number|Long|null} [supplierId] PaymentRecord supplierId
+         * @property {string|null} [docNumber] PaymentRecord docNumber
          */
 
         /**
@@ -48270,6 +49119,30 @@ $root.pbErpFinance = (function() {
         PaymentRecord.prototype.remark = "";
 
         /**
+         * PaymentRecord customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.PaymentRecord
+         * @instance
+         */
+        PaymentRecord.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PaymentRecord supplierId.
+         * @member {number|Long} supplierId
+         * @memberof pbErpFinance.PaymentRecord
+         * @instance
+         */
+        PaymentRecord.prototype.supplierId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PaymentRecord docNumber.
+         * @member {string} docNumber
+         * @memberof pbErpFinance.PaymentRecord
+         * @instance
+         */
+        PaymentRecord.prototype.docNumber = "";
+
+        /**
          * Creates a new PaymentRecord instance using the specified properties.
          * @function create
          * @memberof pbErpFinance.PaymentRecord
@@ -48315,6 +49188,12 @@ $root.pbErpFinance = (function() {
                 writer.uint32(/* id 10, wireType 2 =*/82).string(message.counterpartyName);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.remark);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 12, wireType 0 =*/96).int64(message.customerId);
+            if (message.supplierId != null && Object.hasOwnProperty.call(message, "supplierId"))
+                writer.uint32(/* id 13, wireType 0 =*/104).int64(message.supplierId);
+            if (message.docNumber != null && Object.hasOwnProperty.call(message, "docNumber"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.docNumber);
             return writer;
         };
 
@@ -48395,6 +49274,18 @@ $root.pbErpFinance = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 12: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 13: {
+                        message.supplierId = reader.int64();
+                        break;
+                    }
+                case 14: {
+                        message.docNumber = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -48463,6 +49354,15 @@ $root.pbErpFinance = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (!$util.isInteger(message.supplierId) && !(message.supplierId && $util.isInteger(message.supplierId.low) && $util.isInteger(message.supplierId.high)))
+                    return "supplierId: integer|Long expected";
+            if (message.docNumber != null && message.hasOwnProperty("docNumber"))
+                if (!$util.isString(message.docNumber))
+                    return "docNumber: string expected";
             return null;
         };
 
@@ -48514,6 +49414,26 @@ $root.pbErpFinance = (function() {
                 message.counterpartyName = String(object.counterpartyName);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.supplierId != null)
+                if ($util.Long)
+                    (message.supplierId = $util.Long.fromValue(object.supplierId)).unsigned = false;
+                else if (typeof object.supplierId === "string")
+                    message.supplierId = parseInt(object.supplierId, 10);
+                else if (typeof object.supplierId === "number")
+                    message.supplierId = object.supplierId;
+                else if (typeof object.supplierId === "object")
+                    message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
+            if (object.docNumber != null)
+                message.docNumber = String(object.docNumber);
             return message;
         };
 
@@ -48550,6 +49470,17 @@ $root.pbErpFinance = (function() {
                 object.paymentDate = "";
                 object.counterpartyName = "";
                 object.remark = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.supplierId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.supplierId = options.longs === String ? "0" : 0;
+                object.docNumber = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -48579,6 +49510,18 @@ $root.pbErpFinance = (function() {
                 object.counterpartyName = message.counterpartyName;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (typeof message.supplierId === "number")
+                    object.supplierId = options.longs === String ? String(message.supplierId) : message.supplierId;
+                else
+                    object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
+            if (message.docNumber != null && message.hasOwnProperty("docNumber"))
+                object.docNumber = message.docNumber;
             return object;
         };
 
@@ -48609,6 +49552,1879 @@ $root.pbErpFinance = (function() {
         };
 
         return PaymentRecord;
+    })();
+
+    pbErpFinance.Receivable = (function() {
+
+        /**
+         * Properties of a Receivable.
+         * @memberof pbErpFinance
+         * @interface IReceivable
+         * @property {number|Long|null} [id] Receivable id
+         * @property {string|null} [createdAt] Receivable createdAt
+         * @property {string|null} [updatedAt] Receivable updatedAt
+         * @property {number|null} [orderType] Receivable orderType
+         * @property {number|Long|null} [orderId] Receivable orderId
+         * @property {string|null} [orderCode] Receivable orderCode
+         * @property {number|Long|null} [customerId] Receivable customerId
+         * @property {string|null} [customerName] Receivable customerName
+         * @property {number|null} [amount] Receivable amount
+         * @property {number|null} [paidAmount] Receivable paidAmount
+         * @property {string|null} [orderDate] Receivable orderDate
+         * @property {string|null} [remark] Receivable remark
+         * @property {string|null} [deviceName] Receivable deviceName
+         * @property {string|null} [deviceCode] Receivable deviceCode
+         */
+
+        /**
+         * Constructs a new Receivable.
+         * @memberof pbErpFinance
+         * @classdesc Represents a Receivable.
+         * @implements IReceivable
+         * @constructor
+         * @param {pbErpFinance.IReceivable=} [properties] Properties to set
+         */
+        function Receivable(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Receivable id.
+         * @member {number|Long} id
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Receivable createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.createdAt = "";
+
+        /**
+         * Receivable updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.updatedAt = "";
+
+        /**
+         * Receivable orderType.
+         * @member {number} orderType
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.orderType = 0;
+
+        /**
+         * Receivable orderId.
+         * @member {number|Long} orderId
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.orderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Receivable orderCode.
+         * @member {string} orderCode
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.orderCode = "";
+
+        /**
+         * Receivable customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Receivable customerName.
+         * @member {string} customerName
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.customerName = "";
+
+        /**
+         * Receivable amount.
+         * @member {number} amount
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.amount = 0;
+
+        /**
+         * Receivable paidAmount.
+         * @member {number} paidAmount
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.paidAmount = 0;
+
+        /**
+         * Receivable orderDate.
+         * @member {string} orderDate
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.orderDate = "";
+
+        /**
+         * Receivable remark.
+         * @member {string} remark
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.remark = "";
+
+        /**
+         * Receivable deviceName.
+         * @member {string} deviceName
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.deviceName = "";
+
+        /**
+         * Receivable deviceCode.
+         * @member {string} deviceCode
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         */
+        Receivable.prototype.deviceCode = "";
+
+        /**
+         * Creates a new Receivable instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {pbErpFinance.IReceivable=} [properties] Properties to set
+         * @returns {pbErpFinance.Receivable} Receivable instance
+         */
+        Receivable.create = function create(properties) {
+            return new Receivable(properties);
+        };
+
+        /**
+         * Encodes the specified Receivable message. Does not implicitly {@link pbErpFinance.Receivable.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {pbErpFinance.IReceivable} message Receivable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Receivable.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.orderType != null && Object.hasOwnProperty.call(message, "orderType"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.orderType);
+            if (message.orderId != null && Object.hasOwnProperty.call(message, "orderId"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int64(message.orderId);
+            if (message.orderCode != null && Object.hasOwnProperty.call(message, "orderCode"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.orderCode);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 13, wireType 0 =*/104).int64(message.customerId);
+            if (message.customerName != null && Object.hasOwnProperty.call(message, "customerName"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.customerName);
+            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                writer.uint32(/* id 15, wireType 1 =*/121).double(message.amount);
+            if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
+                writer.uint32(/* id 16, wireType 1 =*/129).double(message.paidAmount);
+            if (message.orderDate != null && Object.hasOwnProperty.call(message, "orderDate"))
+                writer.uint32(/* id 17, wireType 2 =*/138).string(message.orderDate);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 18, wireType 2 =*/146).string(message.remark);
+            if (message.deviceName != null && Object.hasOwnProperty.call(message, "deviceName"))
+                writer.uint32(/* id 19, wireType 2 =*/154).string(message.deviceName);
+            if (message.deviceCode != null && Object.hasOwnProperty.call(message, "deviceCode"))
+                writer.uint32(/* id 20, wireType 2 =*/162).string(message.deviceCode);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified Receivable message, length delimited. Does not implicitly {@link pbErpFinance.Receivable.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {pbErpFinance.IReceivable} message Receivable message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Receivable.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a Receivable message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.Receivable} Receivable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Receivable.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.Receivable();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.orderType = reader.int32();
+                        break;
+                    }
+                case 11: {
+                        message.orderId = reader.int64();
+                        break;
+                    }
+                case 12: {
+                        message.orderCode = reader.string();
+                        break;
+                    }
+                case 13: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 14: {
+                        message.customerName = reader.string();
+                        break;
+                    }
+                case 15: {
+                        message.amount = reader.double();
+                        break;
+                    }
+                case 16: {
+                        message.paidAmount = reader.double();
+                        break;
+                    }
+                case 17: {
+                        message.orderDate = reader.string();
+                        break;
+                    }
+                case 18: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                case 19: {
+                        message.deviceName = reader.string();
+                        break;
+                    }
+                case 20: {
+                        message.deviceCode = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a Receivable message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.Receivable} Receivable
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Receivable.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a Receivable message.
+         * @function verify
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        Receivable.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                if (!$util.isInteger(message.orderType))
+                    return "orderType: integer expected";
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (!$util.isInteger(message.orderId) && !(message.orderId && $util.isInteger(message.orderId.low) && $util.isInteger(message.orderId.high)))
+                    return "orderId: integer|Long expected";
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                if (!$util.isString(message.orderCode))
+                    return "orderCode: string expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                if (!$util.isString(message.customerName))
+                    return "customerName: string expected";
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (typeof message.amount !== "number")
+                    return "amount: number expected";
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                if (typeof message.paidAmount !== "number")
+                    return "paidAmount: number expected";
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                if (!$util.isString(message.orderDate))
+                    return "orderDate: string expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            if (message.deviceName != null && message.hasOwnProperty("deviceName"))
+                if (!$util.isString(message.deviceName))
+                    return "deviceName: string expected";
+            if (message.deviceCode != null && message.hasOwnProperty("deviceCode"))
+                if (!$util.isString(message.deviceCode))
+                    return "deviceCode: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a Receivable message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.Receivable} Receivable
+         */
+        Receivable.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.Receivable)
+                return object;
+            var message = new $root.pbErpFinance.Receivable();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.orderType != null)
+                message.orderType = object.orderType | 0;
+            if (object.orderId != null)
+                if ($util.Long)
+                    (message.orderId = $util.Long.fromValue(object.orderId)).unsigned = false;
+                else if (typeof object.orderId === "string")
+                    message.orderId = parseInt(object.orderId, 10);
+                else if (typeof object.orderId === "number")
+                    message.orderId = object.orderId;
+                else if (typeof object.orderId === "object")
+                    message.orderId = new $util.LongBits(object.orderId.low >>> 0, object.orderId.high >>> 0).toNumber();
+            if (object.orderCode != null)
+                message.orderCode = String(object.orderCode);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.customerName != null)
+                message.customerName = String(object.customerName);
+            if (object.amount != null)
+                message.amount = Number(object.amount);
+            if (object.paidAmount != null)
+                message.paidAmount = Number(object.paidAmount);
+            if (object.orderDate != null)
+                message.orderDate = String(object.orderDate);
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            if (object.deviceName != null)
+                message.deviceName = String(object.deviceName);
+            if (object.deviceCode != null)
+                message.deviceCode = String(object.deviceCode);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a Receivable message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {pbErpFinance.Receivable} message Receivable
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        Receivable.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                object.orderType = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orderId = options.longs === String ? "0" : 0;
+                object.orderCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.customerName = "";
+                object.amount = 0;
+                object.paidAmount = 0;
+                object.orderDate = "";
+                object.remark = "";
+                object.deviceName = "";
+                object.deviceCode = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                object.orderType = message.orderType;
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (typeof message.orderId === "number")
+                    object.orderId = options.longs === String ? String(message.orderId) : message.orderId;
+                else
+                    object.orderId = options.longs === String ? $util.Long.prototype.toString.call(message.orderId) : options.longs === Number ? new $util.LongBits(message.orderId.low >>> 0, message.orderId.high >>> 0).toNumber() : message.orderId;
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                object.orderCode = message.orderCode;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                object.customerName = message.customerName;
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                object.amount = options.json && !isFinite(message.amount) ? String(message.amount) : message.amount;
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+                object.orderDate = message.orderDate;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            if (message.deviceName != null && message.hasOwnProperty("deviceName"))
+                object.deviceName = message.deviceName;
+            if (message.deviceCode != null && message.hasOwnProperty("deviceCode"))
+                object.deviceCode = message.deviceCode;
+            return object;
+        };
+
+        /**
+         * Converts this Receivable to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.Receivable
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        Receivable.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for Receivable
+         * @function getTypeUrl
+         * @memberof pbErpFinance.Receivable
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        Receivable.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.Receivable";
+        };
+
+        return Receivable;
+    })();
+
+    pbErpFinance.CreateReceivableArgs = (function() {
+
+        /**
+         * Properties of a CreateReceivableArgs.
+         * @memberof pbErpFinance
+         * @interface ICreateReceivableArgs
+         * @property {pbErpFinance.IReceivable|null} [receivable] CreateReceivableArgs receivable
+         */
+
+        /**
+         * Constructs a new CreateReceivableArgs.
+         * @memberof pbErpFinance
+         * @classdesc Represents a CreateReceivableArgs.
+         * @implements ICreateReceivableArgs
+         * @constructor
+         * @param {pbErpFinance.ICreateReceivableArgs=} [properties] Properties to set
+         */
+        function CreateReceivableArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CreateReceivableArgs receivable.
+         * @member {pbErpFinance.IReceivable|null|undefined} receivable
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @instance
+         */
+        CreateReceivableArgs.prototype.receivable = null;
+
+        /**
+         * Creates a new CreateReceivableArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {pbErpFinance.ICreateReceivableArgs=} [properties] Properties to set
+         * @returns {pbErpFinance.CreateReceivableArgs} CreateReceivableArgs instance
+         */
+        CreateReceivableArgs.create = function create(properties) {
+            return new CreateReceivableArgs(properties);
+        };
+
+        /**
+         * Encodes the specified CreateReceivableArgs message. Does not implicitly {@link pbErpFinance.CreateReceivableArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {pbErpFinance.ICreateReceivableArgs} message CreateReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CreateReceivableArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.receivable != null && Object.hasOwnProperty.call(message, "receivable"))
+                $root.pbErpFinance.Receivable.encode(message.receivable, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CreateReceivableArgs message, length delimited. Does not implicitly {@link pbErpFinance.CreateReceivableArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {pbErpFinance.ICreateReceivableArgs} message CreateReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CreateReceivableArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CreateReceivableArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.CreateReceivableArgs} CreateReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CreateReceivableArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.CreateReceivableArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.receivable = $root.pbErpFinance.Receivable.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CreateReceivableArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.CreateReceivableArgs} CreateReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CreateReceivableArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CreateReceivableArgs message.
+         * @function verify
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CreateReceivableArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.receivable != null && message.hasOwnProperty("receivable")) {
+                var error = $root.pbErpFinance.Receivable.verify(message.receivable);
+                if (error)
+                    return "receivable." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CreateReceivableArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.CreateReceivableArgs} CreateReceivableArgs
+         */
+        CreateReceivableArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.CreateReceivableArgs)
+                return object;
+            var message = new $root.pbErpFinance.CreateReceivableArgs();
+            if (object.receivable != null) {
+                if (typeof object.receivable !== "object")
+                    throw TypeError(".pbErpFinance.CreateReceivableArgs.receivable: object expected");
+                message.receivable = $root.pbErpFinance.Receivable.fromObject(object.receivable);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CreateReceivableArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {pbErpFinance.CreateReceivableArgs} message CreateReceivableArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CreateReceivableArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.receivable = null;
+            if (message.receivable != null && message.hasOwnProperty("receivable"))
+                object.receivable = $root.pbErpFinance.Receivable.toObject(message.receivable, options);
+            return object;
+        };
+
+        /**
+         * Converts this CreateReceivableArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CreateReceivableArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CreateReceivableArgs
+         * @function getTypeUrl
+         * @memberof pbErpFinance.CreateReceivableArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CreateReceivableArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.CreateReceivableArgs";
+        };
+
+        return CreateReceivableArgs;
+    })();
+
+    pbErpFinance.UpdateReceivableArgs = (function() {
+
+        /**
+         * Properties of an UpdateReceivableArgs.
+         * @memberof pbErpFinance
+         * @interface IUpdateReceivableArgs
+         * @property {number|Long|null} [id] UpdateReceivableArgs id
+         * @property {number|Long|null} [customerId] UpdateReceivableArgs customerId
+         * @property {string|null} [customerName] UpdateReceivableArgs customerName
+         */
+
+        /**
+         * Constructs a new UpdateReceivableArgs.
+         * @memberof pbErpFinance
+         * @classdesc Represents an UpdateReceivableArgs.
+         * @implements IUpdateReceivableArgs
+         * @constructor
+         * @param {pbErpFinance.IUpdateReceivableArgs=} [properties] Properties to set
+         */
+        function UpdateReceivableArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpdateReceivableArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @instance
+         */
+        UpdateReceivableArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * UpdateReceivableArgs customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @instance
+         */
+        UpdateReceivableArgs.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * UpdateReceivableArgs customerName.
+         * @member {string} customerName
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @instance
+         */
+        UpdateReceivableArgs.prototype.customerName = "";
+
+        /**
+         * Creates a new UpdateReceivableArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {pbErpFinance.IUpdateReceivableArgs=} [properties] Properties to set
+         * @returns {pbErpFinance.UpdateReceivableArgs} UpdateReceivableArgs instance
+         */
+        UpdateReceivableArgs.create = function create(properties) {
+            return new UpdateReceivableArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpdateReceivableArgs message. Does not implicitly {@link pbErpFinance.UpdateReceivableArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {pbErpFinance.IUpdateReceivableArgs} message UpdateReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateReceivableArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.customerId);
+            if (message.customerName != null && Object.hasOwnProperty.call(message, "customerName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.customerName);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpdateReceivableArgs message, length delimited. Does not implicitly {@link pbErpFinance.UpdateReceivableArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {pbErpFinance.IUpdateReceivableArgs} message UpdateReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateReceivableArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpdateReceivableArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.UpdateReceivableArgs} UpdateReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateReceivableArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.UpdateReceivableArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.customerName = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpdateReceivableArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.UpdateReceivableArgs} UpdateReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateReceivableArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpdateReceivableArgs message.
+         * @function verify
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpdateReceivableArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                if (!$util.isString(message.customerName))
+                    return "customerName: string expected";
+            return null;
+        };
+
+        /**
+         * Creates an UpdateReceivableArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.UpdateReceivableArgs} UpdateReceivableArgs
+         */
+        UpdateReceivableArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.UpdateReceivableArgs)
+                return object;
+            var message = new $root.pbErpFinance.UpdateReceivableArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.customerName != null)
+                message.customerName = String(object.customerName);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpdateReceivableArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {pbErpFinance.UpdateReceivableArgs} message UpdateReceivableArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpdateReceivableArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.customerName = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                object.customerName = message.customerName;
+            return object;
+        };
+
+        /**
+         * Converts this UpdateReceivableArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpdateReceivableArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpdateReceivableArgs
+         * @function getTypeUrl
+         * @memberof pbErpFinance.UpdateReceivableArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpdateReceivableArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.UpdateReceivableArgs";
+        };
+
+        return UpdateReceivableArgs;
+    })();
+
+    pbErpFinance.FindReceivableArgs = (function() {
+
+        /**
+         * Properties of a FindReceivableArgs.
+         * @memberof pbErpFinance
+         * @interface IFindReceivableArgs
+         * @property {number|null} [orderType] FindReceivableArgs orderType
+         * @property {number|Long|null} [orderId] FindReceivableArgs orderId
+         * @property {number|Long|null} [customerId] FindReceivableArgs customerId
+         * @property {number|null} [page] FindReceivableArgs page
+         * @property {number|null} [pageSize] FindReceivableArgs pageSize
+         */
+
+        /**
+         * Constructs a new FindReceivableArgs.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FindReceivableArgs.
+         * @implements IFindReceivableArgs
+         * @constructor
+         * @param {pbErpFinance.IFindReceivableArgs=} [properties] Properties to set
+         */
+        function FindReceivableArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReceivableArgs orderType.
+         * @member {number} orderType
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         */
+        FindReceivableArgs.prototype.orderType = 0;
+
+        /**
+         * FindReceivableArgs orderId.
+         * @member {number|Long} orderId
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         */
+        FindReceivableArgs.prototype.orderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindReceivableArgs customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         */
+        FindReceivableArgs.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindReceivableArgs page.
+         * @member {number} page
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         */
+        FindReceivableArgs.prototype.page = 0;
+
+        /**
+         * FindReceivableArgs pageSize.
+         * @member {number} pageSize
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         */
+        FindReceivableArgs.prototype.pageSize = 0;
+
+        /**
+         * Creates a new FindReceivableArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {pbErpFinance.IFindReceivableArgs=} [properties] Properties to set
+         * @returns {pbErpFinance.FindReceivableArgs} FindReceivableArgs instance
+         */
+        FindReceivableArgs.create = function create(properties) {
+            return new FindReceivableArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindReceivableArgs message. Does not implicitly {@link pbErpFinance.FindReceivableArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {pbErpFinance.IFindReceivableArgs} message FindReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReceivableArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.orderType != null && Object.hasOwnProperty.call(message, "orderType"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.orderType);
+            if (message.orderId != null && Object.hasOwnProperty.call(message, "orderId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.orderId);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.customerId);
+            if (message.page != null && Object.hasOwnProperty.call(message, "page"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.page);
+            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.pageSize);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReceivableArgs message, length delimited. Does not implicitly {@link pbErpFinance.FindReceivableArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {pbErpFinance.IFindReceivableArgs} message FindReceivableArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReceivableArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReceivableArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FindReceivableArgs} FindReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReceivableArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FindReceivableArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.orderType = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.orderId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.page = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.pageSize = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReceivableArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FindReceivableArgs} FindReceivableArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReceivableArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReceivableArgs message.
+         * @function verify
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReceivableArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                if (!$util.isInteger(message.orderType))
+                    return "orderType: integer expected";
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (!$util.isInteger(message.orderId) && !(message.orderId && $util.isInteger(message.orderId.low) && $util.isInteger(message.orderId.high)))
+                    return "orderId: integer|Long expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.page != null && message.hasOwnProperty("page"))
+                if (!$util.isInteger(message.page))
+                    return "page: integer expected";
+            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                if (!$util.isInteger(message.pageSize))
+                    return "pageSize: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReceivableArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FindReceivableArgs} FindReceivableArgs
+         */
+        FindReceivableArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FindReceivableArgs)
+                return object;
+            var message = new $root.pbErpFinance.FindReceivableArgs();
+            if (object.orderType != null)
+                message.orderType = object.orderType | 0;
+            if (object.orderId != null)
+                if ($util.Long)
+                    (message.orderId = $util.Long.fromValue(object.orderId)).unsigned = false;
+                else if (typeof object.orderId === "string")
+                    message.orderId = parseInt(object.orderId, 10);
+                else if (typeof object.orderId === "number")
+                    message.orderId = object.orderId;
+                else if (typeof object.orderId === "object")
+                    message.orderId = new $util.LongBits(object.orderId.low >>> 0, object.orderId.high >>> 0).toNumber();
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.page != null)
+                message.page = object.page | 0;
+            if (object.pageSize != null)
+                message.pageSize = object.pageSize | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReceivableArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {pbErpFinance.FindReceivableArgs} message FindReceivableArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReceivableArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.orderType = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orderId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.page = 0;
+                object.pageSize = 0;
+            }
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                object.orderType = message.orderType;
+            if (message.orderId != null && message.hasOwnProperty("orderId"))
+                if (typeof message.orderId === "number")
+                    object.orderId = options.longs === String ? String(message.orderId) : message.orderId;
+                else
+                    object.orderId = options.longs === String ? $util.Long.prototype.toString.call(message.orderId) : options.longs === Number ? new $util.LongBits(message.orderId.low >>> 0, message.orderId.high >>> 0).toNumber() : message.orderId;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.page != null && message.hasOwnProperty("page"))
+                object.page = message.page;
+            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                object.pageSize = message.pageSize;
+            return object;
+        };
+
+        /**
+         * Converts this FindReceivableArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReceivableArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReceivableArgs
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FindReceivableArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReceivableArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FindReceivableArgs";
+        };
+
+        return FindReceivableArgs;
+    })();
+
+    pbErpFinance.FindReceivableReply = (function() {
+
+        /**
+         * Properties of a FindReceivableReply.
+         * @memberof pbErpFinance
+         * @interface IFindReceivableReply
+         * @property {pbcommon.EnumCode|null} [code] FindReceivableReply code
+         * @property {string|null} [msg] FindReceivableReply msg
+         * @property {Array.<pbErpFinance.IReceivable>|null} [data] FindReceivableReply data
+         * @property {number|Long|null} [total] FindReceivableReply total
+         */
+
+        /**
+         * Constructs a new FindReceivableReply.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FindReceivableReply.
+         * @implements IFindReceivableReply
+         * @constructor
+         * @param {pbErpFinance.IFindReceivableReply=} [properties] Properties to set
+         */
+        function FindReceivableReply(properties) {
+            this.data = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReceivableReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpFinance.FindReceivableReply
+         * @instance
+         */
+        FindReceivableReply.prototype.code = 0;
+
+        /**
+         * FindReceivableReply msg.
+         * @member {string} msg
+         * @memberof pbErpFinance.FindReceivableReply
+         * @instance
+         */
+        FindReceivableReply.prototype.msg = "";
+
+        /**
+         * FindReceivableReply data.
+         * @member {Array.<pbErpFinance.IReceivable>} data
+         * @memberof pbErpFinance.FindReceivableReply
+         * @instance
+         */
+        FindReceivableReply.prototype.data = $util.emptyArray;
+
+        /**
+         * FindReceivableReply total.
+         * @member {number|Long} total
+         * @memberof pbErpFinance.FindReceivableReply
+         * @instance
+         */
+        FindReceivableReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindReceivableReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {pbErpFinance.IFindReceivableReply=} [properties] Properties to set
+         * @returns {pbErpFinance.FindReceivableReply} FindReceivableReply instance
+         */
+        FindReceivableReply.create = function create(properties) {
+            return new FindReceivableReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindReceivableReply message. Does not implicitly {@link pbErpFinance.FindReceivableReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {pbErpFinance.IFindReceivableReply} message FindReceivableReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReceivableReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && message.data.length)
+                for (var i = 0; i < message.data.length; ++i)
+                    $root.pbErpFinance.Receivable.encode(message.data[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReceivableReply message, length delimited. Does not implicitly {@link pbErpFinance.FindReceivableReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {pbErpFinance.IFindReceivableReply} message FindReceivableReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReceivableReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReceivableReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FindReceivableReply} FindReceivableReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReceivableReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FindReceivableReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.data && message.data.length))
+                            message.data = [];
+                        message.data.push($root.pbErpFinance.Receivable.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReceivableReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FindReceivableReply} FindReceivableReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReceivableReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReceivableReply message.
+         * @function verify
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReceivableReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                if (!Array.isArray(message.data))
+                    return "data: array expected";
+                for (var i = 0; i < message.data.length; ++i) {
+                    var error = $root.pbErpFinance.Receivable.verify(message.data[i]);
+                    if (error)
+                        return "data." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReceivableReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FindReceivableReply} FindReceivableReply
+         */
+        FindReceivableReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FindReceivableReply)
+                return object;
+            var message = new $root.pbErpFinance.FindReceivableReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data) {
+                if (!Array.isArray(object.data))
+                    throw TypeError(".pbErpFinance.FindReceivableReply.data: array expected");
+                message.data = [];
+                for (var i = 0; i < object.data.length; ++i) {
+                    if (typeof object.data[i] !== "object")
+                        throw TypeError(".pbErpFinance.FindReceivableReply.data: object expected");
+                    message.data[i] = $root.pbErpFinance.Receivable.fromObject(object.data[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReceivableReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {pbErpFinance.FindReceivableReply} message FindReceivableReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReceivableReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.data = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data && message.data.length) {
+                object.data = [];
+                for (var j = 0; j < message.data.length; ++j)
+                    object.data[j] = $root.pbErpFinance.Receivable.toObject(message.data[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindReceivableReply to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FindReceivableReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReceivableReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReceivableReply
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FindReceivableReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReceivableReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FindReceivableReply";
+        };
+
+        return FindReceivableReply;
     })();
 
     pbErpFinance.CreatePaymentArgs = (function() {
@@ -50801,6 +53617,1411 @@ $root.pbErpFinance = (function() {
         return FindPaymentMethodReply;
     })();
 
+    /**
+     * ReconDirection enum.
+     * @name pbErpFinance.ReconDirection
+     * @enum {number}
+     * @property {number} ReconUnknown=0 ReconUnknown value
+     * @property {number} ARIncrease=1 ARIncrease value
+     * @property {number} ARDecrease=2 ARDecrease value
+     * @property {number} APIncrease=3 APIncrease value
+     * @property {number} APDecrease=4 APDecrease value
+     */
+    pbErpFinance.ReconDirection = (function() {
+        var valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "ReconUnknown"] = 0;
+        values[valuesById[1] = "ARIncrease"] = 1;
+        values[valuesById[2] = "ARDecrease"] = 2;
+        values[valuesById[3] = "APIncrease"] = 3;
+        values[valuesById[4] = "APDecrease"] = 4;
+        return values;
+    })();
+
+    pbErpFinance.FindReconciliationListArgs = (function() {
+
+        /**
+         * Properties of a FindReconciliationListArgs.
+         * @memberof pbErpFinance
+         * @interface IFindReconciliationListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindReconciliationListArgs pageInfo
+         * @property {string|null} [startDate] FindReconciliationListArgs startDate
+         * @property {string|null} [endDate] FindReconciliationListArgs endDate
+         * @property {number|Long|null} [customerId] FindReconciliationListArgs customerId
+         * @property {number|Long|null} [supplierId] FindReconciliationListArgs supplierId
+         */
+
+        /**
+         * Constructs a new FindReconciliationListArgs.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FindReconciliationListArgs.
+         * @implements IFindReconciliationListArgs
+         * @constructor
+         * @param {pbErpFinance.IFindReconciliationListArgs=} [properties] Properties to set
+         */
+        function FindReconciliationListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReconciliationListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         */
+        FindReconciliationListArgs.prototype.pageInfo = null;
+
+        /**
+         * FindReconciliationListArgs startDate.
+         * @member {string} startDate
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         */
+        FindReconciliationListArgs.prototype.startDate = "";
+
+        /**
+         * FindReconciliationListArgs endDate.
+         * @member {string} endDate
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         */
+        FindReconciliationListArgs.prototype.endDate = "";
+
+        /**
+         * FindReconciliationListArgs customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         */
+        FindReconciliationListArgs.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindReconciliationListArgs supplierId.
+         * @member {number|Long} supplierId
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         */
+        FindReconciliationListArgs.prototype.supplierId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindReconciliationListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListArgs=} [properties] Properties to set
+         * @returns {pbErpFinance.FindReconciliationListArgs} FindReconciliationListArgs instance
+         */
+        FindReconciliationListArgs.create = function create(properties) {
+            return new FindReconciliationListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindReconciliationListArgs message. Does not implicitly {@link pbErpFinance.FindReconciliationListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListArgs} message FindReconciliationListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReconciliationListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.startDate != null && Object.hasOwnProperty.call(message, "startDate"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.startDate);
+            if (message.endDate != null && Object.hasOwnProperty.call(message, "endDate"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.endDate);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.customerId);
+            if (message.supplierId != null && Object.hasOwnProperty.call(message, "supplierId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.supplierId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReconciliationListArgs message, length delimited. Does not implicitly {@link pbErpFinance.FindReconciliationListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListArgs} message FindReconciliationListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReconciliationListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReconciliationListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FindReconciliationListArgs} FindReconciliationListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReconciliationListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FindReconciliationListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.startDate = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.endDate = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.supplierId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReconciliationListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FindReconciliationListArgs} FindReconciliationListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReconciliationListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReconciliationListArgs message.
+         * @function verify
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReconciliationListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                if (!$util.isString(message.startDate))
+                    return "startDate: string expected";
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                if (!$util.isString(message.endDate))
+                    return "endDate: string expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (!$util.isInteger(message.supplierId) && !(message.supplierId && $util.isInteger(message.supplierId.low) && $util.isInteger(message.supplierId.high)))
+                    return "supplierId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReconciliationListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FindReconciliationListArgs} FindReconciliationListArgs
+         */
+        FindReconciliationListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FindReconciliationListArgs)
+                return object;
+            var message = new $root.pbErpFinance.FindReconciliationListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpFinance.FindReconciliationListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.startDate != null)
+                message.startDate = String(object.startDate);
+            if (object.endDate != null)
+                message.endDate = String(object.endDate);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.supplierId != null)
+                if ($util.Long)
+                    (message.supplierId = $util.Long.fromValue(object.supplierId)).unsigned = false;
+                else if (typeof object.supplierId === "string")
+                    message.supplierId = parseInt(object.supplierId, 10);
+                else if (typeof object.supplierId === "number")
+                    message.supplierId = object.supplierId;
+                else if (typeof object.supplierId === "object")
+                    message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReconciliationListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {pbErpFinance.FindReconciliationListArgs} message FindReconciliationListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReconciliationListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                object.startDate = "";
+                object.endDate = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.supplierId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.supplierId = options.longs === String ? "0" : 0;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                object.startDate = message.startDate;
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                object.endDate = message.endDate;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (typeof message.supplierId === "number")
+                    object.supplierId = options.longs === String ? String(message.supplierId) : message.supplierId;
+                else
+                    object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
+            return object;
+        };
+
+        /**
+         * Converts this FindReconciliationListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReconciliationListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReconciliationListArgs
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FindReconciliationListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReconciliationListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FindReconciliationListArgs";
+        };
+
+        return FindReconciliationListArgs;
+    })();
+
+    pbErpFinance.ReconciliationItem = (function() {
+
+        /**
+         * Properties of a ReconciliationItem.
+         * @memberof pbErpFinance
+         * @interface IReconciliationItem
+         * @property {string|null} [date] ReconciliationItem date
+         * @property {string|null} [orderCode] ReconciliationItem orderCode
+         * @property {pbErpFinance.ReconDirection|null} [direction] ReconciliationItem direction
+         * @property {string|null} [productName] ReconciliationItem productName
+         * @property {string|null} [spec] ReconciliationItem spec
+         * @property {number|null} [quantity] ReconciliationItem quantity
+         * @property {number|null} [amount] ReconciliationItem amount
+         * @property {number|Long|null} [customerId] ReconciliationItem customerId
+         * @property {number|Long|null} [supplierId] ReconciliationItem supplierId
+         * @property {string|null} [counterpartyName] ReconciliationItem counterpartyName
+         * @property {string|null} [orderType] ReconciliationItem orderType
+         */
+
+        /**
+         * Constructs a new ReconciliationItem.
+         * @memberof pbErpFinance
+         * @classdesc Represents a ReconciliationItem.
+         * @implements IReconciliationItem
+         * @constructor
+         * @param {pbErpFinance.IReconciliationItem=} [properties] Properties to set
+         */
+        function ReconciliationItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ReconciliationItem date.
+         * @member {string} date
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.date = "";
+
+        /**
+         * ReconciliationItem orderCode.
+         * @member {string} orderCode
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.orderCode = "";
+
+        /**
+         * ReconciliationItem direction.
+         * @member {pbErpFinance.ReconDirection} direction
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.direction = 0;
+
+        /**
+         * ReconciliationItem productName.
+         * @member {string} productName
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.productName = "";
+
+        /**
+         * ReconciliationItem spec.
+         * @member {string} spec
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.spec = "";
+
+        /**
+         * ReconciliationItem quantity.
+         * @member {number} quantity
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.quantity = 0;
+
+        /**
+         * ReconciliationItem amount.
+         * @member {number} amount
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.amount = 0;
+
+        /**
+         * ReconciliationItem customerId.
+         * @member {number|Long} customerId
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReconciliationItem supplierId.
+         * @member {number|Long} supplierId
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.supplierId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReconciliationItem counterpartyName.
+         * @member {string} counterpartyName
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.counterpartyName = "";
+
+        /**
+         * ReconciliationItem orderType.
+         * @member {string} orderType
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         */
+        ReconciliationItem.prototype.orderType = "";
+
+        /**
+         * Creates a new ReconciliationItem instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {pbErpFinance.IReconciliationItem=} [properties] Properties to set
+         * @returns {pbErpFinance.ReconciliationItem} ReconciliationItem instance
+         */
+        ReconciliationItem.create = function create(properties) {
+            return new ReconciliationItem(properties);
+        };
+
+        /**
+         * Encodes the specified ReconciliationItem message. Does not implicitly {@link pbErpFinance.ReconciliationItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {pbErpFinance.IReconciliationItem} message ReconciliationItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReconciliationItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.date != null && Object.hasOwnProperty.call(message, "date"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.date);
+            if (message.orderCode != null && Object.hasOwnProperty.call(message, "orderCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.orderCode);
+            if (message.direction != null && Object.hasOwnProperty.call(message, "direction"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.direction);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.productName);
+            if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.spec);
+            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                writer.uint32(/* id 6, wireType 1 =*/49).double(message.quantity);
+            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.amount);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.customerId);
+            if (message.supplierId != null && Object.hasOwnProperty.call(message, "supplierId"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int64(message.supplierId);
+            if (message.counterpartyName != null && Object.hasOwnProperty.call(message, "counterpartyName"))
+                writer.uint32(/* id 10, wireType 2 =*/82).string(message.counterpartyName);
+            if (message.orderType != null && Object.hasOwnProperty.call(message, "orderType"))
+                writer.uint32(/* id 11, wireType 2 =*/90).string(message.orderType);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ReconciliationItem message, length delimited. Does not implicitly {@link pbErpFinance.ReconciliationItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {pbErpFinance.IReconciliationItem} message ReconciliationItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReconciliationItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ReconciliationItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.ReconciliationItem} ReconciliationItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReconciliationItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.ReconciliationItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.date = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.orderCode = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.direction = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.spec = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.quantity = reader.double();
+                        break;
+                    }
+                case 7: {
+                        message.amount = reader.double();
+                        break;
+                    }
+                case 8: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.supplierId = reader.int64();
+                        break;
+                    }
+                case 10: {
+                        message.counterpartyName = reader.string();
+                        break;
+                    }
+                case 11: {
+                        message.orderType = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ReconciliationItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.ReconciliationItem} ReconciliationItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReconciliationItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ReconciliationItem message.
+         * @function verify
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ReconciliationItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.date != null && message.hasOwnProperty("date"))
+                if (!$util.isString(message.date))
+                    return "date: string expected";
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                if (!$util.isString(message.orderCode))
+                    return "orderCode: string expected";
+            if (message.direction != null && message.hasOwnProperty("direction"))
+                switch (message.direction) {
+                default:
+                    return "direction: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                if (!$util.isString(message.spec))
+                    return "spec: string expected";
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (typeof message.quantity !== "number")
+                    return "quantity: number expected";
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (typeof message.amount !== "number")
+                    return "amount: number expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (!$util.isInteger(message.supplierId) && !(message.supplierId && $util.isInteger(message.supplierId.low) && $util.isInteger(message.supplierId.high)))
+                    return "supplierId: integer|Long expected";
+            if (message.counterpartyName != null && message.hasOwnProperty("counterpartyName"))
+                if (!$util.isString(message.counterpartyName))
+                    return "counterpartyName: string expected";
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                if (!$util.isString(message.orderType))
+                    return "orderType: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a ReconciliationItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.ReconciliationItem} ReconciliationItem
+         */
+        ReconciliationItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.ReconciliationItem)
+                return object;
+            var message = new $root.pbErpFinance.ReconciliationItem();
+            if (object.date != null)
+                message.date = String(object.date);
+            if (object.orderCode != null)
+                message.orderCode = String(object.orderCode);
+            switch (object.direction) {
+            default:
+                if (typeof object.direction === "number") {
+                    message.direction = object.direction;
+                    break;
+                }
+                break;
+            case "ReconUnknown":
+            case 0:
+                message.direction = 0;
+                break;
+            case "ARIncrease":
+            case 1:
+                message.direction = 1;
+                break;
+            case "ARDecrease":
+            case 2:
+                message.direction = 2;
+                break;
+            case "APIncrease":
+            case 3:
+                message.direction = 3;
+                break;
+            case "APDecrease":
+            case 4:
+                message.direction = 4;
+                break;
+            }
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.spec != null)
+                message.spec = String(object.spec);
+            if (object.quantity != null)
+                message.quantity = Number(object.quantity);
+            if (object.amount != null)
+                message.amount = Number(object.amount);
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.supplierId != null)
+                if ($util.Long)
+                    (message.supplierId = $util.Long.fromValue(object.supplierId)).unsigned = false;
+                else if (typeof object.supplierId === "string")
+                    message.supplierId = parseInt(object.supplierId, 10);
+                else if (typeof object.supplierId === "number")
+                    message.supplierId = object.supplierId;
+                else if (typeof object.supplierId === "object")
+                    message.supplierId = new $util.LongBits(object.supplierId.low >>> 0, object.supplierId.high >>> 0).toNumber();
+            if (object.counterpartyName != null)
+                message.counterpartyName = String(object.counterpartyName);
+            if (object.orderType != null)
+                message.orderType = String(object.orderType);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ReconciliationItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {pbErpFinance.ReconciliationItem} message ReconciliationItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ReconciliationItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.date = "";
+                object.orderCode = "";
+                object.direction = options.enums === String ? "ReconUnknown" : 0;
+                object.productName = "";
+                object.spec = "";
+                object.quantity = 0;
+                object.amount = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.supplierId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.supplierId = options.longs === String ? "0" : 0;
+                object.counterpartyName = "";
+                object.orderType = "";
+            }
+            if (message.date != null && message.hasOwnProperty("date"))
+                object.date = message.date;
+            if (message.orderCode != null && message.hasOwnProperty("orderCode"))
+                object.orderCode = message.orderCode;
+            if (message.direction != null && message.hasOwnProperty("direction"))
+                object.direction = options.enums === String ? $root.pbErpFinance.ReconDirection[message.direction] === undefined ? message.direction : $root.pbErpFinance.ReconDirection[message.direction] : message.direction;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                object.spec = message.spec;
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                object.quantity = options.json && !isFinite(message.quantity) ? String(message.quantity) : message.quantity;
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                object.amount = options.json && !isFinite(message.amount) ? String(message.amount) : message.amount;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.supplierId != null && message.hasOwnProperty("supplierId"))
+                if (typeof message.supplierId === "number")
+                    object.supplierId = options.longs === String ? String(message.supplierId) : message.supplierId;
+                else
+                    object.supplierId = options.longs === String ? $util.Long.prototype.toString.call(message.supplierId) : options.longs === Number ? new $util.LongBits(message.supplierId.low >>> 0, message.supplierId.high >>> 0).toNumber() : message.supplierId;
+            if (message.counterpartyName != null && message.hasOwnProperty("counterpartyName"))
+                object.counterpartyName = message.counterpartyName;
+            if (message.orderType != null && message.hasOwnProperty("orderType"))
+                object.orderType = message.orderType;
+            return object;
+        };
+
+        /**
+         * Converts this ReconciliationItem to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.ReconciliationItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ReconciliationItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ReconciliationItem
+         * @function getTypeUrl
+         * @memberof pbErpFinance.ReconciliationItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ReconciliationItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.ReconciliationItem";
+        };
+
+        return ReconciliationItem;
+    })();
+
+    pbErpFinance.FindReconciliationListReply = (function() {
+
+        /**
+         * Properties of a FindReconciliationListReply.
+         * @memberof pbErpFinance
+         * @interface IFindReconciliationListReply
+         * @property {pbcommon.EnumCode|null} [code] FindReconciliationListReply code
+         * @property {string|null} [msg] FindReconciliationListReply msg
+         * @property {Array.<pbErpFinance.IReconciliationItem>|null} [list] FindReconciliationListReply list
+         * @property {number|Long|null} [total] FindReconciliationListReply total
+         * @property {number|null} [arTotal] FindReconciliationListReply arTotal
+         * @property {number|null} [apTotal] FindReconciliationListReply apTotal
+         */
+
+        /**
+         * Constructs a new FindReconciliationListReply.
+         * @memberof pbErpFinance
+         * @classdesc Represents a FindReconciliationListReply.
+         * @implements IFindReconciliationListReply
+         * @constructor
+         * @param {pbErpFinance.IFindReconciliationListReply=} [properties] Properties to set
+         */
+        function FindReconciliationListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReconciliationListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.code = 0;
+
+        /**
+         * FindReconciliationListReply msg.
+         * @member {string} msg
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.msg = "";
+
+        /**
+         * FindReconciliationListReply list.
+         * @member {Array.<pbErpFinance.IReconciliationItem>} list
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindReconciliationListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindReconciliationListReply arTotal.
+         * @member {number} arTotal
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.arTotal = 0;
+
+        /**
+         * FindReconciliationListReply apTotal.
+         * @member {number} apTotal
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         */
+        FindReconciliationListReply.prototype.apTotal = 0;
+
+        /**
+         * Creates a new FindReconciliationListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListReply=} [properties] Properties to set
+         * @returns {pbErpFinance.FindReconciliationListReply} FindReconciliationListReply instance
+         */
+        FindReconciliationListReply.create = function create(properties) {
+            return new FindReconciliationListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindReconciliationListReply message. Does not implicitly {@link pbErpFinance.FindReconciliationListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListReply} message FindReconciliationListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReconciliationListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpFinance.ReconciliationItem.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            if (message.arTotal != null && Object.hasOwnProperty.call(message, "arTotal"))
+                writer.uint32(/* id 5, wireType 1 =*/41).double(message.arTotal);
+            if (message.apTotal != null && Object.hasOwnProperty.call(message, "apTotal"))
+                writer.uint32(/* id 6, wireType 1 =*/49).double(message.apTotal);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReconciliationListReply message, length delimited. Does not implicitly {@link pbErpFinance.FindReconciliationListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {pbErpFinance.IFindReconciliationListReply} message FindReconciliationListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReconciliationListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReconciliationListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpFinance.FindReconciliationListReply} FindReconciliationListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReconciliationListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpFinance.FindReconciliationListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpFinance.ReconciliationItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.arTotal = reader.double();
+                        break;
+                    }
+                case 6: {
+                        message.apTotal = reader.double();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReconciliationListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpFinance.FindReconciliationListReply} FindReconciliationListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReconciliationListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReconciliationListReply message.
+         * @function verify
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReconciliationListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpFinance.ReconciliationItem.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            if (message.arTotal != null && message.hasOwnProperty("arTotal"))
+                if (typeof message.arTotal !== "number")
+                    return "arTotal: number expected";
+            if (message.apTotal != null && message.hasOwnProperty("apTotal"))
+                if (typeof message.apTotal !== "number")
+                    return "apTotal: number expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReconciliationListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpFinance.FindReconciliationListReply} FindReconciliationListReply
+         */
+        FindReconciliationListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpFinance.FindReconciliationListReply)
+                return object;
+            var message = new $root.pbErpFinance.FindReconciliationListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpFinance.FindReconciliationListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpFinance.FindReconciliationListReply.list: object expected");
+                    message.list[i] = $root.pbErpFinance.ReconciliationItem.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            if (object.arTotal != null)
+                message.arTotal = Number(object.arTotal);
+            if (object.apTotal != null)
+                message.apTotal = Number(object.apTotal);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReconciliationListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {pbErpFinance.FindReconciliationListReply} message FindReconciliationListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReconciliationListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+                object.arTotal = 0;
+                object.apTotal = 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpFinance.ReconciliationItem.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            if (message.arTotal != null && message.hasOwnProperty("arTotal"))
+                object.arTotal = options.json && !isFinite(message.arTotal) ? String(message.arTotal) : message.arTotal;
+            if (message.apTotal != null && message.hasOwnProperty("apTotal"))
+                object.apTotal = options.json && !isFinite(message.apTotal) ? String(message.apTotal) : message.apTotal;
+            return object;
+        };
+
+        /**
+         * Converts this FindReconciliationListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReconciliationListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReconciliationListReply
+         * @function getTypeUrl
+         * @memberof pbErpFinance.FindReconciliationListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReconciliationListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpFinance.FindReconciliationListReply";
+        };
+
+        return FindReconciliationListReply;
+    })();
+
     pbErpFinance.FinanceService = (function() {
 
         /**
@@ -51160,6 +55381,171 @@ $root.pbErpFinance = (function() {
          * @instance
          * @param {pbErpFinance.IFindPaymentMethodArgs} request FindPaymentMethodArgs message or plain object
          * @returns {Promise<pbErpFinance.FindPaymentMethodReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#createReceivable}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef CreateReceivableCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls CreateReceivable.
+         * @function createReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.ICreateReceivableArgs} request CreateReceivableArgs message or plain object
+         * @param {pbErpFinance.FinanceService.CreateReceivableCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.createReceivable = function createReceivable(request, callback) {
+            return this.rpcCall(createReceivable, $root.pbErpFinance.CreateReceivableArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "CreateReceivable" });
+
+        /**
+         * Calls CreateReceivable.
+         * @function createReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.ICreateReceivableArgs} request CreateReceivableArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#updateReceivable}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef UpdateReceivableCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateReceivable.
+         * @function updateReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IUpdateReceivableArgs} request UpdateReceivableArgs message or plain object
+         * @param {pbErpFinance.FinanceService.UpdateReceivableCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.updateReceivable = function updateReceivable(request, callback) {
+            return this.rpcCall(updateReceivable, $root.pbErpFinance.UpdateReceivableArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateReceivable" });
+
+        /**
+         * Calls UpdateReceivable.
+         * @function updateReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IUpdateReceivableArgs} request UpdateReceivableArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#deleteReceivable}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef DeleteReceivableCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteReceivable.
+         * @function deleteReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @param {pbErpFinance.FinanceService.DeleteReceivableCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.deleteReceivable = function deleteReceivable(request, callback) {
+            return this.rpcCall(deleteReceivable, $root.pbcommon.IdArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteReceivable" });
+
+        /**
+         * Calls DeleteReceivable.
+         * @function deleteReceivable
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#findReceivableList}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef FindReceivableListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpFinance.FindReceivableReply} [response] FindReceivableReply
+         */
+
+        /**
+         * Calls FindReceivableList.
+         * @function findReceivableList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFindReceivableArgs} request FindReceivableArgs message or plain object
+         * @param {pbErpFinance.FinanceService.FindReceivableListCallback} callback Node-style callback called with the error, if any, and FindReceivableReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.findReceivableList = function findReceivableList(request, callback) {
+            return this.rpcCall(findReceivableList, $root.pbErpFinance.FindReceivableArgs, $root.pbErpFinance.FindReceivableReply, request, callback);
+        }, "name", { value: "FindReceivableList" });
+
+        /**
+         * Calls FindReceivableList.
+         * @function findReceivableList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFindReceivableArgs} request FindReceivableArgs message or plain object
+         * @returns {Promise<pbErpFinance.FindReceivableReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpFinance.FinanceService#findReconciliationList}.
+         * @memberof pbErpFinance.FinanceService
+         * @typedef FindReconciliationListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpFinance.FindReconciliationListReply} [response] FindReconciliationListReply
+         */
+
+        /**
+         * Calls FindReconciliationList.
+         * @function findReconciliationList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFindReconciliationListArgs} request FindReconciliationListArgs message or plain object
+         * @param {pbErpFinance.FinanceService.FindReconciliationListCallback} callback Node-style callback called with the error, if any, and FindReconciliationListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(FinanceService.prototype.findReconciliationList = function findReconciliationList(request, callback) {
+            return this.rpcCall(findReconciliationList, $root.pbErpFinance.FindReconciliationListArgs, $root.pbErpFinance.FindReconciliationListReply, request, callback);
+        }, "name", { value: "FindReconciliationList" });
+
+        /**
+         * Calls FindReconciliationList.
+         * @function findReconciliationList
+         * @memberof pbErpFinance.FinanceService
+         * @instance
+         * @param {pbErpFinance.IFindReconciliationListArgs} request FindReconciliationListArgs message or plain object
+         * @returns {Promise<pbErpFinance.FindReconciliationListReply>} Promise
          * @variation 2
          */
 

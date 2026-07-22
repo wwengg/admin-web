@@ -2446,6 +2446,8 @@ $root.pbCsms = (function() {
          * @property {number|null} [paymentMethod] RepairOrder paymentMethod
          * @property {boolean|null} [isPickedUp] RepairOrder isPickedUp
          * @property {string|null} [pickedUpAt] RepairOrder pickedUpAt
+         * @property {number|null} [paidAmount] RepairOrder paidAmount
+         * @property {string|null} [operator] RepairOrder operator
          */
 
         /**
@@ -2688,6 +2690,22 @@ $root.pbCsms = (function() {
         RepairOrder.prototype.pickedUpAt = "";
 
         /**
+         * RepairOrder paidAmount.
+         * @member {number} paidAmount
+         * @memberof pbCsms.RepairOrder
+         * @instance
+         */
+        RepairOrder.prototype.paidAmount = 0;
+
+        /**
+         * RepairOrder operator.
+         * @member {string} operator
+         * @memberof pbCsms.RepairOrder
+         * @instance
+         */
+        RepairOrder.prototype.operator = "";
+
+        /**
          * Creates a new RepairOrder instance using the specified properties.
          * @function create
          * @memberof pbCsms.RepairOrder
@@ -2767,6 +2785,10 @@ $root.pbCsms = (function() {
                 writer.uint32(/* id 33, wireType 0 =*/264).bool(message.isPickedUp);
             if (message.pickedUpAt != null && Object.hasOwnProperty.call(message, "pickedUpAt"))
                 writer.uint32(/* id 34, wireType 2 =*/274).string(message.pickedUpAt);
+            if (message.paidAmount != null && Object.hasOwnProperty.call(message, "paidAmount"))
+                writer.uint32(/* id 35, wireType 1 =*/281).double(message.paidAmount);
+            if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
+                writer.uint32(/* id 36, wireType 2 =*/290).string(message.operator);
             return writer;
         };
 
@@ -2915,6 +2937,14 @@ $root.pbCsms = (function() {
                         message.pickedUpAt = reader.string();
                         break;
                     }
+                case 35: {
+                        message.paidAmount = reader.double();
+                        break;
+                    }
+                case 36: {
+                        message.operator = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -3034,6 +3064,12 @@ $root.pbCsms = (function() {
             if (message.pickedUpAt != null && message.hasOwnProperty("pickedUpAt"))
                 if (!$util.isString(message.pickedUpAt))
                     return "pickedUpAt: string expected";
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                if (typeof message.paidAmount !== "number")
+                    return "paidAmount: number expected";
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                if (!$util.isString(message.operator))
+                    return "operator: string expected";
             return null;
         };
 
@@ -3119,6 +3155,10 @@ $root.pbCsms = (function() {
                 message.isPickedUp = Boolean(object.isPickedUp);
             if (object.pickedUpAt != null)
                 message.pickedUpAt = String(object.pickedUpAt);
+            if (object.paidAmount != null)
+                message.paidAmount = Number(object.paidAmount);
+            if (object.operator != null)
+                message.operator = String(object.operator);
             return message;
         };
 
@@ -3172,6 +3212,8 @@ $root.pbCsms = (function() {
                 object.paymentMethod = 0;
                 object.isPickedUp = false;
                 object.pickedUpAt = "";
+                object.paidAmount = 0;
+                object.operator = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -3235,6 +3277,10 @@ $root.pbCsms = (function() {
                 object.isPickedUp = message.isPickedUp;
             if (message.pickedUpAt != null && message.hasOwnProperty("pickedUpAt"))
                 object.pickedUpAt = message.pickedUpAt;
+            if (message.paidAmount != null && message.hasOwnProperty("paidAmount"))
+                object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                object.operator = message.operator;
             return object;
         };
 
@@ -3265,6 +3311,516 @@ $root.pbCsms = (function() {
         };
 
         return RepairOrder;
+    })();
+
+    pbCsms.RepairOrderItem = (function() {
+
+        /**
+         * Properties of a RepairOrderItem.
+         * @memberof pbCsms
+         * @interface IRepairOrderItem
+         * @property {number|Long|null} [id] RepairOrderItem id
+         * @property {string|null} [createdAt] RepairOrderItem createdAt
+         * @property {number|Long|null} [repairOrderId] RepairOrderItem repairOrderId
+         * @property {number|null} [itemType] RepairOrderItem itemType
+         * @property {string|null} [skuId] RepairOrderItem skuId
+         * @property {string|null} [skuCode] RepairOrderItem skuCode
+         * @property {string|null} [productName] RepairOrderItem productName
+         * @property {string|null} [spec] RepairOrderItem spec
+         * @property {string|null} [unit] RepairOrderItem unit
+         * @property {number|null} [unitPrice] RepairOrderItem unitPrice
+         * @property {number|null} [quantity] RepairOrderItem quantity
+         * @property {number|null} [amount] RepairOrderItem amount
+         * @property {string|null} [remark] RepairOrderItem remark
+         */
+
+        /**
+         * Constructs a new RepairOrderItem.
+         * @memberof pbCsms
+         * @classdesc Represents a RepairOrderItem.
+         * @implements IRepairOrderItem
+         * @constructor
+         * @param {pbCsms.IRepairOrderItem=} [properties] Properties to set
+         */
+        function RepairOrderItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * RepairOrderItem id.
+         * @member {number|Long} id
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * RepairOrderItem createdAt.
+         * @member {string} createdAt
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.createdAt = "";
+
+        /**
+         * RepairOrderItem repairOrderId.
+         * @member {number|Long} repairOrderId
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.repairOrderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * RepairOrderItem itemType.
+         * @member {number} itemType
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.itemType = 0;
+
+        /**
+         * RepairOrderItem skuId.
+         * @member {string} skuId
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.skuId = "";
+
+        /**
+         * RepairOrderItem skuCode.
+         * @member {string} skuCode
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.skuCode = "";
+
+        /**
+         * RepairOrderItem productName.
+         * @member {string} productName
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.productName = "";
+
+        /**
+         * RepairOrderItem spec.
+         * @member {string} spec
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.spec = "";
+
+        /**
+         * RepairOrderItem unit.
+         * @member {string} unit
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.unit = "";
+
+        /**
+         * RepairOrderItem unitPrice.
+         * @member {number} unitPrice
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.unitPrice = 0;
+
+        /**
+         * RepairOrderItem quantity.
+         * @member {number} quantity
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.quantity = 0;
+
+        /**
+         * RepairOrderItem amount.
+         * @member {number} amount
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.amount = 0;
+
+        /**
+         * RepairOrderItem remark.
+         * @member {string} remark
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         */
+        RepairOrderItem.prototype.remark = "";
+
+        /**
+         * Creates a new RepairOrderItem instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {pbCsms.IRepairOrderItem=} [properties] Properties to set
+         * @returns {pbCsms.RepairOrderItem} RepairOrderItem instance
+         */
+        RepairOrderItem.create = function create(properties) {
+            return new RepairOrderItem(properties);
+        };
+
+        /**
+         * Encodes the specified RepairOrderItem message. Does not implicitly {@link pbCsms.RepairOrderItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {pbCsms.IRepairOrderItem} message RepairOrderItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RepairOrderItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.repairOrderId != null && Object.hasOwnProperty.call(message, "repairOrderId"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int64(message.repairOrderId);
+            if (message.itemType != null && Object.hasOwnProperty.call(message, "itemType"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int32(message.itemType);
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.skuId);
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.skuCode);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.productName);
+            if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
+                writer.uint32(/* id 15, wireType 2 =*/122).string(message.spec);
+            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                writer.uint32(/* id 16, wireType 2 =*/130).string(message.unit);
+            if (message.unitPrice != null && Object.hasOwnProperty.call(message, "unitPrice"))
+                writer.uint32(/* id 17, wireType 1 =*/137).double(message.unitPrice);
+            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                writer.uint32(/* id 18, wireType 0 =*/144).int32(message.quantity);
+            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                writer.uint32(/* id 19, wireType 1 =*/153).double(message.amount);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 20, wireType 2 =*/162).string(message.remark);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified RepairOrderItem message, length delimited. Does not implicitly {@link pbCsms.RepairOrderItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {pbCsms.IRepairOrderItem} message RepairOrderItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RepairOrderItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a RepairOrderItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.RepairOrderItem} RepairOrderItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RepairOrderItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.RepairOrderItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.repairOrderId = reader.int64();
+                        break;
+                    }
+                case 11: {
+                        message.itemType = reader.int32();
+                        break;
+                    }
+                case 12: {
+                        message.skuId = reader.string();
+                        break;
+                    }
+                case 13: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 14: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 15: {
+                        message.spec = reader.string();
+                        break;
+                    }
+                case 16: {
+                        message.unit = reader.string();
+                        break;
+                    }
+                case 17: {
+                        message.unitPrice = reader.double();
+                        break;
+                    }
+                case 18: {
+                        message.quantity = reader.int32();
+                        break;
+                    }
+                case 19: {
+                        message.amount = reader.double();
+                        break;
+                    }
+                case 20: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a RepairOrderItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.RepairOrderItem} RepairOrderItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RepairOrderItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a RepairOrderItem message.
+         * @function verify
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        RepairOrderItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (!$util.isInteger(message.repairOrderId) && !(message.repairOrderId && $util.isInteger(message.repairOrderId.low) && $util.isInteger(message.repairOrderId.high)))
+                    return "repairOrderId: integer|Long expected";
+            if (message.itemType != null && message.hasOwnProperty("itemType"))
+                if (!$util.isInteger(message.itemType))
+                    return "itemType: integer expected";
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isString(message.skuId))
+                    return "skuId: string expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                if (!$util.isString(message.spec))
+                    return "spec: string expected";
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                if (!$util.isString(message.unit))
+                    return "unit: string expected";
+            if (message.unitPrice != null && message.hasOwnProperty("unitPrice"))
+                if (typeof message.unitPrice !== "number")
+                    return "unitPrice: number expected";
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (!$util.isInteger(message.quantity))
+                    return "quantity: integer expected";
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (typeof message.amount !== "number")
+                    return "amount: number expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a RepairOrderItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.RepairOrderItem} RepairOrderItem
+         */
+        RepairOrderItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.RepairOrderItem)
+                return object;
+            var message = new $root.pbCsms.RepairOrderItem();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.repairOrderId != null)
+                if ($util.Long)
+                    (message.repairOrderId = $util.Long.fromValue(object.repairOrderId)).unsigned = false;
+                else if (typeof object.repairOrderId === "string")
+                    message.repairOrderId = parseInt(object.repairOrderId, 10);
+                else if (typeof object.repairOrderId === "number")
+                    message.repairOrderId = object.repairOrderId;
+                else if (typeof object.repairOrderId === "object")
+                    message.repairOrderId = new $util.LongBits(object.repairOrderId.low >>> 0, object.repairOrderId.high >>> 0).toNumber();
+            if (object.itemType != null)
+                message.itemType = object.itemType | 0;
+            if (object.skuId != null)
+                message.skuId = String(object.skuId);
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.spec != null)
+                message.spec = String(object.spec);
+            if (object.unit != null)
+                message.unit = String(object.unit);
+            if (object.unitPrice != null)
+                message.unitPrice = Number(object.unitPrice);
+            if (object.quantity != null)
+                message.quantity = object.quantity | 0;
+            if (object.amount != null)
+                message.amount = Number(object.amount);
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a RepairOrderItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {pbCsms.RepairOrderItem} message RepairOrderItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        RepairOrderItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.repairOrderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.repairOrderId = options.longs === String ? "0" : 0;
+                object.itemType = 0;
+                object.skuId = "";
+                object.skuCode = "";
+                object.productName = "";
+                object.spec = "";
+                object.unit = "";
+                object.unitPrice = 0;
+                object.quantity = 0;
+                object.amount = 0;
+                object.remark = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (typeof message.repairOrderId === "number")
+                    object.repairOrderId = options.longs === String ? String(message.repairOrderId) : message.repairOrderId;
+                else
+                    object.repairOrderId = options.longs === String ? $util.Long.prototype.toString.call(message.repairOrderId) : options.longs === Number ? new $util.LongBits(message.repairOrderId.low >>> 0, message.repairOrderId.high >>> 0).toNumber() : message.repairOrderId;
+            if (message.itemType != null && message.hasOwnProperty("itemType"))
+                object.itemType = message.itemType;
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                object.skuId = message.skuId;
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                object.spec = message.spec;
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                object.unit = message.unit;
+            if (message.unitPrice != null && message.hasOwnProperty("unitPrice"))
+                object.unitPrice = options.json && !isFinite(message.unitPrice) ? String(message.unitPrice) : message.unitPrice;
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                object.quantity = message.quantity;
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                object.amount = options.json && !isFinite(message.amount) ? String(message.amount) : message.amount;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            return object;
+        };
+
+        /**
+         * Converts this RepairOrderItem to JSON.
+         * @function toJSON
+         * @memberof pbCsms.RepairOrderItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        RepairOrderItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for RepairOrderItem
+         * @function getTypeUrl
+         * @memberof pbCsms.RepairOrderItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        RepairOrderItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.RepairOrderItem";
+        };
+
+        return RepairOrderItem;
     })();
 
     pbCsms.RepairRecord = (function() {
@@ -4635,7 +5191,7 @@ $root.pbCsms = (function() {
          * @typedef FindCustomerByIdCallback
          * @type {function}
          * @param {Error|null} error Error, if any
-         * @param {pbCsms.FindCustomerReply} [response] FindCustomerReply
+         * @param {pbCsms.FindCustomerByIdReply} [response] FindCustomerByIdReply
          */
 
         /**
@@ -4644,12 +5200,12 @@ $root.pbCsms = (function() {
          * @memberof pbCsms.CsmsService
          * @instance
          * @param {pbcommon.IIdArgs} request IdArgs message or plain object
-         * @param {pbCsms.CsmsService.FindCustomerByIdCallback} callback Node-style callback called with the error, if any, and FindCustomerReply
+         * @param {pbCsms.CsmsService.FindCustomerByIdCallback} callback Node-style callback called with the error, if any, and FindCustomerByIdReply
          * @returns {undefined}
          * @variation 1
          */
         Object.defineProperty(CsmsService.prototype.findCustomerById = function findCustomerById(request, callback) {
-            return this.rpcCall(findCustomerById, $root.pbcommon.IdArgs, $root.pbCsms.FindCustomerReply, request, callback);
+            return this.rpcCall(findCustomerById, $root.pbcommon.IdArgs, $root.pbCsms.FindCustomerByIdReply, request, callback);
         }, "name", { value: "FindCustomerById" });
 
         /**
@@ -4658,7 +5214,7 @@ $root.pbCsms = (function() {
          * @memberof pbCsms.CsmsService
          * @instance
          * @param {pbcommon.IIdArgs} request IdArgs message or plain object
-         * @returns {Promise<pbCsms.FindCustomerReply>} Promise
+         * @returns {Promise<pbCsms.FindCustomerByIdReply>} Promise
          * @variation 2
          */
 
@@ -4800,7 +5356,7 @@ $root.pbCsms = (function() {
          * @typedef FindRepairOrderByIdCallback
          * @type {function}
          * @param {Error|null} error Error, if any
-         * @param {pbCsms.FindRepairOrderReply} [response] FindRepairOrderReply
+         * @param {pbCsms.FindRepairOrderByIdReply} [response] FindRepairOrderByIdReply
          */
 
         /**
@@ -4809,12 +5365,12 @@ $root.pbCsms = (function() {
          * @memberof pbCsms.CsmsService
          * @instance
          * @param {pbcommon.IIdArgs} request IdArgs message or plain object
-         * @param {pbCsms.CsmsService.FindRepairOrderByIdCallback} callback Node-style callback called with the error, if any, and FindRepairOrderReply
+         * @param {pbCsms.CsmsService.FindRepairOrderByIdCallback} callback Node-style callback called with the error, if any, and FindRepairOrderByIdReply
          * @returns {undefined}
          * @variation 1
          */
         Object.defineProperty(CsmsService.prototype.findRepairOrderById = function findRepairOrderById(request, callback) {
-            return this.rpcCall(findRepairOrderById, $root.pbcommon.IdArgs, $root.pbCsms.FindRepairOrderReply, request, callback);
+            return this.rpcCall(findRepairOrderById, $root.pbcommon.IdArgs, $root.pbCsms.FindRepairOrderByIdReply, request, callback);
         }, "name", { value: "FindRepairOrderById" });
 
         /**
@@ -4823,7 +5379,7 @@ $root.pbCsms = (function() {
          * @memberof pbCsms.CsmsService
          * @instance
          * @param {pbcommon.IIdArgs} request IdArgs message or plain object
-         * @returns {Promise<pbCsms.FindRepairOrderReply>} Promise
+         * @returns {Promise<pbCsms.FindRepairOrderByIdReply>} Promise
          * @variation 2
          */
 
@@ -4857,6 +5413,105 @@ $root.pbCsms = (function() {
          * @instance
          * @param {pbCsms.IFindRepairOrderArgs} request FindRepairOrderArgs message or plain object
          * @returns {Promise<pbCsms.FindRepairOrderReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbCsms.CsmsService#findRepairOrderItems}.
+         * @memberof pbCsms.CsmsService
+         * @typedef FindRepairOrderItemsCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbCsms.FindRepairOrderItemReply} [response] FindRepairOrderItemReply
+         */
+
+        /**
+         * Calls FindRepairOrderItems.
+         * @function findRepairOrderItems
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @param {pbCsms.CsmsService.FindRepairOrderItemsCallback} callback Node-style callback called with the error, if any, and FindRepairOrderItemReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(CsmsService.prototype.findRepairOrderItems = function findRepairOrderItems(request, callback) {
+            return this.rpcCall(findRepairOrderItems, $root.pbcommon.IdArgs, $root.pbCsms.FindRepairOrderItemReply, request, callback);
+        }, "name", { value: "FindRepairOrderItems" });
+
+        /**
+         * Calls FindRepairOrderItems.
+         * @function findRepairOrderItems
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbcommon.IIdArgs} request IdArgs message or plain object
+         * @returns {Promise<pbCsms.FindRepairOrderItemReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbCsms.CsmsService#updateRepairOrderItems}.
+         * @memberof pbCsms.CsmsService
+         * @typedef UpdateRepairOrderItemsCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateRepairOrderItems.
+         * @function updateRepairOrderItems
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs} request UpdateRepairOrderItemsArgs message or plain object
+         * @param {pbCsms.CsmsService.UpdateRepairOrderItemsCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(CsmsService.prototype.updateRepairOrderItems = function updateRepairOrderItems(request, callback) {
+            return this.rpcCall(updateRepairOrderItems, $root.pbCsms.UpdateRepairOrderItemsArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateRepairOrderItems" });
+
+        /**
+         * Calls UpdateRepairOrderItems.
+         * @function updateRepairOrderItems
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs} request UpdateRepairOrderItemsArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbCsms.CsmsService#updateRepairOrderCustomer}.
+         * @memberof pbCsms.CsmsService
+         * @typedef UpdateRepairOrderCustomerCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls UpdateRepairOrderCustomer.
+         * @function updateRepairOrderCustomer
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs} request UpdateRepairOrderCustomerArgs message or plain object
+         * @param {pbCsms.CsmsService.UpdateRepairOrderCustomerCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(CsmsService.prototype.updateRepairOrderCustomer = function updateRepairOrderCustomer(request, callback) {
+            return this.rpcCall(updateRepairOrderCustomer, $root.pbCsms.UpdateRepairOrderCustomerArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "UpdateRepairOrderCustomer" });
+
+        /**
+         * Calls UpdateRepairOrderCustomer.
+         * @function updateRepairOrderCustomer
+         * @memberof pbCsms.CsmsService
+         * @instance
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs} request UpdateRepairOrderCustomerArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
          * @variation 2
          */
 
@@ -6993,6 +7648,462 @@ $root.pbCsms = (function() {
         return FindCustomerReply;
     })();
 
+    pbCsms.FindCustomerByIdReply = (function() {
+
+        /**
+         * Properties of a FindCustomerByIdReply.
+         * @memberof pbCsms
+         * @interface IFindCustomerByIdReply
+         * @property {pbcommon.EnumCode|null} [code] FindCustomerByIdReply code
+         * @property {string|null} [msg] FindCustomerByIdReply msg
+         * @property {pbCsms.ICustomer|null} [data] FindCustomerByIdReply data
+         */
+
+        /**
+         * Constructs a new FindCustomerByIdReply.
+         * @memberof pbCsms
+         * @classdesc Represents a FindCustomerByIdReply.
+         * @implements IFindCustomerByIdReply
+         * @constructor
+         * @param {pbCsms.IFindCustomerByIdReply=} [properties] Properties to set
+         */
+        function FindCustomerByIdReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindCustomerByIdReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @instance
+         */
+        FindCustomerByIdReply.prototype.code = 0;
+
+        /**
+         * FindCustomerByIdReply msg.
+         * @member {string} msg
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @instance
+         */
+        FindCustomerByIdReply.prototype.msg = "";
+
+        /**
+         * FindCustomerByIdReply data.
+         * @member {pbCsms.ICustomer|null|undefined} data
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @instance
+         */
+        FindCustomerByIdReply.prototype.data = null;
+
+        /**
+         * Creates a new FindCustomerByIdReply instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {pbCsms.IFindCustomerByIdReply=} [properties] Properties to set
+         * @returns {pbCsms.FindCustomerByIdReply} FindCustomerByIdReply instance
+         */
+        FindCustomerByIdReply.create = function create(properties) {
+            return new FindCustomerByIdReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindCustomerByIdReply message. Does not implicitly {@link pbCsms.FindCustomerByIdReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {pbCsms.IFindCustomerByIdReply} message FindCustomerByIdReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindCustomerByIdReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbCsms.Customer.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindCustomerByIdReply message, length delimited. Does not implicitly {@link pbCsms.FindCustomerByIdReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {pbCsms.IFindCustomerByIdReply} message FindCustomerByIdReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindCustomerByIdReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindCustomerByIdReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.FindCustomerByIdReply} FindCustomerByIdReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindCustomerByIdReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.FindCustomerByIdReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbCsms.Customer.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindCustomerByIdReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.FindCustomerByIdReply} FindCustomerByIdReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindCustomerByIdReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindCustomerByIdReply message.
+         * @function verify
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindCustomerByIdReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbCsms.Customer.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindCustomerByIdReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.FindCustomerByIdReply} FindCustomerByIdReply
+         */
+        FindCustomerByIdReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.FindCustomerByIdReply)
+                return object;
+            var message = new $root.pbCsms.FindCustomerByIdReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbCsms.FindCustomerByIdReply.data: object expected");
+                message.data = $root.pbCsms.Customer.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindCustomerByIdReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {pbCsms.FindCustomerByIdReply} message FindCustomerByIdReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindCustomerByIdReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbCsms.Customer.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindCustomerByIdReply to JSON.
+         * @function toJSON
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindCustomerByIdReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindCustomerByIdReply
+         * @function getTypeUrl
+         * @memberof pbCsms.FindCustomerByIdReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindCustomerByIdReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.FindCustomerByIdReply";
+        };
+
+        return FindCustomerByIdReply;
+    })();
+
     pbCsms.CreateRepairOrderArgs = (function() {
 
         /**
@@ -7010,6 +8121,8 @@ $root.pbCsms = (function() {
          * @property {number|Long|null} [customerId] CreateRepairOrderArgs customerId
          * @property {string|null} [customerName] CreateRepairOrderArgs customerName
          * @property {string|null} [customerPhone] CreateRepairOrderArgs customerPhone
+         * @property {Array.<pbCsms.IRepairOrderItem>|null} [items] CreateRepairOrderArgs items
+         * @property {string|null} [operator] CreateRepairOrderArgs operator
          */
 
         /**
@@ -7021,6 +8134,7 @@ $root.pbCsms = (function() {
          * @param {pbCsms.ICreateRepairOrderArgs=} [properties] Properties to set
          */
         function CreateRepairOrderArgs(properties) {
+            this.items = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -7116,6 +8230,22 @@ $root.pbCsms = (function() {
         CreateRepairOrderArgs.prototype.customerPhone = "";
 
         /**
+         * CreateRepairOrderArgs items.
+         * @member {Array.<pbCsms.IRepairOrderItem>} items
+         * @memberof pbCsms.CreateRepairOrderArgs
+         * @instance
+         */
+        CreateRepairOrderArgs.prototype.items = $util.emptyArray;
+
+        /**
+         * CreateRepairOrderArgs operator.
+         * @member {string} operator
+         * @memberof pbCsms.CreateRepairOrderArgs
+         * @instance
+         */
+        CreateRepairOrderArgs.prototype.operator = "";
+
+        /**
          * Creates a new CreateRepairOrderArgs instance using the specified properties.
          * @function create
          * @memberof pbCsms.CreateRepairOrderArgs
@@ -7161,6 +8291,11 @@ $root.pbCsms = (function() {
                 writer.uint32(/* id 10, wireType 2 =*/82).string(message.customerName);
             if (message.customerPhone != null && Object.hasOwnProperty.call(message, "customerPhone"))
                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.customerPhone);
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbCsms.RepairOrderItem.encode(message.items[i], writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
+            if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
+                writer.uint32(/* id 21, wireType 2 =*/170).string(message.operator);
             return writer;
         };
 
@@ -7241,6 +8376,16 @@ $root.pbCsms = (function() {
                         message.customerPhone = reader.string();
                         break;
                     }
+                case 20: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbCsms.RepairOrderItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 21: {
+                        message.operator = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -7309,6 +8454,18 @@ $root.pbCsms = (function() {
             if (message.customerPhone != null && message.hasOwnProperty("customerPhone"))
                 if (!$util.isString(message.customerPhone))
                     return "customerPhone: string expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbCsms.RepairOrderItem.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                if (!$util.isString(message.operator))
+                    return "operator: string expected";
             return null;
         };
 
@@ -7353,6 +8510,18 @@ $root.pbCsms = (function() {
                 message.customerName = String(object.customerName);
             if (object.customerPhone != null)
                 message.customerPhone = String(object.customerPhone);
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbCsms.CreateRepairOrderArgs.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbCsms.CreateRepairOrderArgs.items: object expected");
+                    message.items[i] = $root.pbCsms.RepairOrderItem.fromObject(object.items[i]);
+                }
+            }
+            if (object.operator != null)
+                message.operator = String(object.operator);
             return message;
         };
 
@@ -7369,6 +8538,8 @@ $root.pbCsms = (function() {
             if (!options)
                 options = {};
             var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
             if (options.defaults) {
                 object.deviceName = "";
                 object.deviceCode = "";
@@ -7385,6 +8556,7 @@ $root.pbCsms = (function() {
                     object.customerId = options.longs === String ? "0" : 0;
                 object.customerName = "";
                 object.customerPhone = "";
+                object.operator = "";
             }
             if (message.deviceName != null && message.hasOwnProperty("deviceName"))
                 object.deviceName = message.deviceName;
@@ -7411,6 +8583,13 @@ $root.pbCsms = (function() {
                 object.customerName = message.customerName;
             if (message.customerPhone != null && message.hasOwnProperty("customerPhone"))
                 object.customerPhone = message.customerPhone;
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbCsms.RepairOrderItem.toObject(message.items[j], options);
+            }
+            if (message.operator != null && message.hasOwnProperty("operator"))
+                object.operator = message.operator;
             return object;
         };
 
@@ -8295,6 +9474,1502 @@ $root.pbCsms = (function() {
         };
 
         return FindRepairOrderReply;
+    })();
+
+    pbCsms.FindRepairOrderByIdReply = (function() {
+
+        /**
+         * Properties of a FindRepairOrderByIdReply.
+         * @memberof pbCsms
+         * @interface IFindRepairOrderByIdReply
+         * @property {pbcommon.EnumCode|null} [code] FindRepairOrderByIdReply code
+         * @property {string|null} [msg] FindRepairOrderByIdReply msg
+         * @property {pbCsms.IRepairOrder|null} [data] FindRepairOrderByIdReply data
+         */
+
+        /**
+         * Constructs a new FindRepairOrderByIdReply.
+         * @memberof pbCsms
+         * @classdesc Represents a FindRepairOrderByIdReply.
+         * @implements IFindRepairOrderByIdReply
+         * @constructor
+         * @param {pbCsms.IFindRepairOrderByIdReply=} [properties] Properties to set
+         */
+        function FindRepairOrderByIdReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindRepairOrderByIdReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @instance
+         */
+        FindRepairOrderByIdReply.prototype.code = 0;
+
+        /**
+         * FindRepairOrderByIdReply msg.
+         * @member {string} msg
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @instance
+         */
+        FindRepairOrderByIdReply.prototype.msg = "";
+
+        /**
+         * FindRepairOrderByIdReply data.
+         * @member {pbCsms.IRepairOrder|null|undefined} data
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @instance
+         */
+        FindRepairOrderByIdReply.prototype.data = null;
+
+        /**
+         * Creates a new FindRepairOrderByIdReply instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderByIdReply=} [properties] Properties to set
+         * @returns {pbCsms.FindRepairOrderByIdReply} FindRepairOrderByIdReply instance
+         */
+        FindRepairOrderByIdReply.create = function create(properties) {
+            return new FindRepairOrderByIdReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindRepairOrderByIdReply message. Does not implicitly {@link pbCsms.FindRepairOrderByIdReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderByIdReply} message FindRepairOrderByIdReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindRepairOrderByIdReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbCsms.RepairOrder.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindRepairOrderByIdReply message, length delimited. Does not implicitly {@link pbCsms.FindRepairOrderByIdReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderByIdReply} message FindRepairOrderByIdReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindRepairOrderByIdReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindRepairOrderByIdReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.FindRepairOrderByIdReply} FindRepairOrderByIdReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindRepairOrderByIdReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.FindRepairOrderByIdReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbCsms.RepairOrder.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindRepairOrderByIdReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.FindRepairOrderByIdReply} FindRepairOrderByIdReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindRepairOrderByIdReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindRepairOrderByIdReply message.
+         * @function verify
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindRepairOrderByIdReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbCsms.RepairOrder.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindRepairOrderByIdReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.FindRepairOrderByIdReply} FindRepairOrderByIdReply
+         */
+        FindRepairOrderByIdReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.FindRepairOrderByIdReply)
+                return object;
+            var message = new $root.pbCsms.FindRepairOrderByIdReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbCsms.FindRepairOrderByIdReply.data: object expected");
+                message.data = $root.pbCsms.RepairOrder.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindRepairOrderByIdReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {pbCsms.FindRepairOrderByIdReply} message FindRepairOrderByIdReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindRepairOrderByIdReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbCsms.RepairOrder.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindRepairOrderByIdReply to JSON.
+         * @function toJSON
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindRepairOrderByIdReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindRepairOrderByIdReply
+         * @function getTypeUrl
+         * @memberof pbCsms.FindRepairOrderByIdReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindRepairOrderByIdReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.FindRepairOrderByIdReply";
+        };
+
+        return FindRepairOrderByIdReply;
+    })();
+
+    pbCsms.FindRepairOrderItemReply = (function() {
+
+        /**
+         * Properties of a FindRepairOrderItemReply.
+         * @memberof pbCsms
+         * @interface IFindRepairOrderItemReply
+         * @property {pbcommon.EnumCode|null} [code] FindRepairOrderItemReply code
+         * @property {string|null} [msg] FindRepairOrderItemReply msg
+         * @property {Array.<pbCsms.IRepairOrderItem>|null} [data] FindRepairOrderItemReply data
+         */
+
+        /**
+         * Constructs a new FindRepairOrderItemReply.
+         * @memberof pbCsms
+         * @classdesc Represents a FindRepairOrderItemReply.
+         * @implements IFindRepairOrderItemReply
+         * @constructor
+         * @param {pbCsms.IFindRepairOrderItemReply=} [properties] Properties to set
+         */
+        function FindRepairOrderItemReply(properties) {
+            this.data = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindRepairOrderItemReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @instance
+         */
+        FindRepairOrderItemReply.prototype.code = 0;
+
+        /**
+         * FindRepairOrderItemReply msg.
+         * @member {string} msg
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @instance
+         */
+        FindRepairOrderItemReply.prototype.msg = "";
+
+        /**
+         * FindRepairOrderItemReply data.
+         * @member {Array.<pbCsms.IRepairOrderItem>} data
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @instance
+         */
+        FindRepairOrderItemReply.prototype.data = $util.emptyArray;
+
+        /**
+         * Creates a new FindRepairOrderItemReply instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderItemReply=} [properties] Properties to set
+         * @returns {pbCsms.FindRepairOrderItemReply} FindRepairOrderItemReply instance
+         */
+        FindRepairOrderItemReply.create = function create(properties) {
+            return new FindRepairOrderItemReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindRepairOrderItemReply message. Does not implicitly {@link pbCsms.FindRepairOrderItemReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderItemReply} message FindRepairOrderItemReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindRepairOrderItemReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && message.data.length)
+                for (var i = 0; i < message.data.length; ++i)
+                    $root.pbCsms.RepairOrderItem.encode(message.data[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindRepairOrderItemReply message, length delimited. Does not implicitly {@link pbCsms.FindRepairOrderItemReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {pbCsms.IFindRepairOrderItemReply} message FindRepairOrderItemReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindRepairOrderItemReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindRepairOrderItemReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.FindRepairOrderItemReply} FindRepairOrderItemReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindRepairOrderItemReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.FindRepairOrderItemReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.data && message.data.length))
+                            message.data = [];
+                        message.data.push($root.pbCsms.RepairOrderItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindRepairOrderItemReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.FindRepairOrderItemReply} FindRepairOrderItemReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindRepairOrderItemReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindRepairOrderItemReply message.
+         * @function verify
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindRepairOrderItemReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                if (!Array.isArray(message.data))
+                    return "data: array expected";
+                for (var i = 0; i < message.data.length; ++i) {
+                    var error = $root.pbCsms.RepairOrderItem.verify(message.data[i]);
+                    if (error)
+                        return "data." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindRepairOrderItemReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.FindRepairOrderItemReply} FindRepairOrderItemReply
+         */
+        FindRepairOrderItemReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.FindRepairOrderItemReply)
+                return object;
+            var message = new $root.pbCsms.FindRepairOrderItemReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data) {
+                if (!Array.isArray(object.data))
+                    throw TypeError(".pbCsms.FindRepairOrderItemReply.data: array expected");
+                message.data = [];
+                for (var i = 0; i < object.data.length; ++i) {
+                    if (typeof object.data[i] !== "object")
+                        throw TypeError(".pbCsms.FindRepairOrderItemReply.data: object expected");
+                    message.data[i] = $root.pbCsms.RepairOrderItem.fromObject(object.data[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindRepairOrderItemReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {pbCsms.FindRepairOrderItemReply} message FindRepairOrderItemReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindRepairOrderItemReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.data = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data && message.data.length) {
+                object.data = [];
+                for (var j = 0; j < message.data.length; ++j)
+                    object.data[j] = $root.pbCsms.RepairOrderItem.toObject(message.data[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this FindRepairOrderItemReply to JSON.
+         * @function toJSON
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindRepairOrderItemReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindRepairOrderItemReply
+         * @function getTypeUrl
+         * @memberof pbCsms.FindRepairOrderItemReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindRepairOrderItemReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.FindRepairOrderItemReply";
+        };
+
+        return FindRepairOrderItemReply;
+    })();
+
+    pbCsms.UpdateRepairOrderItemsArgs = (function() {
+
+        /**
+         * Properties of an UpdateRepairOrderItemsArgs.
+         * @memberof pbCsms
+         * @interface IUpdateRepairOrderItemsArgs
+         * @property {number|Long|null} [repairOrderId] UpdateRepairOrderItemsArgs repairOrderId
+         * @property {Array.<pbCsms.IRepairOrderItem>|null} [items] UpdateRepairOrderItemsArgs items
+         */
+
+        /**
+         * Constructs a new UpdateRepairOrderItemsArgs.
+         * @memberof pbCsms
+         * @classdesc Represents an UpdateRepairOrderItemsArgs.
+         * @implements IUpdateRepairOrderItemsArgs
+         * @constructor
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs=} [properties] Properties to set
+         */
+        function UpdateRepairOrderItemsArgs(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpdateRepairOrderItemsArgs repairOrderId.
+         * @member {number|Long} repairOrderId
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @instance
+         */
+        UpdateRepairOrderItemsArgs.prototype.repairOrderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * UpdateRepairOrderItemsArgs items.
+         * @member {Array.<pbCsms.IRepairOrderItem>} items
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @instance
+         */
+        UpdateRepairOrderItemsArgs.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new UpdateRepairOrderItemsArgs instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs=} [properties] Properties to set
+         * @returns {pbCsms.UpdateRepairOrderItemsArgs} UpdateRepairOrderItemsArgs instance
+         */
+        UpdateRepairOrderItemsArgs.create = function create(properties) {
+            return new UpdateRepairOrderItemsArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpdateRepairOrderItemsArgs message. Does not implicitly {@link pbCsms.UpdateRepairOrderItemsArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs} message UpdateRepairOrderItemsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateRepairOrderItemsArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.repairOrderId != null && Object.hasOwnProperty.call(message, "repairOrderId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.repairOrderId);
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbCsms.RepairOrderItem.encode(message.items[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpdateRepairOrderItemsArgs message, length delimited. Does not implicitly {@link pbCsms.UpdateRepairOrderItemsArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderItemsArgs} message UpdateRepairOrderItemsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateRepairOrderItemsArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpdateRepairOrderItemsArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.UpdateRepairOrderItemsArgs} UpdateRepairOrderItemsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateRepairOrderItemsArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.UpdateRepairOrderItemsArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.repairOrderId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbCsms.RepairOrderItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpdateRepairOrderItemsArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.UpdateRepairOrderItemsArgs} UpdateRepairOrderItemsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateRepairOrderItemsArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpdateRepairOrderItemsArgs message.
+         * @function verify
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpdateRepairOrderItemsArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (!$util.isInteger(message.repairOrderId) && !(message.repairOrderId && $util.isInteger(message.repairOrderId.low) && $util.isInteger(message.repairOrderId.high)))
+                    return "repairOrderId: integer|Long expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbCsms.RepairOrderItem.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpdateRepairOrderItemsArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.UpdateRepairOrderItemsArgs} UpdateRepairOrderItemsArgs
+         */
+        UpdateRepairOrderItemsArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.UpdateRepairOrderItemsArgs)
+                return object;
+            var message = new $root.pbCsms.UpdateRepairOrderItemsArgs();
+            if (object.repairOrderId != null)
+                if ($util.Long)
+                    (message.repairOrderId = $util.Long.fromValue(object.repairOrderId)).unsigned = false;
+                else if (typeof object.repairOrderId === "string")
+                    message.repairOrderId = parseInt(object.repairOrderId, 10);
+                else if (typeof object.repairOrderId === "number")
+                    message.repairOrderId = object.repairOrderId;
+                else if (typeof object.repairOrderId === "object")
+                    message.repairOrderId = new $util.LongBits(object.repairOrderId.low >>> 0, object.repairOrderId.high >>> 0).toNumber();
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbCsms.UpdateRepairOrderItemsArgs.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbCsms.UpdateRepairOrderItemsArgs.items: object expected");
+                    message.items[i] = $root.pbCsms.RepairOrderItem.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpdateRepairOrderItemsArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {pbCsms.UpdateRepairOrderItemsArgs} message UpdateRepairOrderItemsArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpdateRepairOrderItemsArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.repairOrderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.repairOrderId = options.longs === String ? "0" : 0;
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (typeof message.repairOrderId === "number")
+                    object.repairOrderId = options.longs === String ? String(message.repairOrderId) : message.repairOrderId;
+                else
+                    object.repairOrderId = options.longs === String ? $util.Long.prototype.toString.call(message.repairOrderId) : options.longs === Number ? new $util.LongBits(message.repairOrderId.low >>> 0, message.repairOrderId.high >>> 0).toNumber() : message.repairOrderId;
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbCsms.RepairOrderItem.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this UpdateRepairOrderItemsArgs to JSON.
+         * @function toJSON
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpdateRepairOrderItemsArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpdateRepairOrderItemsArgs
+         * @function getTypeUrl
+         * @memberof pbCsms.UpdateRepairOrderItemsArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpdateRepairOrderItemsArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.UpdateRepairOrderItemsArgs";
+        };
+
+        return UpdateRepairOrderItemsArgs;
+    })();
+
+    pbCsms.UpdateRepairOrderCustomerArgs = (function() {
+
+        /**
+         * Properties of an UpdateRepairOrderCustomerArgs.
+         * @memberof pbCsms
+         * @interface IUpdateRepairOrderCustomerArgs
+         * @property {number|Long|null} [repairOrderId] UpdateRepairOrderCustomerArgs repairOrderId
+         * @property {number|Long|null} [customerId] UpdateRepairOrderCustomerArgs customerId
+         * @property {string|null} [customerName] UpdateRepairOrderCustomerArgs customerName
+         * @property {string|null} [customerPhone] UpdateRepairOrderCustomerArgs customerPhone
+         */
+
+        /**
+         * Constructs a new UpdateRepairOrderCustomerArgs.
+         * @memberof pbCsms
+         * @classdesc Represents an UpdateRepairOrderCustomerArgs.
+         * @implements IUpdateRepairOrderCustomerArgs
+         * @constructor
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs=} [properties] Properties to set
+         */
+        function UpdateRepairOrderCustomerArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpdateRepairOrderCustomerArgs repairOrderId.
+         * @member {number|Long} repairOrderId
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @instance
+         */
+        UpdateRepairOrderCustomerArgs.prototype.repairOrderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * UpdateRepairOrderCustomerArgs customerId.
+         * @member {number|Long} customerId
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @instance
+         */
+        UpdateRepairOrderCustomerArgs.prototype.customerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * UpdateRepairOrderCustomerArgs customerName.
+         * @member {string} customerName
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @instance
+         */
+        UpdateRepairOrderCustomerArgs.prototype.customerName = "";
+
+        /**
+         * UpdateRepairOrderCustomerArgs customerPhone.
+         * @member {string} customerPhone
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @instance
+         */
+        UpdateRepairOrderCustomerArgs.prototype.customerPhone = "";
+
+        /**
+         * Creates a new UpdateRepairOrderCustomerArgs instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs=} [properties] Properties to set
+         * @returns {pbCsms.UpdateRepairOrderCustomerArgs} UpdateRepairOrderCustomerArgs instance
+         */
+        UpdateRepairOrderCustomerArgs.create = function create(properties) {
+            return new UpdateRepairOrderCustomerArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpdateRepairOrderCustomerArgs message. Does not implicitly {@link pbCsms.UpdateRepairOrderCustomerArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs} message UpdateRepairOrderCustomerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateRepairOrderCustomerArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.repairOrderId != null && Object.hasOwnProperty.call(message, "repairOrderId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.repairOrderId);
+            if (message.customerId != null && Object.hasOwnProperty.call(message, "customerId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.customerId);
+            if (message.customerName != null && Object.hasOwnProperty.call(message, "customerName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.customerName);
+            if (message.customerPhone != null && Object.hasOwnProperty.call(message, "customerPhone"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.customerPhone);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpdateRepairOrderCustomerArgs message, length delimited. Does not implicitly {@link pbCsms.UpdateRepairOrderCustomerArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {pbCsms.IUpdateRepairOrderCustomerArgs} message UpdateRepairOrderCustomerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpdateRepairOrderCustomerArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpdateRepairOrderCustomerArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.UpdateRepairOrderCustomerArgs} UpdateRepairOrderCustomerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateRepairOrderCustomerArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.UpdateRepairOrderCustomerArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.repairOrderId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.customerId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.customerName = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.customerPhone = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpdateRepairOrderCustomerArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.UpdateRepairOrderCustomerArgs} UpdateRepairOrderCustomerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpdateRepairOrderCustomerArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpdateRepairOrderCustomerArgs message.
+         * @function verify
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpdateRepairOrderCustomerArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (!$util.isInteger(message.repairOrderId) && !(message.repairOrderId && $util.isInteger(message.repairOrderId.low) && $util.isInteger(message.repairOrderId.high)))
+                    return "repairOrderId: integer|Long expected";
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (!$util.isInteger(message.customerId) && !(message.customerId && $util.isInteger(message.customerId.low) && $util.isInteger(message.customerId.high)))
+                    return "customerId: integer|Long expected";
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                if (!$util.isString(message.customerName))
+                    return "customerName: string expected";
+            if (message.customerPhone != null && message.hasOwnProperty("customerPhone"))
+                if (!$util.isString(message.customerPhone))
+                    return "customerPhone: string expected";
+            return null;
+        };
+
+        /**
+         * Creates an UpdateRepairOrderCustomerArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.UpdateRepairOrderCustomerArgs} UpdateRepairOrderCustomerArgs
+         */
+        UpdateRepairOrderCustomerArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.UpdateRepairOrderCustomerArgs)
+                return object;
+            var message = new $root.pbCsms.UpdateRepairOrderCustomerArgs();
+            if (object.repairOrderId != null)
+                if ($util.Long)
+                    (message.repairOrderId = $util.Long.fromValue(object.repairOrderId)).unsigned = false;
+                else if (typeof object.repairOrderId === "string")
+                    message.repairOrderId = parseInt(object.repairOrderId, 10);
+                else if (typeof object.repairOrderId === "number")
+                    message.repairOrderId = object.repairOrderId;
+                else if (typeof object.repairOrderId === "object")
+                    message.repairOrderId = new $util.LongBits(object.repairOrderId.low >>> 0, object.repairOrderId.high >>> 0).toNumber();
+            if (object.customerId != null)
+                if ($util.Long)
+                    (message.customerId = $util.Long.fromValue(object.customerId)).unsigned = false;
+                else if (typeof object.customerId === "string")
+                    message.customerId = parseInt(object.customerId, 10);
+                else if (typeof object.customerId === "number")
+                    message.customerId = object.customerId;
+                else if (typeof object.customerId === "object")
+                    message.customerId = new $util.LongBits(object.customerId.low >>> 0, object.customerId.high >>> 0).toNumber();
+            if (object.customerName != null)
+                message.customerName = String(object.customerName);
+            if (object.customerPhone != null)
+                message.customerPhone = String(object.customerPhone);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpdateRepairOrderCustomerArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {pbCsms.UpdateRepairOrderCustomerArgs} message UpdateRepairOrderCustomerArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpdateRepairOrderCustomerArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.repairOrderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.repairOrderId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.customerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.customerId = options.longs === String ? "0" : 0;
+                object.customerName = "";
+                object.customerPhone = "";
+            }
+            if (message.repairOrderId != null && message.hasOwnProperty("repairOrderId"))
+                if (typeof message.repairOrderId === "number")
+                    object.repairOrderId = options.longs === String ? String(message.repairOrderId) : message.repairOrderId;
+                else
+                    object.repairOrderId = options.longs === String ? $util.Long.prototype.toString.call(message.repairOrderId) : options.longs === Number ? new $util.LongBits(message.repairOrderId.low >>> 0, message.repairOrderId.high >>> 0).toNumber() : message.repairOrderId;
+            if (message.customerId != null && message.hasOwnProperty("customerId"))
+                if (typeof message.customerId === "number")
+                    object.customerId = options.longs === String ? String(message.customerId) : message.customerId;
+                else
+                    object.customerId = options.longs === String ? $util.Long.prototype.toString.call(message.customerId) : options.longs === Number ? new $util.LongBits(message.customerId.low >>> 0, message.customerId.high >>> 0).toNumber() : message.customerId;
+            if (message.customerName != null && message.hasOwnProperty("customerName"))
+                object.customerName = message.customerName;
+            if (message.customerPhone != null && message.hasOwnProperty("customerPhone"))
+                object.customerPhone = message.customerPhone;
+            return object;
+        };
+
+        /**
+         * Converts this UpdateRepairOrderCustomerArgs to JSON.
+         * @function toJSON
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpdateRepairOrderCustomerArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpdateRepairOrderCustomerArgs
+         * @function getTypeUrl
+         * @memberof pbCsms.UpdateRepairOrderCustomerArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpdateRepairOrderCustomerArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.UpdateRepairOrderCustomerArgs";
+        };
+
+        return UpdateRepairOrderCustomerArgs;
     })();
 
     pbCsms.AcceptRepairOrderArgs = (function() {
@@ -10963,6 +13638,7 @@ $root.pbCsms = (function() {
          * @property {number|Long|null} [id] QuoteRepairOrderArgs id
          * @property {number|null} [quoteAmount] QuoteRepairOrderArgs quoteAmount
          * @property {string|null} [remark] QuoteRepairOrderArgs remark
+         * @property {Array.<pbCsms.IQuoteOutboundItem>|null} [outboundItems] QuoteRepairOrderArgs outboundItems
          */
 
         /**
@@ -10974,6 +13650,7 @@ $root.pbCsms = (function() {
          * @param {pbCsms.IQuoteRepairOrderArgs=} [properties] Properties to set
          */
         function QuoteRepairOrderArgs(properties) {
+            this.outboundItems = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -11005,6 +13682,14 @@ $root.pbCsms = (function() {
         QuoteRepairOrderArgs.prototype.remark = "";
 
         /**
+         * QuoteRepairOrderArgs outboundItems.
+         * @member {Array.<pbCsms.IQuoteOutboundItem>} outboundItems
+         * @memberof pbCsms.QuoteRepairOrderArgs
+         * @instance
+         */
+        QuoteRepairOrderArgs.prototype.outboundItems = $util.emptyArray;
+
+        /**
          * Creates a new QuoteRepairOrderArgs instance using the specified properties.
          * @function create
          * @memberof pbCsms.QuoteRepairOrderArgs
@@ -11034,6 +13719,9 @@ $root.pbCsms = (function() {
                 writer.uint32(/* id 2, wireType 1 =*/17).double(message.quoteAmount);
             if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.remark);
+            if (message.outboundItems != null && message.outboundItems.length)
+                for (var i = 0; i < message.outboundItems.length; ++i)
+                    $root.pbCsms.QuoteOutboundItem.encode(message.outboundItems[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
             return writer;
         };
 
@@ -11082,6 +13770,12 @@ $root.pbCsms = (function() {
                         message.remark = reader.string();
                         break;
                     }
+                case 4: {
+                        if (!(message.outboundItems && message.outboundItems.length))
+                            message.outboundItems = [];
+                        message.outboundItems.push($root.pbCsms.QuoteOutboundItem.decode(reader, reader.uint32()));
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -11126,6 +13820,15 @@ $root.pbCsms = (function() {
             if (message.remark != null && message.hasOwnProperty("remark"))
                 if (!$util.isString(message.remark))
                     return "remark: string expected";
+            if (message.outboundItems != null && message.hasOwnProperty("outboundItems")) {
+                if (!Array.isArray(message.outboundItems))
+                    return "outboundItems: array expected";
+                for (var i = 0; i < message.outboundItems.length; ++i) {
+                    var error = $root.pbCsms.QuoteOutboundItem.verify(message.outboundItems[i]);
+                    if (error)
+                        return "outboundItems." + error;
+                }
+            }
             return null;
         };
 
@@ -11154,6 +13857,16 @@ $root.pbCsms = (function() {
                 message.quoteAmount = Number(object.quoteAmount);
             if (object.remark != null)
                 message.remark = String(object.remark);
+            if (object.outboundItems) {
+                if (!Array.isArray(object.outboundItems))
+                    throw TypeError(".pbCsms.QuoteRepairOrderArgs.outboundItems: array expected");
+                message.outboundItems = [];
+                for (var i = 0; i < object.outboundItems.length; ++i) {
+                    if (typeof object.outboundItems[i] !== "object")
+                        throw TypeError(".pbCsms.QuoteRepairOrderArgs.outboundItems: object expected");
+                    message.outboundItems[i] = $root.pbCsms.QuoteOutboundItem.fromObject(object.outboundItems[i]);
+                }
+            }
             return message;
         };
 
@@ -11170,6 +13883,8 @@ $root.pbCsms = (function() {
             if (!options)
                 options = {};
             var object = {};
+            if (options.arrays || options.defaults)
+                object.outboundItems = [];
             if (options.defaults) {
                 if ($util.Long) {
                     var long = new $util.Long(0, 0, false);
@@ -11188,6 +13903,11 @@ $root.pbCsms = (function() {
                 object.quoteAmount = options.json && !isFinite(message.quoteAmount) ? String(message.quoteAmount) : message.quoteAmount;
             if (message.remark != null && message.hasOwnProperty("remark"))
                 object.remark = message.remark;
+            if (message.outboundItems && message.outboundItems.length) {
+                object.outboundItems = [];
+                for (var j = 0; j < message.outboundItems.length; ++j)
+                    object.outboundItems[j] = $root.pbCsms.QuoteOutboundItem.toObject(message.outboundItems[j], options);
+            }
             return object;
         };
 
@@ -11218,6 +13938,258 @@ $root.pbCsms = (function() {
         };
 
         return QuoteRepairOrderArgs;
+    })();
+
+    pbCsms.QuoteOutboundItem = (function() {
+
+        /**
+         * Properties of a QuoteOutboundItem.
+         * @memberof pbCsms
+         * @interface IQuoteOutboundItem
+         * @property {string|null} [skuCode] QuoteOutboundItem skuCode
+         * @property {number|null} [quantity] QuoteOutboundItem quantity
+         * @property {string|null} [locationCode] QuoteOutboundItem locationCode
+         */
+
+        /**
+         * Constructs a new QuoteOutboundItem.
+         * @memberof pbCsms
+         * @classdesc Represents a QuoteOutboundItem.
+         * @implements IQuoteOutboundItem
+         * @constructor
+         * @param {pbCsms.IQuoteOutboundItem=} [properties] Properties to set
+         */
+        function QuoteOutboundItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * QuoteOutboundItem skuCode.
+         * @member {string} skuCode
+         * @memberof pbCsms.QuoteOutboundItem
+         * @instance
+         */
+        QuoteOutboundItem.prototype.skuCode = "";
+
+        /**
+         * QuoteOutboundItem quantity.
+         * @member {number} quantity
+         * @memberof pbCsms.QuoteOutboundItem
+         * @instance
+         */
+        QuoteOutboundItem.prototype.quantity = 0;
+
+        /**
+         * QuoteOutboundItem locationCode.
+         * @member {string} locationCode
+         * @memberof pbCsms.QuoteOutboundItem
+         * @instance
+         */
+        QuoteOutboundItem.prototype.locationCode = "";
+
+        /**
+         * Creates a new QuoteOutboundItem instance using the specified properties.
+         * @function create
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {pbCsms.IQuoteOutboundItem=} [properties] Properties to set
+         * @returns {pbCsms.QuoteOutboundItem} QuoteOutboundItem instance
+         */
+        QuoteOutboundItem.create = function create(properties) {
+            return new QuoteOutboundItem(properties);
+        };
+
+        /**
+         * Encodes the specified QuoteOutboundItem message. Does not implicitly {@link pbCsms.QuoteOutboundItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {pbCsms.IQuoteOutboundItem} message QuoteOutboundItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        QuoteOutboundItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.skuCode);
+            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.quantity);
+            if (message.locationCode != null && Object.hasOwnProperty.call(message, "locationCode"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.locationCode);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified QuoteOutboundItem message, length delimited. Does not implicitly {@link pbCsms.QuoteOutboundItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {pbCsms.IQuoteOutboundItem} message QuoteOutboundItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        QuoteOutboundItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a QuoteOutboundItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbCsms.QuoteOutboundItem} QuoteOutboundItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        QuoteOutboundItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbCsms.QuoteOutboundItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.quantity = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.locationCode = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a QuoteOutboundItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbCsms.QuoteOutboundItem} QuoteOutboundItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        QuoteOutboundItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a QuoteOutboundItem message.
+         * @function verify
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        QuoteOutboundItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                if (!$util.isInteger(message.quantity))
+                    return "quantity: integer expected";
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                if (!$util.isString(message.locationCode))
+                    return "locationCode: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a QuoteOutboundItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbCsms.QuoteOutboundItem} QuoteOutboundItem
+         */
+        QuoteOutboundItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbCsms.QuoteOutboundItem)
+                return object;
+            var message = new $root.pbCsms.QuoteOutboundItem();
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.quantity != null)
+                message.quantity = object.quantity | 0;
+            if (object.locationCode != null)
+                message.locationCode = String(object.locationCode);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a QuoteOutboundItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {pbCsms.QuoteOutboundItem} message QuoteOutboundItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        QuoteOutboundItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.skuCode = "";
+                object.quantity = 0;
+                object.locationCode = "";
+            }
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                object.quantity = message.quantity;
+            if (message.locationCode != null && message.hasOwnProperty("locationCode"))
+                object.locationCode = message.locationCode;
+            return object;
+        };
+
+        /**
+         * Converts this QuoteOutboundItem to JSON.
+         * @function toJSON
+         * @memberof pbCsms.QuoteOutboundItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        QuoteOutboundItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for QuoteOutboundItem
+         * @function getTypeUrl
+         * @memberof pbCsms.QuoteOutboundItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        QuoteOutboundItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbCsms.QuoteOutboundItem";
+        };
+
+        return QuoteOutboundItem;
     })();
 
     pbCsms.ApproveRepairOrderArgs = (function() {
