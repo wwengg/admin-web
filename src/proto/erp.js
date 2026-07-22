@@ -17625,6 +17625,7 @@ $root.pbErpProduct = (function() {
          * @property {string|null} [imageUrl] ProductSku imageUrl
          * @property {number|null} [status] ProductSku status
          * @property {string|null} [productName] ProductSku productName
+         * @property {string|null} [unit] ProductSku unit
          */
 
         /**
@@ -17764,6 +17765,14 @@ $root.pbErpProduct = (function() {
         ProductSku.prototype.productName = "";
 
         /**
+         * ProductSku unit.
+         * @member {string} unit
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.unit = "";
+
+        /**
          * Creates a new ProductSku instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductSku
@@ -17818,6 +17827,8 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 14, wireType 0 =*/112).int32(message.status);
             if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
                 writer.uint32(/* id 15, wireType 2 =*/122).string(message.productName);
+            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                writer.uint32(/* id 16, wireType 2 =*/130).string(message.unit);
             return writer;
         };
 
@@ -17933,6 +17944,10 @@ $root.pbErpProduct = (function() {
                         message.productName = reader.string();
                         break;
                     }
+                case 16: {
+                        message.unit = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -18018,6 +18033,9 @@ $root.pbErpProduct = (function() {
             if (message.productName != null && message.hasOwnProperty("productName"))
                 if (!$util.isString(message.productName))
                     return "productName: string expected";
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                if (!$util.isString(message.unit))
+                    return "unit: string expected";
             return null;
         };
 
@@ -18089,6 +18107,8 @@ $root.pbErpProduct = (function() {
                 message.status = object.status | 0;
             if (object.productName != null)
                 message.productName = String(object.productName);
+            if (object.unit != null)
+                message.unit = String(object.unit);
             return message;
         };
 
@@ -18134,6 +18154,7 @@ $root.pbErpProduct = (function() {
                 object.imageUrl = "";
                 object.status = 0;
                 object.productName = "";
+                object.unit = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -18178,6 +18199,8 @@ $root.pbErpProduct = (function() {
                 object.status = message.status;
             if (message.productName != null && message.hasOwnProperty("productName"))
                 object.productName = message.productName;
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                object.unit = message.unit;
             return object;
         };
 
@@ -30777,6 +30800,7 @@ $root.pbErpPurchase = (function() {
          * @property {string|null} [remark] PurchaseOrderItem remark
          * @property {number|Long|null} [skuId] PurchaseOrderItem skuId
          * @property {string|null} [skuCode] PurchaseOrderItem skuCode
+         * @property {string|null} [unit] PurchaseOrderItem unit
          */
 
         /**
@@ -30891,6 +30915,14 @@ $root.pbErpPurchase = (function() {
         PurchaseOrderItem.prototype.skuCode = "";
 
         /**
+         * PurchaseOrderItem unit.
+         * @member {string} unit
+         * @memberof pbErpPurchase.PurchaseOrderItem
+         * @instance
+         */
+        PurchaseOrderItem.prototype.unit = "";
+
+        /**
          * Creates a new PurchaseOrderItem instance using the specified properties.
          * @function create
          * @memberof pbErpPurchase.PurchaseOrderItem
@@ -30938,6 +30970,8 @@ $root.pbErpPurchase = (function() {
                 writer.uint32(/* id 11, wireType 0 =*/88).int64(message.skuId);
             if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.skuCode);
+            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.unit);
             return writer;
         };
 
@@ -31022,6 +31056,10 @@ $root.pbErpPurchase = (function() {
                         message.skuCode = reader.string();
                         break;
                     }
+                case 13: {
+                        message.unit = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -31093,6 +31131,9 @@ $root.pbErpPurchase = (function() {
             if (message.skuCode != null && message.hasOwnProperty("skuCode"))
                 if (!$util.isString(message.skuCode))
                     return "skuCode: string expected";
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                if (!$util.isString(message.unit))
+                    return "unit: string expected";
             return null;
         };
 
@@ -31167,6 +31208,8 @@ $root.pbErpPurchase = (function() {
                     message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
             if (object.skuCode != null)
                 message.skuCode = String(object.skuCode);
+            if (object.unit != null)
+                message.unit = String(object.unit);
             return message;
         };
 
@@ -31216,6 +31259,7 @@ $root.pbErpPurchase = (function() {
                 } else
                     object.skuId = options.longs === String ? "0" : 0;
                 object.skuCode = "";
+                object.unit = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -31256,6 +31300,8 @@ $root.pbErpPurchase = (function() {
                     object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
             if (message.skuCode != null && message.hasOwnProperty("skuCode"))
                 object.skuCode = message.skuCode;
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                object.unit = message.unit;
             return object;
         };
 
@@ -36315,6 +36361,7 @@ $root.pbErpSales = (function() {
          * @property {string|null} [remark] SalesOrderItem remark
          * @property {number|Long|null} [skuId] SalesOrderItem skuId
          * @property {string|null} [skuCode] SalesOrderItem skuCode
+         * @property {string|null} [unit] SalesOrderItem unit
          */
 
         /**
@@ -36429,6 +36476,14 @@ $root.pbErpSales = (function() {
         SalesOrderItem.prototype.skuCode = "";
 
         /**
+         * SalesOrderItem unit.
+         * @member {string} unit
+         * @memberof pbErpSales.SalesOrderItem
+         * @instance
+         */
+        SalesOrderItem.prototype.unit = "";
+
+        /**
          * Creates a new SalesOrderItem instance using the specified properties.
          * @function create
          * @memberof pbErpSales.SalesOrderItem
@@ -36476,6 +36531,8 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 11, wireType 0 =*/88).int64(message.skuId);
             if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.skuCode);
+            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.unit);
             return writer;
         };
 
@@ -36560,6 +36617,10 @@ $root.pbErpSales = (function() {
                         message.skuCode = reader.string();
                         break;
                     }
+                case 13: {
+                        message.unit = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -36631,6 +36692,9 @@ $root.pbErpSales = (function() {
             if (message.skuCode != null && message.hasOwnProperty("skuCode"))
                 if (!$util.isString(message.skuCode))
                     return "skuCode: string expected";
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                if (!$util.isString(message.unit))
+                    return "unit: string expected";
             return null;
         };
 
@@ -36705,6 +36769,8 @@ $root.pbErpSales = (function() {
                     message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
             if (object.skuCode != null)
                 message.skuCode = String(object.skuCode);
+            if (object.unit != null)
+                message.unit = String(object.unit);
             return message;
         };
 
@@ -36754,6 +36820,7 @@ $root.pbErpSales = (function() {
                 } else
                     object.skuId = options.longs === String ? "0" : 0;
                 object.skuCode = "";
+                object.unit = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -36794,6 +36861,8 @@ $root.pbErpSales = (function() {
                     object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
             if (message.skuCode != null && message.hasOwnProperty("skuCode"))
                 object.skuCode = message.skuCode;
+            if (message.unit != null && message.hasOwnProperty("unit"))
+                object.unit = message.unit;
             return object;
         };
 

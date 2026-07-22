@@ -10581,6 +10581,984 @@ $root.pbauth = (function() {
         return SendSmsCodeReply;
     })();
 
+    pbauth.SetPasswordArgs = (function() {
+
+        /**
+         * Properties of a SetPasswordArgs.
+         * @memberof pbauth
+         * @interface ISetPasswordArgs
+         * @property {string|null} [phone] SetPasswordArgs phone
+         * @property {string|null} [smsCode] SetPasswordArgs smsCode
+         * @property {string|null} [bizCode] SetPasswordArgs bizCode
+         * @property {string|null} [newPassword] SetPasswordArgs newPassword
+         */
+
+        /**
+         * Constructs a new SetPasswordArgs.
+         * @memberof pbauth
+         * @classdesc Represents a SetPasswordArgs.
+         * @implements ISetPasswordArgs
+         * @constructor
+         * @param {pbauth.ISetPasswordArgs=} [properties] Properties to set
+         */
+        function SetPasswordArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SetPasswordArgs phone.
+         * @member {string} phone
+         * @memberof pbauth.SetPasswordArgs
+         * @instance
+         */
+        SetPasswordArgs.prototype.phone = "";
+
+        /**
+         * SetPasswordArgs smsCode.
+         * @member {string} smsCode
+         * @memberof pbauth.SetPasswordArgs
+         * @instance
+         */
+        SetPasswordArgs.prototype.smsCode = "";
+
+        /**
+         * SetPasswordArgs bizCode.
+         * @member {string} bizCode
+         * @memberof pbauth.SetPasswordArgs
+         * @instance
+         */
+        SetPasswordArgs.prototype.bizCode = "";
+
+        /**
+         * SetPasswordArgs newPassword.
+         * @member {string} newPassword
+         * @memberof pbauth.SetPasswordArgs
+         * @instance
+         */
+        SetPasswordArgs.prototype.newPassword = "";
+
+        /**
+         * Creates a new SetPasswordArgs instance using the specified properties.
+         * @function create
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {pbauth.ISetPasswordArgs=} [properties] Properties to set
+         * @returns {pbauth.SetPasswordArgs} SetPasswordArgs instance
+         */
+        SetPasswordArgs.create = function create(properties) {
+            return new SetPasswordArgs(properties);
+        };
+
+        /**
+         * Encodes the specified SetPasswordArgs message. Does not implicitly {@link pbauth.SetPasswordArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {pbauth.ISetPasswordArgs} message SetPasswordArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetPasswordArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.phone != null && Object.hasOwnProperty.call(message, "phone"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.phone);
+            if (message.smsCode != null && Object.hasOwnProperty.call(message, "smsCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.smsCode);
+            if (message.bizCode != null && Object.hasOwnProperty.call(message, "bizCode"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.bizCode);
+            if (message.newPassword != null && Object.hasOwnProperty.call(message, "newPassword"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.newPassword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SetPasswordArgs message, length delimited. Does not implicitly {@link pbauth.SetPasswordArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {pbauth.ISetPasswordArgs} message SetPasswordArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetPasswordArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SetPasswordArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbauth.SetPasswordArgs} SetPasswordArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetPasswordArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbauth.SetPasswordArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.phone = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.smsCode = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.bizCode = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.newPassword = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SetPasswordArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbauth.SetPasswordArgs} SetPasswordArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetPasswordArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SetPasswordArgs message.
+         * @function verify
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SetPasswordArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.phone != null && message.hasOwnProperty("phone"))
+                if (!$util.isString(message.phone))
+                    return "phone: string expected";
+            if (message.smsCode != null && message.hasOwnProperty("smsCode"))
+                if (!$util.isString(message.smsCode))
+                    return "smsCode: string expected";
+            if (message.bizCode != null && message.hasOwnProperty("bizCode"))
+                if (!$util.isString(message.bizCode))
+                    return "bizCode: string expected";
+            if (message.newPassword != null && message.hasOwnProperty("newPassword"))
+                if (!$util.isString(message.newPassword))
+                    return "newPassword: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a SetPasswordArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbauth.SetPasswordArgs} SetPasswordArgs
+         */
+        SetPasswordArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbauth.SetPasswordArgs)
+                return object;
+            var message = new $root.pbauth.SetPasswordArgs();
+            if (object.phone != null)
+                message.phone = String(object.phone);
+            if (object.smsCode != null)
+                message.smsCode = String(object.smsCode);
+            if (object.bizCode != null)
+                message.bizCode = String(object.bizCode);
+            if (object.newPassword != null)
+                message.newPassword = String(object.newPassword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SetPasswordArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {pbauth.SetPasswordArgs} message SetPasswordArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SetPasswordArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.phone = "";
+                object.smsCode = "";
+                object.bizCode = "";
+                object.newPassword = "";
+            }
+            if (message.phone != null && message.hasOwnProperty("phone"))
+                object.phone = message.phone;
+            if (message.smsCode != null && message.hasOwnProperty("smsCode"))
+                object.smsCode = message.smsCode;
+            if (message.bizCode != null && message.hasOwnProperty("bizCode"))
+                object.bizCode = message.bizCode;
+            if (message.newPassword != null && message.hasOwnProperty("newPassword"))
+                object.newPassword = message.newPassword;
+            return object;
+        };
+
+        /**
+         * Converts this SetPasswordArgs to JSON.
+         * @function toJSON
+         * @memberof pbauth.SetPasswordArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SetPasswordArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SetPasswordArgs
+         * @function getTypeUrl
+         * @memberof pbauth.SetPasswordArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SetPasswordArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbauth.SetPasswordArgs";
+        };
+
+        return SetPasswordArgs;
+    })();
+
+    pbauth.ChangePasswordArgs = (function() {
+
+        /**
+         * Properties of a ChangePasswordArgs.
+         * @memberof pbauth
+         * @interface IChangePasswordArgs
+         * @property {string|null} [phone] ChangePasswordArgs phone
+         * @property {string|null} [oldPassword] ChangePasswordArgs oldPassword
+         * @property {string|null} [newPassword] ChangePasswordArgs newPassword
+         */
+
+        /**
+         * Constructs a new ChangePasswordArgs.
+         * @memberof pbauth
+         * @classdesc Represents a ChangePasswordArgs.
+         * @implements IChangePasswordArgs
+         * @constructor
+         * @param {pbauth.IChangePasswordArgs=} [properties] Properties to set
+         */
+        function ChangePasswordArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ChangePasswordArgs phone.
+         * @member {string} phone
+         * @memberof pbauth.ChangePasswordArgs
+         * @instance
+         */
+        ChangePasswordArgs.prototype.phone = "";
+
+        /**
+         * ChangePasswordArgs oldPassword.
+         * @member {string} oldPassword
+         * @memberof pbauth.ChangePasswordArgs
+         * @instance
+         */
+        ChangePasswordArgs.prototype.oldPassword = "";
+
+        /**
+         * ChangePasswordArgs newPassword.
+         * @member {string} newPassword
+         * @memberof pbauth.ChangePasswordArgs
+         * @instance
+         */
+        ChangePasswordArgs.prototype.newPassword = "";
+
+        /**
+         * Creates a new ChangePasswordArgs instance using the specified properties.
+         * @function create
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {pbauth.IChangePasswordArgs=} [properties] Properties to set
+         * @returns {pbauth.ChangePasswordArgs} ChangePasswordArgs instance
+         */
+        ChangePasswordArgs.create = function create(properties) {
+            return new ChangePasswordArgs(properties);
+        };
+
+        /**
+         * Encodes the specified ChangePasswordArgs message. Does not implicitly {@link pbauth.ChangePasswordArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {pbauth.IChangePasswordArgs} message ChangePasswordArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChangePasswordArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.phone != null && Object.hasOwnProperty.call(message, "phone"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.phone);
+            if (message.oldPassword != null && Object.hasOwnProperty.call(message, "oldPassword"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.oldPassword);
+            if (message.newPassword != null && Object.hasOwnProperty.call(message, "newPassword"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.newPassword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ChangePasswordArgs message, length delimited. Does not implicitly {@link pbauth.ChangePasswordArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {pbauth.IChangePasswordArgs} message ChangePasswordArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ChangePasswordArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ChangePasswordArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbauth.ChangePasswordArgs} ChangePasswordArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChangePasswordArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbauth.ChangePasswordArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.phone = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.oldPassword = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.newPassword = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ChangePasswordArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbauth.ChangePasswordArgs} ChangePasswordArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ChangePasswordArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ChangePasswordArgs message.
+         * @function verify
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ChangePasswordArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.phone != null && message.hasOwnProperty("phone"))
+                if (!$util.isString(message.phone))
+                    return "phone: string expected";
+            if (message.oldPassword != null && message.hasOwnProperty("oldPassword"))
+                if (!$util.isString(message.oldPassword))
+                    return "oldPassword: string expected";
+            if (message.newPassword != null && message.hasOwnProperty("newPassword"))
+                if (!$util.isString(message.newPassword))
+                    return "newPassword: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a ChangePasswordArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbauth.ChangePasswordArgs} ChangePasswordArgs
+         */
+        ChangePasswordArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbauth.ChangePasswordArgs)
+                return object;
+            var message = new $root.pbauth.ChangePasswordArgs();
+            if (object.phone != null)
+                message.phone = String(object.phone);
+            if (object.oldPassword != null)
+                message.oldPassword = String(object.oldPassword);
+            if (object.newPassword != null)
+                message.newPassword = String(object.newPassword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ChangePasswordArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {pbauth.ChangePasswordArgs} message ChangePasswordArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ChangePasswordArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.phone = "";
+                object.oldPassword = "";
+                object.newPassword = "";
+            }
+            if (message.phone != null && message.hasOwnProperty("phone"))
+                object.phone = message.phone;
+            if (message.oldPassword != null && message.hasOwnProperty("oldPassword"))
+                object.oldPassword = message.oldPassword;
+            if (message.newPassword != null && message.hasOwnProperty("newPassword"))
+                object.newPassword = message.newPassword;
+            return object;
+        };
+
+        /**
+         * Converts this ChangePasswordArgs to JSON.
+         * @function toJSON
+         * @memberof pbauth.ChangePasswordArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ChangePasswordArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ChangePasswordArgs
+         * @function getTypeUrl
+         * @memberof pbauth.ChangePasswordArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ChangePasswordArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbauth.ChangePasswordArgs";
+        };
+
+        return ChangePasswordArgs;
+    })();
+
+    pbauth.HasPasswordReply = (function() {
+
+        /**
+         * Properties of a HasPasswordReply.
+         * @memberof pbauth
+         * @interface IHasPasswordReply
+         * @property {pbcommon.EnumCode|null} [code] HasPasswordReply code
+         * @property {string|null} [msg] HasPasswordReply msg
+         * @property {boolean|null} [hasPassword] HasPasswordReply hasPassword
+         */
+
+        /**
+         * Constructs a new HasPasswordReply.
+         * @memberof pbauth
+         * @classdesc Represents a HasPasswordReply.
+         * @implements IHasPasswordReply
+         * @constructor
+         * @param {pbauth.IHasPasswordReply=} [properties] Properties to set
+         */
+        function HasPasswordReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * HasPasswordReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbauth.HasPasswordReply
+         * @instance
+         */
+        HasPasswordReply.prototype.code = 0;
+
+        /**
+         * HasPasswordReply msg.
+         * @member {string} msg
+         * @memberof pbauth.HasPasswordReply
+         * @instance
+         */
+        HasPasswordReply.prototype.msg = "";
+
+        /**
+         * HasPasswordReply hasPassword.
+         * @member {boolean} hasPassword
+         * @memberof pbauth.HasPasswordReply
+         * @instance
+         */
+        HasPasswordReply.prototype.hasPassword = false;
+
+        /**
+         * Creates a new HasPasswordReply instance using the specified properties.
+         * @function create
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {pbauth.IHasPasswordReply=} [properties] Properties to set
+         * @returns {pbauth.HasPasswordReply} HasPasswordReply instance
+         */
+        HasPasswordReply.create = function create(properties) {
+            return new HasPasswordReply(properties);
+        };
+
+        /**
+         * Encodes the specified HasPasswordReply message. Does not implicitly {@link pbauth.HasPasswordReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {pbauth.IHasPasswordReply} message HasPasswordReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        HasPasswordReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.hasPassword != null && Object.hasOwnProperty.call(message, "hasPassword"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.hasPassword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified HasPasswordReply message, length delimited. Does not implicitly {@link pbauth.HasPasswordReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {pbauth.IHasPasswordReply} message HasPasswordReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        HasPasswordReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a HasPasswordReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbauth.HasPasswordReply} HasPasswordReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        HasPasswordReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbauth.HasPasswordReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.hasPassword = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a HasPasswordReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbauth.HasPasswordReply} HasPasswordReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        HasPasswordReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a HasPasswordReply message.
+         * @function verify
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        HasPasswordReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.hasPassword != null && message.hasOwnProperty("hasPassword"))
+                if (typeof message.hasPassword !== "boolean")
+                    return "hasPassword: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a HasPasswordReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbauth.HasPasswordReply} HasPasswordReply
+         */
+        HasPasswordReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbauth.HasPasswordReply)
+                return object;
+            var message = new $root.pbauth.HasPasswordReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.hasPassword != null)
+                message.hasPassword = Boolean(object.hasPassword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a HasPasswordReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {pbauth.HasPasswordReply} message HasPasswordReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        HasPasswordReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.hasPassword = false;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.hasPassword != null && message.hasOwnProperty("hasPassword"))
+                object.hasPassword = message.hasPassword;
+            return object;
+        };
+
+        /**
+         * Converts this HasPasswordReply to JSON.
+         * @function toJSON
+         * @memberof pbauth.HasPasswordReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        HasPasswordReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for HasPasswordReply
+         * @function getTypeUrl
+         * @memberof pbauth.HasPasswordReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        HasPasswordReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbauth.HasPasswordReply";
+        };
+
+        return HasPasswordReply;
+    })();
+
     pbauth.Auth = (function() {
 
         /**
@@ -10841,6 +11819,105 @@ $root.pbauth = (function() {
          * @instance
          * @param {pbauth.ISendSmsCodeArgs} request SendSmsCodeArgs message or plain object
          * @returns {Promise<pbauth.SendSmsCodeReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbauth.Auth#setPassword}.
+         * @memberof pbauth.Auth
+         * @typedef SetPasswordCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls SetPassword.
+         * @function setPassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbauth.ISetPasswordArgs} request SetPasswordArgs message or plain object
+         * @param {pbauth.Auth.SetPasswordCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(Auth.prototype.setPassword = function setPassword(request, callback) {
+            return this.rpcCall(setPassword, $root.pbauth.SetPasswordArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "SetPassword" });
+
+        /**
+         * Calls SetPassword.
+         * @function setPassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbauth.ISetPasswordArgs} request SetPasswordArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbauth.Auth#changePassword}.
+         * @memberof pbauth.Auth
+         * @typedef ChangePasswordCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls ChangePassword.
+         * @function changePassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbauth.IChangePasswordArgs} request ChangePasswordArgs message or plain object
+         * @param {pbauth.Auth.ChangePasswordCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(Auth.prototype.changePassword = function changePassword(request, callback) {
+            return this.rpcCall(changePassword, $root.pbauth.ChangePasswordArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "ChangePassword" });
+
+        /**
+         * Calls ChangePassword.
+         * @function changePassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbauth.IChangePasswordArgs} request ChangePasswordArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbauth.Auth#hasPassword}.
+         * @memberof pbauth.Auth
+         * @typedef HasPasswordCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbauth.HasPasswordReply} [response] HasPasswordReply
+         */
+
+        /**
+         * Calls HasPassword.
+         * @function hasPassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbcommon.IEmpty} request Empty message or plain object
+         * @param {pbauth.Auth.HasPasswordCallback} callback Node-style callback called with the error, if any, and HasPasswordReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(Auth.prototype.hasPassword = function hasPassword(request, callback) {
+            return this.rpcCall(hasPassword, $root.pbcommon.Empty, $root.pbauth.HasPasswordReply, request, callback);
+        }, "name", { value: "HasPassword" });
+
+        /**
+         * Calls HasPassword.
+         * @function hasPassword
+         * @memberof pbauth.Auth
+         * @instance
+         * @param {pbcommon.IEmpty} request Empty message or plain object
+         * @returns {Promise<pbauth.HasPasswordReply>} Promise
          * @variation 2
          */
 
