@@ -12969,6 +12969,7 @@ $root.pbErpProduct = (function() {
          * @property {boolean|null} [enableBatch] ProductModel enableBatch
          * @property {string|null} [mainImageUrl] ProductModel mainImageUrl
          * @property {number|null} [skuCount] ProductModel skuCount
+         * @property {number|null} [procurement] ProductModel procurement
          */
 
         /**
@@ -13219,6 +13220,14 @@ $root.pbErpProduct = (function() {
         ProductModel.prototype.skuCount = 0;
 
         /**
+         * ProductModel procurement.
+         * @member {number} procurement
+         * @memberof pbErpProduct.ProductModel
+         * @instance
+         */
+        ProductModel.prototype.procurement = 0;
+
+        /**
          * Creates a new ProductModel instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductModel
@@ -13300,6 +13309,8 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 33, wireType 2 =*/266).string(message.mainImageUrl);
             if (message.skuCount != null && Object.hasOwnProperty.call(message, "skuCount"))
                 writer.uint32(/* id 34, wireType 0 =*/272).int32(message.skuCount);
+            if (message.procurement != null && Object.hasOwnProperty.call(message, "procurement"))
+                writer.uint32(/* id 35, wireType 0 =*/280).int32(message.procurement);
             return writer;
         };
 
@@ -13452,6 +13463,10 @@ $root.pbErpProduct = (function() {
                         message.skuCount = reader.int32();
                         break;
                     }
+                case 35: {
+                        message.procurement = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -13574,6 +13589,9 @@ $root.pbErpProduct = (function() {
             if (message.skuCount != null && message.hasOwnProperty("skuCount"))
                 if (!$util.isInteger(message.skuCount))
                     return "skuCount: integer expected";
+            if (message.procurement != null && message.hasOwnProperty("procurement"))
+                if (!$util.isInteger(message.procurement))
+                    return "procurement: integer expected";
             return null;
         };
 
@@ -13703,6 +13721,8 @@ $root.pbErpProduct = (function() {
                 message.mainImageUrl = String(object.mainImageUrl);
             if (object.skuCount != null)
                 message.skuCount = object.skuCount | 0;
+            if (object.procurement != null)
+                message.procurement = object.procurement | 0;
             return message;
         };
 
@@ -13781,6 +13801,7 @@ $root.pbErpProduct = (function() {
                 object.enableBatch = false;
                 object.mainImageUrl = "";
                 object.skuCount = 0;
+                object.procurement = 0;
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -13864,6 +13885,8 @@ $root.pbErpProduct = (function() {
                 object.mainImageUrl = message.mainImageUrl;
             if (message.skuCount != null && message.hasOwnProperty("skuCount"))
                 object.skuCount = message.skuCount;
+            if (message.procurement != null && message.hasOwnProperty("procurement"))
+                object.procurement = message.procurement;
             return object;
         };
 
@@ -18433,6 +18456,11 @@ $root.pbErpProduct = (function() {
          * @property {string|null} [productName] ProductSku productName
          * @property {string|null} [unit] ProductSku unit
          * @property {number|null} [sort] ProductSku sort
+         * @property {number|Long|null} [safetyStock] ProductSku safetyStock
+         * @property {number|Long|null} [reorderPoint] ProductSku reorderPoint
+         * @property {number|Long|null} [minStock] ProductSku minStock
+         * @property {number|Long|null} [maxStock] ProductSku maxStock
+         * @property {string|null} [supplier] ProductSku supplier
          */
 
         /**
@@ -18588,6 +18616,46 @@ $root.pbErpProduct = (function() {
         ProductSku.prototype.sort = 0;
 
         /**
+         * ProductSku safetyStock.
+         * @member {number|Long} safetyStock
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.safetyStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku reorderPoint.
+         * @member {number|Long} reorderPoint
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.reorderPoint = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku minStock.
+         * @member {number|Long} minStock
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.minStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku maxStock.
+         * @member {number|Long} maxStock
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.maxStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSku supplier.
+         * @member {string} supplier
+         * @memberof pbErpProduct.ProductSku
+         * @instance
+         */
+        ProductSku.prototype.supplier = "";
+
+        /**
          * Creates a new ProductSku instance using the specified properties.
          * @function create
          * @memberof pbErpProduct.ProductSku
@@ -18646,6 +18714,16 @@ $root.pbErpProduct = (function() {
                 writer.uint32(/* id 16, wireType 2 =*/130).string(message.unit);
             if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
                 writer.uint32(/* id 17, wireType 0 =*/136).int32(message.sort);
+            if (message.safetyStock != null && Object.hasOwnProperty.call(message, "safetyStock"))
+                writer.uint32(/* id 18, wireType 0 =*/144).int64(message.safetyStock);
+            if (message.reorderPoint != null && Object.hasOwnProperty.call(message, "reorderPoint"))
+                writer.uint32(/* id 19, wireType 0 =*/152).int64(message.reorderPoint);
+            if (message.minStock != null && Object.hasOwnProperty.call(message, "minStock"))
+                writer.uint32(/* id 20, wireType 0 =*/160).int64(message.minStock);
+            if (message.maxStock != null && Object.hasOwnProperty.call(message, "maxStock"))
+                writer.uint32(/* id 21, wireType 0 =*/168).int64(message.maxStock);
+            if (message.supplier != null && Object.hasOwnProperty.call(message, "supplier"))
+                writer.uint32(/* id 22, wireType 2 =*/178).string(message.supplier);
             return writer;
         };
 
@@ -18769,6 +18847,26 @@ $root.pbErpProduct = (function() {
                         message.sort = reader.int32();
                         break;
                     }
+                case 18: {
+                        message.safetyStock = reader.int64();
+                        break;
+                    }
+                case 19: {
+                        message.reorderPoint = reader.int64();
+                        break;
+                    }
+                case 20: {
+                        message.minStock = reader.int64();
+                        break;
+                    }
+                case 21: {
+                        message.maxStock = reader.int64();
+                        break;
+                    }
+                case 22: {
+                        message.supplier = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -18860,6 +18958,21 @@ $root.pbErpProduct = (function() {
             if (message.sort != null && message.hasOwnProperty("sort"))
                 if (!$util.isInteger(message.sort))
                     return "sort: integer expected";
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (!$util.isInteger(message.safetyStock) && !(message.safetyStock && $util.isInteger(message.safetyStock.low) && $util.isInteger(message.safetyStock.high)))
+                    return "safetyStock: integer|Long expected";
+            if (message.reorderPoint != null && message.hasOwnProperty("reorderPoint"))
+                if (!$util.isInteger(message.reorderPoint) && !(message.reorderPoint && $util.isInteger(message.reorderPoint.low) && $util.isInteger(message.reorderPoint.high)))
+                    return "reorderPoint: integer|Long expected";
+            if (message.minStock != null && message.hasOwnProperty("minStock"))
+                if (!$util.isInteger(message.minStock) && !(message.minStock && $util.isInteger(message.minStock.low) && $util.isInteger(message.minStock.high)))
+                    return "minStock: integer|Long expected";
+            if (message.maxStock != null && message.hasOwnProperty("maxStock"))
+                if (!$util.isInteger(message.maxStock) && !(message.maxStock && $util.isInteger(message.maxStock.low) && $util.isInteger(message.maxStock.high)))
+                    return "maxStock: integer|Long expected";
+            if (message.supplier != null && message.hasOwnProperty("supplier"))
+                if (!$util.isString(message.supplier))
+                    return "supplier: string expected";
             return null;
         };
 
@@ -18935,6 +19048,44 @@ $root.pbErpProduct = (function() {
                 message.unit = String(object.unit);
             if (object.sort != null)
                 message.sort = object.sort | 0;
+            if (object.safetyStock != null)
+                if ($util.Long)
+                    (message.safetyStock = $util.Long.fromValue(object.safetyStock)).unsigned = false;
+                else if (typeof object.safetyStock === "string")
+                    message.safetyStock = parseInt(object.safetyStock, 10);
+                else if (typeof object.safetyStock === "number")
+                    message.safetyStock = object.safetyStock;
+                else if (typeof object.safetyStock === "object")
+                    message.safetyStock = new $util.LongBits(object.safetyStock.low >>> 0, object.safetyStock.high >>> 0).toNumber();
+            if (object.reorderPoint != null)
+                if ($util.Long)
+                    (message.reorderPoint = $util.Long.fromValue(object.reorderPoint)).unsigned = false;
+                else if (typeof object.reorderPoint === "string")
+                    message.reorderPoint = parseInt(object.reorderPoint, 10);
+                else if (typeof object.reorderPoint === "number")
+                    message.reorderPoint = object.reorderPoint;
+                else if (typeof object.reorderPoint === "object")
+                    message.reorderPoint = new $util.LongBits(object.reorderPoint.low >>> 0, object.reorderPoint.high >>> 0).toNumber();
+            if (object.minStock != null)
+                if ($util.Long)
+                    (message.minStock = $util.Long.fromValue(object.minStock)).unsigned = false;
+                else if (typeof object.minStock === "string")
+                    message.minStock = parseInt(object.minStock, 10);
+                else if (typeof object.minStock === "number")
+                    message.minStock = object.minStock;
+                else if (typeof object.minStock === "object")
+                    message.minStock = new $util.LongBits(object.minStock.low >>> 0, object.minStock.high >>> 0).toNumber();
+            if (object.maxStock != null)
+                if ($util.Long)
+                    (message.maxStock = $util.Long.fromValue(object.maxStock)).unsigned = false;
+                else if (typeof object.maxStock === "string")
+                    message.maxStock = parseInt(object.maxStock, 10);
+                else if (typeof object.maxStock === "number")
+                    message.maxStock = object.maxStock;
+                else if (typeof object.maxStock === "object")
+                    message.maxStock = new $util.LongBits(object.maxStock.low >>> 0, object.maxStock.high >>> 0).toNumber();
+            if (object.supplier != null)
+                message.supplier = String(object.supplier);
             return message;
         };
 
@@ -18982,6 +19133,27 @@ $root.pbErpProduct = (function() {
                 object.productName = "";
                 object.unit = "";
                 object.sort = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.safetyStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.safetyStock = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.reorderPoint = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.reorderPoint = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.minStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.minStock = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.maxStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.maxStock = options.longs === String ? "0" : 0;
+                object.supplier = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -19030,6 +19202,28 @@ $root.pbErpProduct = (function() {
                 object.unit = message.unit;
             if (message.sort != null && message.hasOwnProperty("sort"))
                 object.sort = message.sort;
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (typeof message.safetyStock === "number")
+                    object.safetyStock = options.longs === String ? String(message.safetyStock) : message.safetyStock;
+                else
+                    object.safetyStock = options.longs === String ? $util.Long.prototype.toString.call(message.safetyStock) : options.longs === Number ? new $util.LongBits(message.safetyStock.low >>> 0, message.safetyStock.high >>> 0).toNumber() : message.safetyStock;
+            if (message.reorderPoint != null && message.hasOwnProperty("reorderPoint"))
+                if (typeof message.reorderPoint === "number")
+                    object.reorderPoint = options.longs === String ? String(message.reorderPoint) : message.reorderPoint;
+                else
+                    object.reorderPoint = options.longs === String ? $util.Long.prototype.toString.call(message.reorderPoint) : options.longs === Number ? new $util.LongBits(message.reorderPoint.low >>> 0, message.reorderPoint.high >>> 0).toNumber() : message.reorderPoint;
+            if (message.minStock != null && message.hasOwnProperty("minStock"))
+                if (typeof message.minStock === "number")
+                    object.minStock = options.longs === String ? String(message.minStock) : message.minStock;
+                else
+                    object.minStock = options.longs === String ? $util.Long.prototype.toString.call(message.minStock) : options.longs === Number ? new $util.LongBits(message.minStock.low >>> 0, message.minStock.high >>> 0).toNumber() : message.minStock;
+            if (message.maxStock != null && message.hasOwnProperty("maxStock"))
+                if (typeof message.maxStock === "number")
+                    object.maxStock = options.longs === String ? String(message.maxStock) : message.maxStock;
+                else
+                    object.maxStock = options.longs === String ? $util.Long.prototype.toString.call(message.maxStock) : options.longs === Number ? new $util.LongBits(message.maxStock.low >>> 0, message.maxStock.high >>> 0).toNumber() : message.maxStock;
+            if (message.supplier != null && message.hasOwnProperty("supplier"))
+                object.supplier = message.supplier;
             return object;
         };
 
@@ -60335,6 +60529,2349 @@ $root.pbErpFinance = (function() {
     })();
 
     return pbErpFinance;
+})();
+
+$root.pbErpReplenishment = (function() {
+
+    /**
+     * Namespace pbErpReplenishment.
+     * @exports pbErpReplenishment
+     * @namespace
+     */
+    var pbErpReplenishment = {};
+
+    pbErpReplenishment.ReplenishmentSuggestion = (function() {
+
+        /**
+         * Properties of a ReplenishmentSuggestion.
+         * @memberof pbErpReplenishment
+         * @interface IReplenishmentSuggestion
+         * @property {string|null} [skuCode] ReplenishmentSuggestion skuCode
+         * @property {string|null} [productName] ReplenishmentSuggestion productName
+         * @property {string|null} [spec] ReplenishmentSuggestion spec
+         * @property {number|Long|null} [currentStock] ReplenishmentSuggestion currentStock
+         * @property {number|Long|null} [safetyStock] ReplenishmentSuggestion safetyStock
+         * @property {number|Long|null} [demand] ReplenishmentSuggestion demand
+         * @property {number|Long|null} [inbound] ReplenishmentSuggestion inbound
+         * @property {number|Long|null} [suggestedQty] ReplenishmentSuggestion suggestedQty
+         * @property {number|null} [procurement] ReplenishmentSuggestion procurement
+         * @property {number|null} [suggestType] ReplenishmentSuggestion suggestType
+         * @property {number|Long|null} [unmetDemand] ReplenishmentSuggestion unmetDemand
+         */
+
+        /**
+         * Constructs a new ReplenishmentSuggestion.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a ReplenishmentSuggestion.
+         * @implements IReplenishmentSuggestion
+         * @constructor
+         * @param {pbErpReplenishment.IReplenishmentSuggestion=} [properties] Properties to set
+         */
+        function ReplenishmentSuggestion(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ReplenishmentSuggestion skuCode.
+         * @member {string} skuCode
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.skuCode = "";
+
+        /**
+         * ReplenishmentSuggestion productName.
+         * @member {string} productName
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.productName = "";
+
+        /**
+         * ReplenishmentSuggestion spec.
+         * @member {string} spec
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.spec = "";
+
+        /**
+         * ReplenishmentSuggestion currentStock.
+         * @member {number|Long} currentStock
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.currentStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentSuggestion safetyStock.
+         * @member {number|Long} safetyStock
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.safetyStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentSuggestion demand.
+         * @member {number|Long} demand
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.demand = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentSuggestion inbound.
+         * @member {number|Long} inbound
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.inbound = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentSuggestion suggestedQty.
+         * @member {number|Long} suggestedQty
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.suggestedQty = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentSuggestion procurement.
+         * @member {number} procurement
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.procurement = 0;
+
+        /**
+         * ReplenishmentSuggestion suggestType.
+         * @member {number} suggestType
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.suggestType = 0;
+
+        /**
+         * ReplenishmentSuggestion unmetDemand.
+         * @member {number|Long} unmetDemand
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         */
+        ReplenishmentSuggestion.prototype.unmetDemand = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new ReplenishmentSuggestion instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentSuggestion=} [properties] Properties to set
+         * @returns {pbErpReplenishment.ReplenishmentSuggestion} ReplenishmentSuggestion instance
+         */
+        ReplenishmentSuggestion.create = function create(properties) {
+            return new ReplenishmentSuggestion(properties);
+        };
+
+        /**
+         * Encodes the specified ReplenishmentSuggestion message. Does not implicitly {@link pbErpReplenishment.ReplenishmentSuggestion.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentSuggestion} message ReplenishmentSuggestion message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReplenishmentSuggestion.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.skuCode);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.productName);
+            if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.spec);
+            if (message.currentStock != null && Object.hasOwnProperty.call(message, "currentStock"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.currentStock);
+            if (message.safetyStock != null && Object.hasOwnProperty.call(message, "safetyStock"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.safetyStock);
+            if (message.demand != null && Object.hasOwnProperty.call(message, "demand"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.demand);
+            if (message.inbound != null && Object.hasOwnProperty.call(message, "inbound"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int64(message.inbound);
+            if (message.suggestedQty != null && Object.hasOwnProperty.call(message, "suggestedQty"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.suggestedQty);
+            if (message.procurement != null && Object.hasOwnProperty.call(message, "procurement"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.procurement);
+            if (message.suggestType != null && Object.hasOwnProperty.call(message, "suggestType"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.suggestType);
+            if (message.unmetDemand != null && Object.hasOwnProperty.call(message, "unmetDemand"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int64(message.unmetDemand);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ReplenishmentSuggestion message, length delimited. Does not implicitly {@link pbErpReplenishment.ReplenishmentSuggestion.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentSuggestion} message ReplenishmentSuggestion message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReplenishmentSuggestion.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ReplenishmentSuggestion message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.ReplenishmentSuggestion} ReplenishmentSuggestion
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReplenishmentSuggestion.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.ReplenishmentSuggestion();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.spec = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.currentStock = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.safetyStock = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.demand = reader.int64();
+                        break;
+                    }
+                case 7: {
+                        message.inbound = reader.int64();
+                        break;
+                    }
+                case 8: {
+                        message.suggestedQty = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.procurement = reader.int32();
+                        break;
+                    }
+                case 10: {
+                        message.suggestType = reader.int32();
+                        break;
+                    }
+                case 11: {
+                        message.unmetDemand = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ReplenishmentSuggestion message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.ReplenishmentSuggestion} ReplenishmentSuggestion
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReplenishmentSuggestion.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ReplenishmentSuggestion message.
+         * @function verify
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ReplenishmentSuggestion.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                if (!$util.isString(message.spec))
+                    return "spec: string expected";
+            if (message.currentStock != null && message.hasOwnProperty("currentStock"))
+                if (!$util.isInteger(message.currentStock) && !(message.currentStock && $util.isInteger(message.currentStock.low) && $util.isInteger(message.currentStock.high)))
+                    return "currentStock: integer|Long expected";
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (!$util.isInteger(message.safetyStock) && !(message.safetyStock && $util.isInteger(message.safetyStock.low) && $util.isInteger(message.safetyStock.high)))
+                    return "safetyStock: integer|Long expected";
+            if (message.demand != null && message.hasOwnProperty("demand"))
+                if (!$util.isInteger(message.demand) && !(message.demand && $util.isInteger(message.demand.low) && $util.isInteger(message.demand.high)))
+                    return "demand: integer|Long expected";
+            if (message.inbound != null && message.hasOwnProperty("inbound"))
+                if (!$util.isInteger(message.inbound) && !(message.inbound && $util.isInteger(message.inbound.low) && $util.isInteger(message.inbound.high)))
+                    return "inbound: integer|Long expected";
+            if (message.suggestedQty != null && message.hasOwnProperty("suggestedQty"))
+                if (!$util.isInteger(message.suggestedQty) && !(message.suggestedQty && $util.isInteger(message.suggestedQty.low) && $util.isInteger(message.suggestedQty.high)))
+                    return "suggestedQty: integer|Long expected";
+            if (message.procurement != null && message.hasOwnProperty("procurement"))
+                if (!$util.isInteger(message.procurement))
+                    return "procurement: integer expected";
+            if (message.suggestType != null && message.hasOwnProperty("suggestType"))
+                if (!$util.isInteger(message.suggestType))
+                    return "suggestType: integer expected";
+            if (message.unmetDemand != null && message.hasOwnProperty("unmetDemand"))
+                if (!$util.isInteger(message.unmetDemand) && !(message.unmetDemand && $util.isInteger(message.unmetDemand.low) && $util.isInteger(message.unmetDemand.high)))
+                    return "unmetDemand: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a ReplenishmentSuggestion message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.ReplenishmentSuggestion} ReplenishmentSuggestion
+         */
+        ReplenishmentSuggestion.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.ReplenishmentSuggestion)
+                return object;
+            var message = new $root.pbErpReplenishment.ReplenishmentSuggestion();
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.spec != null)
+                message.spec = String(object.spec);
+            if (object.currentStock != null)
+                if ($util.Long)
+                    (message.currentStock = $util.Long.fromValue(object.currentStock)).unsigned = false;
+                else if (typeof object.currentStock === "string")
+                    message.currentStock = parseInt(object.currentStock, 10);
+                else if (typeof object.currentStock === "number")
+                    message.currentStock = object.currentStock;
+                else if (typeof object.currentStock === "object")
+                    message.currentStock = new $util.LongBits(object.currentStock.low >>> 0, object.currentStock.high >>> 0).toNumber();
+            if (object.safetyStock != null)
+                if ($util.Long)
+                    (message.safetyStock = $util.Long.fromValue(object.safetyStock)).unsigned = false;
+                else if (typeof object.safetyStock === "string")
+                    message.safetyStock = parseInt(object.safetyStock, 10);
+                else if (typeof object.safetyStock === "number")
+                    message.safetyStock = object.safetyStock;
+                else if (typeof object.safetyStock === "object")
+                    message.safetyStock = new $util.LongBits(object.safetyStock.low >>> 0, object.safetyStock.high >>> 0).toNumber();
+            if (object.demand != null)
+                if ($util.Long)
+                    (message.demand = $util.Long.fromValue(object.demand)).unsigned = false;
+                else if (typeof object.demand === "string")
+                    message.demand = parseInt(object.demand, 10);
+                else if (typeof object.demand === "number")
+                    message.demand = object.demand;
+                else if (typeof object.demand === "object")
+                    message.demand = new $util.LongBits(object.demand.low >>> 0, object.demand.high >>> 0).toNumber();
+            if (object.inbound != null)
+                if ($util.Long)
+                    (message.inbound = $util.Long.fromValue(object.inbound)).unsigned = false;
+                else if (typeof object.inbound === "string")
+                    message.inbound = parseInt(object.inbound, 10);
+                else if (typeof object.inbound === "number")
+                    message.inbound = object.inbound;
+                else if (typeof object.inbound === "object")
+                    message.inbound = new $util.LongBits(object.inbound.low >>> 0, object.inbound.high >>> 0).toNumber();
+            if (object.suggestedQty != null)
+                if ($util.Long)
+                    (message.suggestedQty = $util.Long.fromValue(object.suggestedQty)).unsigned = false;
+                else if (typeof object.suggestedQty === "string")
+                    message.suggestedQty = parseInt(object.suggestedQty, 10);
+                else if (typeof object.suggestedQty === "number")
+                    message.suggestedQty = object.suggestedQty;
+                else if (typeof object.suggestedQty === "object")
+                    message.suggestedQty = new $util.LongBits(object.suggestedQty.low >>> 0, object.suggestedQty.high >>> 0).toNumber();
+            if (object.procurement != null)
+                message.procurement = object.procurement | 0;
+            if (object.suggestType != null)
+                message.suggestType = object.suggestType | 0;
+            if (object.unmetDemand != null)
+                if ($util.Long)
+                    (message.unmetDemand = $util.Long.fromValue(object.unmetDemand)).unsigned = false;
+                else if (typeof object.unmetDemand === "string")
+                    message.unmetDemand = parseInt(object.unmetDemand, 10);
+                else if (typeof object.unmetDemand === "number")
+                    message.unmetDemand = object.unmetDemand;
+                else if (typeof object.unmetDemand === "object")
+                    message.unmetDemand = new $util.LongBits(object.unmetDemand.low >>> 0, object.unmetDemand.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ReplenishmentSuggestion message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {pbErpReplenishment.ReplenishmentSuggestion} message ReplenishmentSuggestion
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ReplenishmentSuggestion.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.skuCode = "";
+                object.productName = "";
+                object.spec = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.currentStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.currentStock = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.safetyStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.safetyStock = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.demand = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.demand = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.inbound = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.inbound = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.suggestedQty = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.suggestedQty = options.longs === String ? "0" : 0;
+                object.procurement = 0;
+                object.suggestType = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.unmetDemand = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.unmetDemand = options.longs === String ? "0" : 0;
+            }
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                object.spec = message.spec;
+            if (message.currentStock != null && message.hasOwnProperty("currentStock"))
+                if (typeof message.currentStock === "number")
+                    object.currentStock = options.longs === String ? String(message.currentStock) : message.currentStock;
+                else
+                    object.currentStock = options.longs === String ? $util.Long.prototype.toString.call(message.currentStock) : options.longs === Number ? new $util.LongBits(message.currentStock.low >>> 0, message.currentStock.high >>> 0).toNumber() : message.currentStock;
+            if (message.safetyStock != null && message.hasOwnProperty("safetyStock"))
+                if (typeof message.safetyStock === "number")
+                    object.safetyStock = options.longs === String ? String(message.safetyStock) : message.safetyStock;
+                else
+                    object.safetyStock = options.longs === String ? $util.Long.prototype.toString.call(message.safetyStock) : options.longs === Number ? new $util.LongBits(message.safetyStock.low >>> 0, message.safetyStock.high >>> 0).toNumber() : message.safetyStock;
+            if (message.demand != null && message.hasOwnProperty("demand"))
+                if (typeof message.demand === "number")
+                    object.demand = options.longs === String ? String(message.demand) : message.demand;
+                else
+                    object.demand = options.longs === String ? $util.Long.prototype.toString.call(message.demand) : options.longs === Number ? new $util.LongBits(message.demand.low >>> 0, message.demand.high >>> 0).toNumber() : message.demand;
+            if (message.inbound != null && message.hasOwnProperty("inbound"))
+                if (typeof message.inbound === "number")
+                    object.inbound = options.longs === String ? String(message.inbound) : message.inbound;
+                else
+                    object.inbound = options.longs === String ? $util.Long.prototype.toString.call(message.inbound) : options.longs === Number ? new $util.LongBits(message.inbound.low >>> 0, message.inbound.high >>> 0).toNumber() : message.inbound;
+            if (message.suggestedQty != null && message.hasOwnProperty("suggestedQty"))
+                if (typeof message.suggestedQty === "number")
+                    object.suggestedQty = options.longs === String ? String(message.suggestedQty) : message.suggestedQty;
+                else
+                    object.suggestedQty = options.longs === String ? $util.Long.prototype.toString.call(message.suggestedQty) : options.longs === Number ? new $util.LongBits(message.suggestedQty.low >>> 0, message.suggestedQty.high >>> 0).toNumber() : message.suggestedQty;
+            if (message.procurement != null && message.hasOwnProperty("procurement"))
+                object.procurement = message.procurement;
+            if (message.suggestType != null && message.hasOwnProperty("suggestType"))
+                object.suggestType = message.suggestType;
+            if (message.unmetDemand != null && message.hasOwnProperty("unmetDemand"))
+                if (typeof message.unmetDemand === "number")
+                    object.unmetDemand = options.longs === String ? String(message.unmetDemand) : message.unmetDemand;
+                else
+                    object.unmetDemand = options.longs === String ? $util.Long.prototype.toString.call(message.unmetDemand) : options.longs === Number ? new $util.LongBits(message.unmetDemand.low >>> 0, message.unmetDemand.high >>> 0).toNumber() : message.unmetDemand;
+            return object;
+        };
+
+        /**
+         * Converts this ReplenishmentSuggestion to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ReplenishmentSuggestion.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ReplenishmentSuggestion
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.ReplenishmentSuggestion
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ReplenishmentSuggestion.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.ReplenishmentSuggestion";
+        };
+
+        return ReplenishmentSuggestion;
+    })();
+
+    pbErpReplenishment.FindReplenishmentSuggestionsArgs = (function() {
+
+        /**
+         * Properties of a FindReplenishmentSuggestionsArgs.
+         * @memberof pbErpReplenishment
+         * @interface IFindReplenishmentSuggestionsArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindReplenishmentSuggestionsArgs pageInfo
+         * @property {string|null} [keyword] FindReplenishmentSuggestionsArgs keyword
+         */
+
+        /**
+         * Constructs a new FindReplenishmentSuggestionsArgs.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a FindReplenishmentSuggestionsArgs.
+         * @implements IFindReplenishmentSuggestionsArgs
+         * @constructor
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs=} [properties] Properties to set
+         */
+        function FindReplenishmentSuggestionsArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReplenishmentSuggestionsArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @instance
+         */
+        FindReplenishmentSuggestionsArgs.prototype.pageInfo = null;
+
+        /**
+         * FindReplenishmentSuggestionsArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @instance
+         */
+        FindReplenishmentSuggestionsArgs.prototype.keyword = "";
+
+        /**
+         * Creates a new FindReplenishmentSuggestionsArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs=} [properties] Properties to set
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsArgs} FindReplenishmentSuggestionsArgs instance
+         */
+        FindReplenishmentSuggestionsArgs.create = function create(properties) {
+            return new FindReplenishmentSuggestionsArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindReplenishmentSuggestionsArgs message. Does not implicitly {@link pbErpReplenishment.FindReplenishmentSuggestionsArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs} message FindReplenishmentSuggestionsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReplenishmentSuggestionsArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyword);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReplenishmentSuggestionsArgs message, length delimited. Does not implicitly {@link pbErpReplenishment.FindReplenishmentSuggestionsArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs} message FindReplenishmentSuggestionsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReplenishmentSuggestionsArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReplenishmentSuggestionsArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsArgs} FindReplenishmentSuggestionsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReplenishmentSuggestionsArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.FindReplenishmentSuggestionsArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReplenishmentSuggestionsArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsArgs} FindReplenishmentSuggestionsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReplenishmentSuggestionsArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReplenishmentSuggestionsArgs message.
+         * @function verify
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReplenishmentSuggestionsArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReplenishmentSuggestionsArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsArgs} FindReplenishmentSuggestionsArgs
+         */
+        FindReplenishmentSuggestionsArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.FindReplenishmentSuggestionsArgs)
+                return object;
+            var message = new $root.pbErpReplenishment.FindReplenishmentSuggestionsArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpReplenishment.FindReplenishmentSuggestionsArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReplenishmentSuggestionsArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {pbErpReplenishment.FindReplenishmentSuggestionsArgs} message FindReplenishmentSuggestionsArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReplenishmentSuggestionsArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                object.keyword = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            return object;
+        };
+
+        /**
+         * Converts this FindReplenishmentSuggestionsArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReplenishmentSuggestionsArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReplenishmentSuggestionsArgs
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReplenishmentSuggestionsArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.FindReplenishmentSuggestionsArgs";
+        };
+
+        return FindReplenishmentSuggestionsArgs;
+    })();
+
+    pbErpReplenishment.FindReplenishmentSuggestionsReply = (function() {
+
+        /**
+         * Properties of a FindReplenishmentSuggestionsReply.
+         * @memberof pbErpReplenishment
+         * @interface IFindReplenishmentSuggestionsReply
+         * @property {pbcommon.EnumCode|null} [code] FindReplenishmentSuggestionsReply code
+         * @property {string|null} [msg] FindReplenishmentSuggestionsReply msg
+         * @property {Array.<pbErpReplenishment.IReplenishmentSuggestion>|null} [list] FindReplenishmentSuggestionsReply list
+         * @property {number|Long|null} [total] FindReplenishmentSuggestionsReply total
+         */
+
+        /**
+         * Constructs a new FindReplenishmentSuggestionsReply.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a FindReplenishmentSuggestionsReply.
+         * @implements IFindReplenishmentSuggestionsReply
+         * @constructor
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsReply=} [properties] Properties to set
+         */
+        function FindReplenishmentSuggestionsReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindReplenishmentSuggestionsReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @instance
+         */
+        FindReplenishmentSuggestionsReply.prototype.code = 0;
+
+        /**
+         * FindReplenishmentSuggestionsReply msg.
+         * @member {string} msg
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @instance
+         */
+        FindReplenishmentSuggestionsReply.prototype.msg = "";
+
+        /**
+         * FindReplenishmentSuggestionsReply list.
+         * @member {Array.<pbErpReplenishment.IReplenishmentSuggestion>} list
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @instance
+         */
+        FindReplenishmentSuggestionsReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindReplenishmentSuggestionsReply total.
+         * @member {number|Long} total
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @instance
+         */
+        FindReplenishmentSuggestionsReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindReplenishmentSuggestionsReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsReply=} [properties] Properties to set
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsReply} FindReplenishmentSuggestionsReply instance
+         */
+        FindReplenishmentSuggestionsReply.create = function create(properties) {
+            return new FindReplenishmentSuggestionsReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindReplenishmentSuggestionsReply message. Does not implicitly {@link pbErpReplenishment.FindReplenishmentSuggestionsReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsReply} message FindReplenishmentSuggestionsReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReplenishmentSuggestionsReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpReplenishment.ReplenishmentSuggestion.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindReplenishmentSuggestionsReply message, length delimited. Does not implicitly {@link pbErpReplenishment.FindReplenishmentSuggestionsReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsReply} message FindReplenishmentSuggestionsReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindReplenishmentSuggestionsReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindReplenishmentSuggestionsReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsReply} FindReplenishmentSuggestionsReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReplenishmentSuggestionsReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.FindReplenishmentSuggestionsReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpReplenishment.ReplenishmentSuggestion.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindReplenishmentSuggestionsReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsReply} FindReplenishmentSuggestionsReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindReplenishmentSuggestionsReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindReplenishmentSuggestionsReply message.
+         * @function verify
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindReplenishmentSuggestionsReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpReplenishment.ReplenishmentSuggestion.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindReplenishmentSuggestionsReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.FindReplenishmentSuggestionsReply} FindReplenishmentSuggestionsReply
+         */
+        FindReplenishmentSuggestionsReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.FindReplenishmentSuggestionsReply)
+                return object;
+            var message = new $root.pbErpReplenishment.FindReplenishmentSuggestionsReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpReplenishment.FindReplenishmentSuggestionsReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpReplenishment.FindReplenishmentSuggestionsReply.list: object expected");
+                    message.list[i] = $root.pbErpReplenishment.ReplenishmentSuggestion.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindReplenishmentSuggestionsReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {pbErpReplenishment.FindReplenishmentSuggestionsReply} message FindReplenishmentSuggestionsReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindReplenishmentSuggestionsReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpReplenishment.ReplenishmentSuggestion.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindReplenishmentSuggestionsReply to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindReplenishmentSuggestionsReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindReplenishmentSuggestionsReply
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.FindReplenishmentSuggestionsReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindReplenishmentSuggestionsReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.FindReplenishmentSuggestionsReply";
+        };
+
+        return FindReplenishmentSuggestionsReply;
+    })();
+
+    pbErpReplenishment.ReplenishmentItem = (function() {
+
+        /**
+         * Properties of a ReplenishmentItem.
+         * @memberof pbErpReplenishment
+         * @interface IReplenishmentItem
+         * @property {string|null} [skuCode] ReplenishmentItem skuCode
+         * @property {number|Long|null} [qty] ReplenishmentItem qty
+         * @property {number|null} [type] ReplenishmentItem type
+         */
+
+        /**
+         * Constructs a new ReplenishmentItem.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a ReplenishmentItem.
+         * @implements IReplenishmentItem
+         * @constructor
+         * @param {pbErpReplenishment.IReplenishmentItem=} [properties] Properties to set
+         */
+        function ReplenishmentItem(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ReplenishmentItem skuCode.
+         * @member {string} skuCode
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @instance
+         */
+        ReplenishmentItem.prototype.skuCode = "";
+
+        /**
+         * ReplenishmentItem qty.
+         * @member {number|Long} qty
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @instance
+         */
+        ReplenishmentItem.prototype.qty = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ReplenishmentItem type.
+         * @member {number} type
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @instance
+         */
+        ReplenishmentItem.prototype.type = 0;
+
+        /**
+         * Creates a new ReplenishmentItem instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentItem=} [properties] Properties to set
+         * @returns {pbErpReplenishment.ReplenishmentItem} ReplenishmentItem instance
+         */
+        ReplenishmentItem.create = function create(properties) {
+            return new ReplenishmentItem(properties);
+        };
+
+        /**
+         * Encodes the specified ReplenishmentItem message. Does not implicitly {@link pbErpReplenishment.ReplenishmentItem.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentItem} message ReplenishmentItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReplenishmentItem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.skuCode);
+            if (message.qty != null && Object.hasOwnProperty.call(message, "qty"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.qty);
+            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.type);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ReplenishmentItem message, length delimited. Does not implicitly {@link pbErpReplenishment.ReplenishmentItem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {pbErpReplenishment.IReplenishmentItem} message ReplenishmentItem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ReplenishmentItem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ReplenishmentItem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.ReplenishmentItem} ReplenishmentItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReplenishmentItem.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.ReplenishmentItem();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.qty = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.type = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ReplenishmentItem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.ReplenishmentItem} ReplenishmentItem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ReplenishmentItem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ReplenishmentItem message.
+         * @function verify
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ReplenishmentItem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.qty != null && message.hasOwnProperty("qty"))
+                if (!$util.isInteger(message.qty) && !(message.qty && $util.isInteger(message.qty.low) && $util.isInteger(message.qty.high)))
+                    return "qty: integer|Long expected";
+            if (message.type != null && message.hasOwnProperty("type"))
+                if (!$util.isInteger(message.type))
+                    return "type: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ReplenishmentItem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.ReplenishmentItem} ReplenishmentItem
+         */
+        ReplenishmentItem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.ReplenishmentItem)
+                return object;
+            var message = new $root.pbErpReplenishment.ReplenishmentItem();
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.qty != null)
+                if ($util.Long)
+                    (message.qty = $util.Long.fromValue(object.qty)).unsigned = false;
+                else if (typeof object.qty === "string")
+                    message.qty = parseInt(object.qty, 10);
+                else if (typeof object.qty === "number")
+                    message.qty = object.qty;
+                else if (typeof object.qty === "object")
+                    message.qty = new $util.LongBits(object.qty.low >>> 0, object.qty.high >>> 0).toNumber();
+            if (object.type != null)
+                message.type = object.type | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ReplenishmentItem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {pbErpReplenishment.ReplenishmentItem} message ReplenishmentItem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ReplenishmentItem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.skuCode = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.qty = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.qty = options.longs === String ? "0" : 0;
+                object.type = 0;
+            }
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.qty != null && message.hasOwnProperty("qty"))
+                if (typeof message.qty === "number")
+                    object.qty = options.longs === String ? String(message.qty) : message.qty;
+                else
+                    object.qty = options.longs === String ? $util.Long.prototype.toString.call(message.qty) : options.longs === Number ? new $util.LongBits(message.qty.low >>> 0, message.qty.high >>> 0).toNumber() : message.qty;
+            if (message.type != null && message.hasOwnProperty("type"))
+                object.type = message.type;
+            return object;
+        };
+
+        /**
+         * Converts this ReplenishmentItem to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ReplenishmentItem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ReplenishmentItem
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.ReplenishmentItem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ReplenishmentItem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.ReplenishmentItem";
+        };
+
+        return ReplenishmentItem;
+    })();
+
+    pbErpReplenishment.GenerateReplenishmentArgs = (function() {
+
+        /**
+         * Properties of a GenerateReplenishmentArgs.
+         * @memberof pbErpReplenishment
+         * @interface IGenerateReplenishmentArgs
+         * @property {Array.<pbErpReplenishment.IReplenishmentItem>|null} [items] GenerateReplenishmentArgs items
+         */
+
+        /**
+         * Constructs a new GenerateReplenishmentArgs.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a GenerateReplenishmentArgs.
+         * @implements IGenerateReplenishmentArgs
+         * @constructor
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs=} [properties] Properties to set
+         */
+        function GenerateReplenishmentArgs(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GenerateReplenishmentArgs items.
+         * @member {Array.<pbErpReplenishment.IReplenishmentItem>} items
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @instance
+         */
+        GenerateReplenishmentArgs.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new GenerateReplenishmentArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs=} [properties] Properties to set
+         * @returns {pbErpReplenishment.GenerateReplenishmentArgs} GenerateReplenishmentArgs instance
+         */
+        GenerateReplenishmentArgs.create = function create(properties) {
+            return new GenerateReplenishmentArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GenerateReplenishmentArgs message. Does not implicitly {@link pbErpReplenishment.GenerateReplenishmentArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs} message GenerateReplenishmentArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GenerateReplenishmentArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbErpReplenishment.ReplenishmentItem.encode(message.items[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GenerateReplenishmentArgs message, length delimited. Does not implicitly {@link pbErpReplenishment.GenerateReplenishmentArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs} message GenerateReplenishmentArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GenerateReplenishmentArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GenerateReplenishmentArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.GenerateReplenishmentArgs} GenerateReplenishmentArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GenerateReplenishmentArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.GenerateReplenishmentArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbErpReplenishment.ReplenishmentItem.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GenerateReplenishmentArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.GenerateReplenishmentArgs} GenerateReplenishmentArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GenerateReplenishmentArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GenerateReplenishmentArgs message.
+         * @function verify
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GenerateReplenishmentArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbErpReplenishment.ReplenishmentItem.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GenerateReplenishmentArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.GenerateReplenishmentArgs} GenerateReplenishmentArgs
+         */
+        GenerateReplenishmentArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.GenerateReplenishmentArgs)
+                return object;
+            var message = new $root.pbErpReplenishment.GenerateReplenishmentArgs();
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbErpReplenishment.GenerateReplenishmentArgs.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbErpReplenishment.GenerateReplenishmentArgs.items: object expected");
+                    message.items[i] = $root.pbErpReplenishment.ReplenishmentItem.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GenerateReplenishmentArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {pbErpReplenishment.GenerateReplenishmentArgs} message GenerateReplenishmentArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GenerateReplenishmentArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbErpReplenishment.ReplenishmentItem.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this GenerateReplenishmentArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GenerateReplenishmentArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GenerateReplenishmentArgs
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.GenerateReplenishmentArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GenerateReplenishmentArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.GenerateReplenishmentArgs";
+        };
+
+        return GenerateReplenishmentArgs;
+    })();
+
+    pbErpReplenishment.GenerateReplenishmentReply = (function() {
+
+        /**
+         * Properties of a GenerateReplenishmentReply.
+         * @memberof pbErpReplenishment
+         * @interface IGenerateReplenishmentReply
+         * @property {pbcommon.EnumCode|null} [code] GenerateReplenishmentReply code
+         * @property {string|null} [msg] GenerateReplenishmentReply msg
+         * @property {number|null} [createdMO] GenerateReplenishmentReply createdMO
+         * @property {number|null} [createdPO] GenerateReplenishmentReply createdPO
+         */
+
+        /**
+         * Constructs a new GenerateReplenishmentReply.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a GenerateReplenishmentReply.
+         * @implements IGenerateReplenishmentReply
+         * @constructor
+         * @param {pbErpReplenishment.IGenerateReplenishmentReply=} [properties] Properties to set
+         */
+        function GenerateReplenishmentReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GenerateReplenishmentReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @instance
+         */
+        GenerateReplenishmentReply.prototype.code = 0;
+
+        /**
+         * GenerateReplenishmentReply msg.
+         * @member {string} msg
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @instance
+         */
+        GenerateReplenishmentReply.prototype.msg = "";
+
+        /**
+         * GenerateReplenishmentReply createdMO.
+         * @member {number} createdMO
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @instance
+         */
+        GenerateReplenishmentReply.prototype.createdMO = 0;
+
+        /**
+         * GenerateReplenishmentReply createdPO.
+         * @member {number} createdPO
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @instance
+         */
+        GenerateReplenishmentReply.prototype.createdPO = 0;
+
+        /**
+         * Creates a new GenerateReplenishmentReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentReply=} [properties] Properties to set
+         * @returns {pbErpReplenishment.GenerateReplenishmentReply} GenerateReplenishmentReply instance
+         */
+        GenerateReplenishmentReply.create = function create(properties) {
+            return new GenerateReplenishmentReply(properties);
+        };
+
+        /**
+         * Encodes the specified GenerateReplenishmentReply message. Does not implicitly {@link pbErpReplenishment.GenerateReplenishmentReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentReply} message GenerateReplenishmentReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GenerateReplenishmentReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.createdMO != null && Object.hasOwnProperty.call(message, "createdMO"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.createdMO);
+            if (message.createdPO != null && Object.hasOwnProperty.call(message, "createdPO"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.createdPO);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GenerateReplenishmentReply message, length delimited. Does not implicitly {@link pbErpReplenishment.GenerateReplenishmentReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {pbErpReplenishment.IGenerateReplenishmentReply} message GenerateReplenishmentReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GenerateReplenishmentReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GenerateReplenishmentReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpReplenishment.GenerateReplenishmentReply} GenerateReplenishmentReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GenerateReplenishmentReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpReplenishment.GenerateReplenishmentReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.createdMO = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.createdPO = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GenerateReplenishmentReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpReplenishment.GenerateReplenishmentReply} GenerateReplenishmentReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GenerateReplenishmentReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GenerateReplenishmentReply message.
+         * @function verify
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GenerateReplenishmentReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.createdMO != null && message.hasOwnProperty("createdMO"))
+                if (!$util.isInteger(message.createdMO))
+                    return "createdMO: integer expected";
+            if (message.createdPO != null && message.hasOwnProperty("createdPO"))
+                if (!$util.isInteger(message.createdPO))
+                    return "createdPO: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a GenerateReplenishmentReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpReplenishment.GenerateReplenishmentReply} GenerateReplenishmentReply
+         */
+        GenerateReplenishmentReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpReplenishment.GenerateReplenishmentReply)
+                return object;
+            var message = new $root.pbErpReplenishment.GenerateReplenishmentReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.createdMO != null)
+                message.createdMO = object.createdMO | 0;
+            if (object.createdPO != null)
+                message.createdPO = object.createdPO | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GenerateReplenishmentReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {pbErpReplenishment.GenerateReplenishmentReply} message GenerateReplenishmentReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GenerateReplenishmentReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.createdMO = 0;
+                object.createdPO = 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.createdMO != null && message.hasOwnProperty("createdMO"))
+                object.createdMO = message.createdMO;
+            if (message.createdPO != null && message.hasOwnProperty("createdPO"))
+                object.createdPO = message.createdPO;
+            return object;
+        };
+
+        /**
+         * Converts this GenerateReplenishmentReply to JSON.
+         * @function toJSON
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GenerateReplenishmentReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GenerateReplenishmentReply
+         * @function getTypeUrl
+         * @memberof pbErpReplenishment.GenerateReplenishmentReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GenerateReplenishmentReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpReplenishment.GenerateReplenishmentReply";
+        };
+
+        return GenerateReplenishmentReply;
+    })();
+
+    pbErpReplenishment.ReplenishmentService = (function() {
+
+        /**
+         * Constructs a new ReplenishmentService service.
+         * @memberof pbErpReplenishment
+         * @classdesc Represents a ReplenishmentService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function ReplenishmentService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (ReplenishmentService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = ReplenishmentService;
+
+        /**
+         * Creates new ReplenishmentService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {ReplenishmentService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        ReplenishmentService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbErpReplenishment.ReplenishmentService#findReplenishmentList}.
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @typedef FindReplenishmentListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpReplenishment.FindReplenishmentSuggestionsReply} [response] FindReplenishmentSuggestionsReply
+         */
+
+        /**
+         * Calls FindReplenishmentList.
+         * @function findReplenishmentList
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @instance
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs} request FindReplenishmentSuggestionsArgs message or plain object
+         * @param {pbErpReplenishment.ReplenishmentService.FindReplenishmentListCallback} callback Node-style callback called with the error, if any, and FindReplenishmentSuggestionsReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ReplenishmentService.prototype.findReplenishmentList = function findReplenishmentList(request, callback) {
+            return this.rpcCall(findReplenishmentList, $root.pbErpReplenishment.FindReplenishmentSuggestionsArgs, $root.pbErpReplenishment.FindReplenishmentSuggestionsReply, request, callback);
+        }, "name", { value: "FindReplenishmentList" });
+
+        /**
+         * Calls FindReplenishmentList.
+         * @function findReplenishmentList
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @instance
+         * @param {pbErpReplenishment.IFindReplenishmentSuggestionsArgs} request FindReplenishmentSuggestionsArgs message or plain object
+         * @returns {Promise<pbErpReplenishment.FindReplenishmentSuggestionsReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpReplenishment.ReplenishmentService#generateReplenishment}.
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @typedef GenerateReplenishmentCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpReplenishment.GenerateReplenishmentReply} [response] GenerateReplenishmentReply
+         */
+
+        /**
+         * Calls GenerateReplenishment.
+         * @function generateReplenishment
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @instance
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs} request GenerateReplenishmentArgs message or plain object
+         * @param {pbErpReplenishment.ReplenishmentService.GenerateReplenishmentCallback} callback Node-style callback called with the error, if any, and GenerateReplenishmentReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ReplenishmentService.prototype.generateReplenishment = function generateReplenishment(request, callback) {
+            return this.rpcCall(generateReplenishment, $root.pbErpReplenishment.GenerateReplenishmentArgs, $root.pbErpReplenishment.GenerateReplenishmentReply, request, callback);
+        }, "name", { value: "GenerateReplenishment" });
+
+        /**
+         * Calls GenerateReplenishment.
+         * @function generateReplenishment
+         * @memberof pbErpReplenishment.ReplenishmentService
+         * @instance
+         * @param {pbErpReplenishment.IGenerateReplenishmentArgs} request GenerateReplenishmentArgs message or plain object
+         * @returns {Promise<pbErpReplenishment.GenerateReplenishmentReply>} Promise
+         * @variation 2
+         */
+
+        return ReplenishmentService;
+    })();
+
+    return pbErpReplenishment;
 })();
 
 $root.pbStats = (function() {
