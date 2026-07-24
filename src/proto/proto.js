@@ -24644,6 +24644,676 @@ $root.pbOrganization = (function() {
         return ResetInviteCodeReply;
     })();
 
+    pbOrganization.FindOrgSessionArgs = (function() {
+
+        /**
+         * Properties of a FindOrgSessionArgs.
+         * @memberof pbOrganization
+         * @interface IFindOrgSessionArgs
+         * @property {number|Long|null} [orgId] FindOrgSessionArgs orgId
+         */
+
+        /**
+         * Constructs a new FindOrgSessionArgs.
+         * @memberof pbOrganization
+         * @classdesc Represents a FindOrgSessionArgs.
+         * @implements IFindOrgSessionArgs
+         * @constructor
+         * @param {pbOrganization.IFindOrgSessionArgs=} [properties] Properties to set
+         */
+        function FindOrgSessionArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindOrgSessionArgs orgId.
+         * @member {number|Long} orgId
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @instance
+         */
+        FindOrgSessionArgs.prototype.orgId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindOrgSessionArgs instance using the specified properties.
+         * @function create
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {pbOrganization.IFindOrgSessionArgs=} [properties] Properties to set
+         * @returns {pbOrganization.FindOrgSessionArgs} FindOrgSessionArgs instance
+         */
+        FindOrgSessionArgs.create = function create(properties) {
+            return new FindOrgSessionArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindOrgSessionArgs message. Does not implicitly {@link pbOrganization.FindOrgSessionArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {pbOrganization.IFindOrgSessionArgs} message FindOrgSessionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindOrgSessionArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.orgId != null && Object.hasOwnProperty.call(message, "orgId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.orgId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindOrgSessionArgs message, length delimited. Does not implicitly {@link pbOrganization.FindOrgSessionArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {pbOrganization.IFindOrgSessionArgs} message FindOrgSessionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindOrgSessionArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindOrgSessionArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbOrganization.FindOrgSessionArgs} FindOrgSessionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindOrgSessionArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbOrganization.FindOrgSessionArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.orgId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindOrgSessionArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbOrganization.FindOrgSessionArgs} FindOrgSessionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindOrgSessionArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindOrgSessionArgs message.
+         * @function verify
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindOrgSessionArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.orgId != null && message.hasOwnProperty("orgId"))
+                if (!$util.isInteger(message.orgId) && !(message.orgId && $util.isInteger(message.orgId.low) && $util.isInteger(message.orgId.high)))
+                    return "orgId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindOrgSessionArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbOrganization.FindOrgSessionArgs} FindOrgSessionArgs
+         */
+        FindOrgSessionArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbOrganization.FindOrgSessionArgs)
+                return object;
+            var message = new $root.pbOrganization.FindOrgSessionArgs();
+            if (object.orgId != null)
+                if ($util.Long)
+                    (message.orgId = $util.Long.fromValue(object.orgId)).unsigned = false;
+                else if (typeof object.orgId === "string")
+                    message.orgId = parseInt(object.orgId, 10);
+                else if (typeof object.orgId === "number")
+                    message.orgId = object.orgId;
+                else if (typeof object.orgId === "object")
+                    message.orgId = new $util.LongBits(object.orgId.low >>> 0, object.orgId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindOrgSessionArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {pbOrganization.FindOrgSessionArgs} message FindOrgSessionArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindOrgSessionArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.orgId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.orgId = options.longs === String ? "0" : 0;
+            if (message.orgId != null && message.hasOwnProperty("orgId"))
+                if (typeof message.orgId === "number")
+                    object.orgId = options.longs === String ? String(message.orgId) : message.orgId;
+                else
+                    object.orgId = options.longs === String ? $util.Long.prototype.toString.call(message.orgId) : options.longs === Number ? new $util.LongBits(message.orgId.low >>> 0, message.orgId.high >>> 0).toNumber() : message.orgId;
+            return object;
+        };
+
+        /**
+         * Converts this FindOrgSessionArgs to JSON.
+         * @function toJSON
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindOrgSessionArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindOrgSessionArgs
+         * @function getTypeUrl
+         * @memberof pbOrganization.FindOrgSessionArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindOrgSessionArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbOrganization.FindOrgSessionArgs";
+        };
+
+        return FindOrgSessionArgs;
+    })();
+
+    pbOrganization.FindOrgSessionReply = (function() {
+
+        /**
+         * Properties of a FindOrgSessionReply.
+         * @memberof pbOrganization
+         * @interface IFindOrgSessionReply
+         * @property {pbcommon.EnumCode|null} [code] FindOrgSessionReply code
+         * @property {string|null} [msg] FindOrgSessionReply msg
+         * @property {string|null} [sessionId] FindOrgSessionReply sessionId
+         */
+
+        /**
+         * Constructs a new FindOrgSessionReply.
+         * @memberof pbOrganization
+         * @classdesc Represents a FindOrgSessionReply.
+         * @implements IFindOrgSessionReply
+         * @constructor
+         * @param {pbOrganization.IFindOrgSessionReply=} [properties] Properties to set
+         */
+        function FindOrgSessionReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindOrgSessionReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @instance
+         */
+        FindOrgSessionReply.prototype.code = 0;
+
+        /**
+         * FindOrgSessionReply msg.
+         * @member {string} msg
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @instance
+         */
+        FindOrgSessionReply.prototype.msg = "";
+
+        /**
+         * FindOrgSessionReply sessionId.
+         * @member {string} sessionId
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @instance
+         */
+        FindOrgSessionReply.prototype.sessionId = "";
+
+        /**
+         * Creates a new FindOrgSessionReply instance using the specified properties.
+         * @function create
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {pbOrganization.IFindOrgSessionReply=} [properties] Properties to set
+         * @returns {pbOrganization.FindOrgSessionReply} FindOrgSessionReply instance
+         */
+        FindOrgSessionReply.create = function create(properties) {
+            return new FindOrgSessionReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindOrgSessionReply message. Does not implicitly {@link pbOrganization.FindOrgSessionReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {pbOrganization.IFindOrgSessionReply} message FindOrgSessionReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindOrgSessionReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.sessionId != null && Object.hasOwnProperty.call(message, "sessionId"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.sessionId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindOrgSessionReply message, length delimited. Does not implicitly {@link pbOrganization.FindOrgSessionReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {pbOrganization.IFindOrgSessionReply} message FindOrgSessionReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindOrgSessionReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindOrgSessionReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbOrganization.FindOrgSessionReply} FindOrgSessionReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindOrgSessionReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbOrganization.FindOrgSessionReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.sessionId = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindOrgSessionReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbOrganization.FindOrgSessionReply} FindOrgSessionReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindOrgSessionReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindOrgSessionReply message.
+         * @function verify
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindOrgSessionReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.sessionId != null && message.hasOwnProperty("sessionId"))
+                if (!$util.isString(message.sessionId))
+                    return "sessionId: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindOrgSessionReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbOrganization.FindOrgSessionReply} FindOrgSessionReply
+         */
+        FindOrgSessionReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbOrganization.FindOrgSessionReply)
+                return object;
+            var message = new $root.pbOrganization.FindOrgSessionReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.sessionId != null)
+                message.sessionId = String(object.sessionId);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindOrgSessionReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {pbOrganization.FindOrgSessionReply} message FindOrgSessionReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindOrgSessionReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.sessionId = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.sessionId != null && message.hasOwnProperty("sessionId"))
+                object.sessionId = message.sessionId;
+            return object;
+        };
+
+        /**
+         * Converts this FindOrgSessionReply to JSON.
+         * @function toJSON
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindOrgSessionReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindOrgSessionReply
+         * @function getTypeUrl
+         * @memberof pbOrganization.FindOrgSessionReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindOrgSessionReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbOrganization.FindOrgSessionReply";
+        };
+
+        return FindOrgSessionReply;
+    })();
+
     pbOrganization.OrganizationService = (function() {
 
         /**
@@ -25168,6 +25838,39 @@ $root.pbOrganization = (function() {
          * @instance
          * @param {pbcommon.IIdArgs} request IdArgs message or plain object
          * @returns {Promise<pbOrganization.GetInviteCodeReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbOrganization.OrganizationService#findOrgSession}.
+         * @memberof pbOrganization.OrganizationService
+         * @typedef FindOrgSessionCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbOrganization.FindOrgSessionReply} [response] FindOrgSessionReply
+         */
+
+        /**
+         * Calls FindOrgSession.
+         * @function findOrgSession
+         * @memberof pbOrganization.OrganizationService
+         * @instance
+         * @param {pbOrganization.IFindOrgSessionArgs} request FindOrgSessionArgs message or plain object
+         * @param {pbOrganization.OrganizationService.FindOrgSessionCallback} callback Node-style callback called with the error, if any, and FindOrgSessionReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(OrganizationService.prototype.findOrgSession = function findOrgSession(request, callback) {
+            return this.rpcCall(findOrgSession, $root.pbOrganization.FindOrgSessionArgs, $root.pbOrganization.FindOrgSessionReply, request, callback);
+        }, "name", { value: "FindOrgSession" });
+
+        /**
+         * Calls FindOrgSession.
+         * @function findOrgSession
+         * @memberof pbOrganization.OrganizationService
+         * @instance
+         * @param {pbOrganization.IFindOrgSessionArgs} request FindOrgSessionArgs message or plain object
+         * @returns {Promise<pbOrganization.FindOrgSessionReply>} Promise
          * @variation 2
          */
 
