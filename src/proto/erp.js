@@ -23887,6 +23887,7 @@ $root.pbErpProduction = (function() {
          * @property {number|null} [cost] ProductionOrderModel cost
          * @property {number|Long|null} [sourceLocationId] ProductionOrderModel sourceLocationId
          * @property {number|Long|null} [targetLocationId] ProductionOrderModel targetLocationId
+         * @property {string|null} [bomSnapshot] ProductionOrderModel bomSnapshot
          */
 
         /**
@@ -24089,6 +24090,14 @@ $root.pbErpProduction = (function() {
         ProductionOrderModel.prototype.targetLocationId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
 
         /**
+         * ProductionOrderModel bomSnapshot.
+         * @member {string} bomSnapshot
+         * @memberof pbErpProduction.ProductionOrderModel
+         * @instance
+         */
+        ProductionOrderModel.prototype.bomSnapshot = "";
+
+        /**
          * Creates a new ProductionOrderModel instance using the specified properties.
          * @function create
          * @memberof pbErpProduction.ProductionOrderModel
@@ -24158,6 +24167,8 @@ $root.pbErpProduction = (function() {
                 writer.uint32(/* id 22, wireType 0 =*/176).int64(message.sourceLocationId);
             if (message.targetLocationId != null && Object.hasOwnProperty.call(message, "targetLocationId"))
                 writer.uint32(/* id 23, wireType 0 =*/184).int64(message.targetLocationId);
+            if (message.bomSnapshot != null && Object.hasOwnProperty.call(message, "bomSnapshot"))
+                writer.uint32(/* id 24, wireType 2 =*/194).string(message.bomSnapshot);
             return writer;
         };
 
@@ -24286,6 +24297,10 @@ $root.pbErpProduction = (function() {
                         message.targetLocationId = reader.int64();
                         break;
                     }
+                case 24: {
+                        message.bomSnapshot = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -24407,6 +24422,9 @@ $root.pbErpProduction = (function() {
             if (message.targetLocationId != null && message.hasOwnProperty("targetLocationId"))
                 if (!$util.isInteger(message.targetLocationId) && !(message.targetLocationId && $util.isInteger(message.targetLocationId.low) && $util.isInteger(message.targetLocationId.high)))
                     return "targetLocationId: integer|Long expected";
+            if (message.bomSnapshot != null && message.hasOwnProperty("bomSnapshot"))
+                if (!$util.isString(message.bomSnapshot))
+                    return "bomSnapshot: string expected";
             return null;
         };
 
@@ -24573,6 +24591,8 @@ $root.pbErpProduction = (function() {
                     message.targetLocationId = object.targetLocationId;
                 else if (typeof object.targetLocationId === "object")
                     message.targetLocationId = new $util.LongBits(object.targetLocationId.low >>> 0, object.targetLocationId.high >>> 0).toNumber();
+            if (object.bomSnapshot != null)
+                message.bomSnapshot = String(object.bomSnapshot);
             return message;
         };
 
@@ -24641,6 +24661,7 @@ $root.pbErpProduction = (function() {
                     object.targetLocationId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                 } else
                     object.targetLocationId = options.longs === String ? "0" : 0;
+                object.bomSnapshot = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -24709,6 +24730,8 @@ $root.pbErpProduction = (function() {
                     object.targetLocationId = options.longs === String ? String(message.targetLocationId) : message.targetLocationId;
                 else
                     object.targetLocationId = options.longs === String ? $util.Long.prototype.toString.call(message.targetLocationId) : options.longs === Number ? new $util.LongBits(message.targetLocationId.low >>> 0, message.targetLocationId.high >>> 0).toNumber() : message.targetLocationId;
+            if (message.bomSnapshot != null && message.hasOwnProperty("bomSnapshot"))
+                object.bomSnapshot = message.bomSnapshot;
             return object;
         };
 
