@@ -101,3 +101,15 @@ export function findCategoryList(data) {
   })
 }
 
+// 产品搜索（首页统一搜索 / 文章-产品关联多选远程搜索用）
+// 走 erp RLS 直查，admin-web 不显式传 companyId（与其它 erp 接口一致；如后台需要可后续补传）
+export function listProductsForSearch(data) {
+  var buffer = protoErp.pbErpProduct.ListProductsForSearchArgs.encode(data).finish().slice().buffer
+  return request({
+    url: '/v2/productService/listProductsForSearch',
+    method: 'post',
+    buffer,
+    pb: 'pbErpProduct.ListProductsForSearchReply'
+  })
+}
+

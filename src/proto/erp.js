@@ -16889,7 +16889,2207 @@ $root.pbErpProduct = (function() {
          * @variation 2
          */
 
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#listProductsForSearch}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef ListProductsForSearchCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpProduct.ListProductsForSearchReply} [response] ListProductsForSearchReply
+         */
+
+        /**
+         * Calls ListProductsForSearch.
+         * @function listProductsForSearch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IListProductsForSearchArgs} request ListProductsForSearchArgs message or plain object
+         * @param {pbErpProduct.ProductService.ListProductsForSearchCallback} callback Node-style callback called with the error, if any, and ListProductsForSearchReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.listProductsForSearch = function listProductsForSearch(request, callback) {
+            return this.rpcCall(listProductsForSearch, $root.pbErpProduct.ListProductsForSearchArgs, $root.pbErpProduct.ListProductsForSearchReply, request, callback);
+        }, "name", { value: "ListProductsForSearch" });
+
+        /**
+         * Calls ListProductsForSearch.
+         * @function listProductsForSearch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IListProductsForSearchArgs} request ListProductsForSearchArgs message or plain object
+         * @returns {Promise<pbErpProduct.ListProductsForSearchReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpProduct.ProductService#listSkusForSearch}.
+         * @memberof pbErpProduct.ProductService
+         * @typedef ListSkusForSearchCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpProduct.ListSkusForSearchReply} [response] ListSkusForSearchReply
+         */
+
+        /**
+         * Calls ListSkusForSearch.
+         * @function listSkusForSearch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IListSkusForSearchArgs} request ListSkusForSearchArgs message or plain object
+         * @param {pbErpProduct.ProductService.ListSkusForSearchCallback} callback Node-style callback called with the error, if any, and ListSkusForSearchReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductService.prototype.listSkusForSearch = function listSkusForSearch(request, callback) {
+            return this.rpcCall(listSkusForSearch, $root.pbErpProduct.ListSkusForSearchArgs, $root.pbErpProduct.ListSkusForSearchReply, request, callback);
+        }, "name", { value: "ListSkusForSearch" });
+
+        /**
+         * Calls ListSkusForSearch.
+         * @function listSkusForSearch
+         * @memberof pbErpProduct.ProductService
+         * @instance
+         * @param {pbErpProduct.IListSkusForSearchArgs} request ListSkusForSearchArgs message or plain object
+         * @returns {Promise<pbErpProduct.ListSkusForSearchReply>} Promise
+         * @variation 2
+         */
+
         return ProductService;
+    })();
+
+    pbErpProduct.ProductSearchHit = (function() {
+
+        /**
+         * Properties of a ProductSearchHit.
+         * @memberof pbErpProduct
+         * @interface IProductSearchHit
+         * @property {number|Long|null} [id] ProductSearchHit id
+         * @property {string|null} [name] ProductSearchHit name
+         * @property {string|null} [code] ProductSearchHit code
+         * @property {string|null} [cover] ProductSearchHit cover
+         * @property {number|null} [score] ProductSearchHit score
+         */
+
+        /**
+         * Constructs a new ProductSearchHit.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ProductSearchHit.
+         * @implements IProductSearchHit
+         * @constructor
+         * @param {pbErpProduct.IProductSearchHit=} [properties] Properties to set
+         */
+        function ProductSearchHit(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ProductSearchHit id.
+         * @member {number|Long} id
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         */
+        ProductSearchHit.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSearchHit name.
+         * @member {string} name
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         */
+        ProductSearchHit.prototype.name = "";
+
+        /**
+         * ProductSearchHit code.
+         * @member {string} code
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         */
+        ProductSearchHit.prototype.code = "";
+
+        /**
+         * ProductSearchHit cover.
+         * @member {string} cover
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         */
+        ProductSearchHit.prototype.cover = "";
+
+        /**
+         * ProductSearchHit score.
+         * @member {number} score
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         */
+        ProductSearchHit.prototype.score = 0;
+
+        /**
+         * Creates a new ProductSearchHit instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {pbErpProduct.IProductSearchHit=} [properties] Properties to set
+         * @returns {pbErpProduct.ProductSearchHit} ProductSearchHit instance
+         */
+        ProductSearchHit.create = function create(properties) {
+            return new ProductSearchHit(properties);
+        };
+
+        /**
+         * Encodes the specified ProductSearchHit message. Does not implicitly {@link pbErpProduct.ProductSearchHit.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {pbErpProduct.IProductSearchHit} message ProductSearchHit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSearchHit.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.name);
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.code);
+            if (message.cover != null && Object.hasOwnProperty.call(message, "cover"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.cover);
+            if (message.score != null && Object.hasOwnProperty.call(message, "score"))
+                writer.uint32(/* id 5, wireType 5 =*/45).float(message.score);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ProductSearchHit message, length delimited. Does not implicitly {@link pbErpProduct.ProductSearchHit.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {pbErpProduct.IProductSearchHit} message ProductSearchHit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSearchHit.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ProductSearchHit message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ProductSearchHit} ProductSearchHit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSearchHit.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ProductSearchHit();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.name = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.code = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.cover = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.score = reader.float();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ProductSearchHit message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ProductSearchHit} ProductSearchHit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSearchHit.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ProductSearchHit message.
+         * @function verify
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ProductSearchHit.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.name != null && message.hasOwnProperty("name"))
+                if (!$util.isString(message.name))
+                    return "name: string expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                if (!$util.isString(message.code))
+                    return "code: string expected";
+            if (message.cover != null && message.hasOwnProperty("cover"))
+                if (!$util.isString(message.cover))
+                    return "cover: string expected";
+            if (message.score != null && message.hasOwnProperty("score"))
+                if (typeof message.score !== "number")
+                    return "score: number expected";
+            return null;
+        };
+
+        /**
+         * Creates a ProductSearchHit message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ProductSearchHit} ProductSearchHit
+         */
+        ProductSearchHit.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ProductSearchHit)
+                return object;
+            var message = new $root.pbErpProduct.ProductSearchHit();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.name != null)
+                message.name = String(object.name);
+            if (object.code != null)
+                message.code = String(object.code);
+            if (object.cover != null)
+                message.cover = String(object.cover);
+            if (object.score != null)
+                message.score = Number(object.score);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ProductSearchHit message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {pbErpProduct.ProductSearchHit} message ProductSearchHit
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ProductSearchHit.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.name = "";
+                object.code = "";
+                object.cover = "";
+                object.score = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.name != null && message.hasOwnProperty("name"))
+                object.name = message.name;
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = message.code;
+            if (message.cover != null && message.hasOwnProperty("cover"))
+                object.cover = message.cover;
+            if (message.score != null && message.hasOwnProperty("score"))
+                object.score = options.json && !isFinite(message.score) ? String(message.score) : message.score;
+            return object;
+        };
+
+        /**
+         * Converts this ProductSearchHit to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ProductSearchHit
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ProductSearchHit.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ProductSearchHit
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ProductSearchHit
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ProductSearchHit.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ProductSearchHit";
+        };
+
+        return ProductSearchHit;
+    })();
+
+    pbErpProduct.SkuSearchHit = (function() {
+
+        /**
+         * Properties of a SkuSearchHit.
+         * @memberof pbErpProduct
+         * @interface ISkuSearchHit
+         * @property {number|Long|null} [id] SkuSearchHit id
+         * @property {number|Long|null} [productId] SkuSearchHit productId
+         * @property {string|null} [name] SkuSearchHit name
+         * @property {string|null} [code] SkuSearchHit code
+         * @property {number|null} [score] SkuSearchHit score
+         * @property {string|null} [productName] SkuSearchHit productName
+         * @property {string|null} [productCode] SkuSearchHit productCode
+         */
+
+        /**
+         * Constructs a new SkuSearchHit.
+         * @memberof pbErpProduct
+         * @classdesc Represents a SkuSearchHit.
+         * @implements ISkuSearchHit
+         * @constructor
+         * @param {pbErpProduct.ISkuSearchHit=} [properties] Properties to set
+         */
+        function SkuSearchHit(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SkuSearchHit id.
+         * @member {number|Long} id
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SkuSearchHit productId.
+         * @member {number|Long} productId
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.productId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SkuSearchHit name.
+         * @member {string} name
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.name = "";
+
+        /**
+         * SkuSearchHit code.
+         * @member {string} code
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.code = "";
+
+        /**
+         * SkuSearchHit score.
+         * @member {number} score
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.score = 0;
+
+        /**
+         * SkuSearchHit productName.
+         * @member {string} productName
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.productName = "";
+
+        /**
+         * SkuSearchHit productCode.
+         * @member {string} productCode
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         */
+        SkuSearchHit.prototype.productCode = "";
+
+        /**
+         * Creates a new SkuSearchHit instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {pbErpProduct.ISkuSearchHit=} [properties] Properties to set
+         * @returns {pbErpProduct.SkuSearchHit} SkuSearchHit instance
+         */
+        SkuSearchHit.create = function create(properties) {
+            return new SkuSearchHit(properties);
+        };
+
+        /**
+         * Encodes the specified SkuSearchHit message. Does not implicitly {@link pbErpProduct.SkuSearchHit.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {pbErpProduct.ISkuSearchHit} message SkuSearchHit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SkuSearchHit.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.productId != null && Object.hasOwnProperty.call(message, "productId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.productId);
+            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.name);
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.code);
+            if (message.score != null && Object.hasOwnProperty.call(message, "score"))
+                writer.uint32(/* id 5, wireType 5 =*/45).float(message.score);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.productName);
+            if (message.productCode != null && Object.hasOwnProperty.call(message, "productCode"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.productCode);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SkuSearchHit message, length delimited. Does not implicitly {@link pbErpProduct.SkuSearchHit.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {pbErpProduct.ISkuSearchHit} message SkuSearchHit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SkuSearchHit.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SkuSearchHit message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.SkuSearchHit} SkuSearchHit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SkuSearchHit.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.SkuSearchHit();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.productId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.name = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.code = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.score = reader.float();
+                        break;
+                    }
+                case 6: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.productCode = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SkuSearchHit message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.SkuSearchHit} SkuSearchHit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SkuSearchHit.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SkuSearchHit message.
+         * @function verify
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SkuSearchHit.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (!$util.isInteger(message.productId) && !(message.productId && $util.isInteger(message.productId.low) && $util.isInteger(message.productId.high)))
+                    return "productId: integer|Long expected";
+            if (message.name != null && message.hasOwnProperty("name"))
+                if (!$util.isString(message.name))
+                    return "name: string expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                if (!$util.isString(message.code))
+                    return "code: string expected";
+            if (message.score != null && message.hasOwnProperty("score"))
+                if (typeof message.score !== "number")
+                    return "score: number expected";
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                if (!$util.isString(message.productCode))
+                    return "productCode: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a SkuSearchHit message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.SkuSearchHit} SkuSearchHit
+         */
+        SkuSearchHit.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.SkuSearchHit)
+                return object;
+            var message = new $root.pbErpProduct.SkuSearchHit();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.productId != null)
+                if ($util.Long)
+                    (message.productId = $util.Long.fromValue(object.productId)).unsigned = false;
+                else if (typeof object.productId === "string")
+                    message.productId = parseInt(object.productId, 10);
+                else if (typeof object.productId === "number")
+                    message.productId = object.productId;
+                else if (typeof object.productId === "object")
+                    message.productId = new $util.LongBits(object.productId.low >>> 0, object.productId.high >>> 0).toNumber();
+            if (object.name != null)
+                message.name = String(object.name);
+            if (object.code != null)
+                message.code = String(object.code);
+            if (object.score != null)
+                message.score = Number(object.score);
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.productCode != null)
+                message.productCode = String(object.productCode);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SkuSearchHit message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {pbErpProduct.SkuSearchHit} message SkuSearchHit
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SkuSearchHit.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.productId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.productId = options.longs === String ? "0" : 0;
+                object.name = "";
+                object.code = "";
+                object.score = 0;
+                object.productName = "";
+                object.productCode = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.productId != null && message.hasOwnProperty("productId"))
+                if (typeof message.productId === "number")
+                    object.productId = options.longs === String ? String(message.productId) : message.productId;
+                else
+                    object.productId = options.longs === String ? $util.Long.prototype.toString.call(message.productId) : options.longs === Number ? new $util.LongBits(message.productId.low >>> 0, message.productId.high >>> 0).toNumber() : message.productId;
+            if (message.name != null && message.hasOwnProperty("name"))
+                object.name = message.name;
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = message.code;
+            if (message.score != null && message.hasOwnProperty("score"))
+                object.score = options.json && !isFinite(message.score) ? String(message.score) : message.score;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.productCode != null && message.hasOwnProperty("productCode"))
+                object.productCode = message.productCode;
+            return object;
+        };
+
+        /**
+         * Converts this SkuSearchHit to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.SkuSearchHit
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SkuSearchHit.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SkuSearchHit
+         * @function getTypeUrl
+         * @memberof pbErpProduct.SkuSearchHit
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SkuSearchHit.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.SkuSearchHit";
+        };
+
+        return SkuSearchHit;
+    })();
+
+    pbErpProduct.ListProductsForSearchArgs = (function() {
+
+        /**
+         * Properties of a ListProductsForSearchArgs.
+         * @memberof pbErpProduct
+         * @interface IListProductsForSearchArgs
+         * @property {string|null} [keyword] ListProductsForSearchArgs keyword
+         * @property {string|null} [companyId] ListProductsForSearchArgs companyId
+         * @property {number|null} [limit] ListProductsForSearchArgs limit
+         */
+
+        /**
+         * Constructs a new ListProductsForSearchArgs.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ListProductsForSearchArgs.
+         * @implements IListProductsForSearchArgs
+         * @constructor
+         * @param {pbErpProduct.IListProductsForSearchArgs=} [properties] Properties to set
+         */
+        function ListProductsForSearchArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListProductsForSearchArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @instance
+         */
+        ListProductsForSearchArgs.prototype.keyword = "";
+
+        /**
+         * ListProductsForSearchArgs companyId.
+         * @member {string} companyId
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @instance
+         */
+        ListProductsForSearchArgs.prototype.companyId = "";
+
+        /**
+         * ListProductsForSearchArgs limit.
+         * @member {number} limit
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @instance
+         */
+        ListProductsForSearchArgs.prototype.limit = 0;
+
+        /**
+         * Creates a new ListProductsForSearchArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchArgs=} [properties] Properties to set
+         * @returns {pbErpProduct.ListProductsForSearchArgs} ListProductsForSearchArgs instance
+         */
+        ListProductsForSearchArgs.create = function create(properties) {
+            return new ListProductsForSearchArgs(properties);
+        };
+
+        /**
+         * Encodes the specified ListProductsForSearchArgs message. Does not implicitly {@link pbErpProduct.ListProductsForSearchArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchArgs} message ListProductsForSearchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListProductsForSearchArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.keyword);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.companyId);
+            if (message.limit != null && Object.hasOwnProperty.call(message, "limit"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.limit);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListProductsForSearchArgs message, length delimited. Does not implicitly {@link pbErpProduct.ListProductsForSearchArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchArgs} message ListProductsForSearchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListProductsForSearchArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListProductsForSearchArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ListProductsForSearchArgs} ListProductsForSearchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListProductsForSearchArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ListProductsForSearchArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.limit = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListProductsForSearchArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ListProductsForSearchArgs} ListProductsForSearchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListProductsForSearchArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListProductsForSearchArgs message.
+         * @function verify
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListProductsForSearchArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isString(message.companyId))
+                    return "companyId: string expected";
+            if (message.limit != null && message.hasOwnProperty("limit"))
+                if (!$util.isInteger(message.limit))
+                    return "limit: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ListProductsForSearchArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ListProductsForSearchArgs} ListProductsForSearchArgs
+         */
+        ListProductsForSearchArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ListProductsForSearchArgs)
+                return object;
+            var message = new $root.pbErpProduct.ListProductsForSearchArgs();
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            if (object.companyId != null)
+                message.companyId = String(object.companyId);
+            if (object.limit != null)
+                message.limit = object.limit | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListProductsForSearchArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {pbErpProduct.ListProductsForSearchArgs} message ListProductsForSearchArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListProductsForSearchArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.keyword = "";
+                object.companyId = "";
+                object.limit = 0;
+            }
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                object.companyId = message.companyId;
+            if (message.limit != null && message.hasOwnProperty("limit"))
+                object.limit = message.limit;
+            return object;
+        };
+
+        /**
+         * Converts this ListProductsForSearchArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListProductsForSearchArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListProductsForSearchArgs
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ListProductsForSearchArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListProductsForSearchArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ListProductsForSearchArgs";
+        };
+
+        return ListProductsForSearchArgs;
+    })();
+
+    pbErpProduct.ListProductsForSearchReply = (function() {
+
+        /**
+         * Properties of a ListProductsForSearchReply.
+         * @memberof pbErpProduct
+         * @interface IListProductsForSearchReply
+         * @property {pbcommon.EnumCode|null} [code] ListProductsForSearchReply code
+         * @property {string|null} [msg] ListProductsForSearchReply msg
+         * @property {Array.<pbErpProduct.IProductSearchHit>|null} [items] ListProductsForSearchReply items
+         */
+
+        /**
+         * Constructs a new ListProductsForSearchReply.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ListProductsForSearchReply.
+         * @implements IListProductsForSearchReply
+         * @constructor
+         * @param {pbErpProduct.IListProductsForSearchReply=} [properties] Properties to set
+         */
+        function ListProductsForSearchReply(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListProductsForSearchReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @instance
+         */
+        ListProductsForSearchReply.prototype.code = 0;
+
+        /**
+         * ListProductsForSearchReply msg.
+         * @member {string} msg
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @instance
+         */
+        ListProductsForSearchReply.prototype.msg = "";
+
+        /**
+         * ListProductsForSearchReply items.
+         * @member {Array.<pbErpProduct.IProductSearchHit>} items
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @instance
+         */
+        ListProductsForSearchReply.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new ListProductsForSearchReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchReply=} [properties] Properties to set
+         * @returns {pbErpProduct.ListProductsForSearchReply} ListProductsForSearchReply instance
+         */
+        ListProductsForSearchReply.create = function create(properties) {
+            return new ListProductsForSearchReply(properties);
+        };
+
+        /**
+         * Encodes the specified ListProductsForSearchReply message. Does not implicitly {@link pbErpProduct.ListProductsForSearchReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchReply} message ListProductsForSearchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListProductsForSearchReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbErpProduct.ProductSearchHit.encode(message.items[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListProductsForSearchReply message, length delimited. Does not implicitly {@link pbErpProduct.ListProductsForSearchReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {pbErpProduct.IListProductsForSearchReply} message ListProductsForSearchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListProductsForSearchReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListProductsForSearchReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ListProductsForSearchReply} ListProductsForSearchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListProductsForSearchReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ListProductsForSearchReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbErpProduct.ProductSearchHit.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListProductsForSearchReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ListProductsForSearchReply} ListProductsForSearchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListProductsForSearchReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListProductsForSearchReply message.
+         * @function verify
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListProductsForSearchReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbErpProduct.ProductSearchHit.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ListProductsForSearchReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ListProductsForSearchReply} ListProductsForSearchReply
+         */
+        ListProductsForSearchReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ListProductsForSearchReply)
+                return object;
+            var message = new $root.pbErpProduct.ListProductsForSearchReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbErpProduct.ListProductsForSearchReply.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbErpProduct.ListProductsForSearchReply.items: object expected");
+                    message.items[i] = $root.pbErpProduct.ProductSearchHit.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListProductsForSearchReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {pbErpProduct.ListProductsForSearchReply} message ListProductsForSearchReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListProductsForSearchReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbErpProduct.ProductSearchHit.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this ListProductsForSearchReply to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListProductsForSearchReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListProductsForSearchReply
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ListProductsForSearchReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListProductsForSearchReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ListProductsForSearchReply";
+        };
+
+        return ListProductsForSearchReply;
+    })();
+
+    pbErpProduct.ListSkusForSearchArgs = (function() {
+
+        /**
+         * Properties of a ListSkusForSearchArgs.
+         * @memberof pbErpProduct
+         * @interface IListSkusForSearchArgs
+         * @property {string|null} [keyword] ListSkusForSearchArgs keyword
+         * @property {string|null} [companyId] ListSkusForSearchArgs companyId
+         * @property {number|null} [limit] ListSkusForSearchArgs limit
+         */
+
+        /**
+         * Constructs a new ListSkusForSearchArgs.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ListSkusForSearchArgs.
+         * @implements IListSkusForSearchArgs
+         * @constructor
+         * @param {pbErpProduct.IListSkusForSearchArgs=} [properties] Properties to set
+         */
+        function ListSkusForSearchArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListSkusForSearchArgs keyword.
+         * @member {string} keyword
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @instance
+         */
+        ListSkusForSearchArgs.prototype.keyword = "";
+
+        /**
+         * ListSkusForSearchArgs companyId.
+         * @member {string} companyId
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @instance
+         */
+        ListSkusForSearchArgs.prototype.companyId = "";
+
+        /**
+         * ListSkusForSearchArgs limit.
+         * @member {number} limit
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @instance
+         */
+        ListSkusForSearchArgs.prototype.limit = 0;
+
+        /**
+         * Creates a new ListSkusForSearchArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchArgs=} [properties] Properties to set
+         * @returns {pbErpProduct.ListSkusForSearchArgs} ListSkusForSearchArgs instance
+         */
+        ListSkusForSearchArgs.create = function create(properties) {
+            return new ListSkusForSearchArgs(properties);
+        };
+
+        /**
+         * Encodes the specified ListSkusForSearchArgs message. Does not implicitly {@link pbErpProduct.ListSkusForSearchArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchArgs} message ListSkusForSearchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSkusForSearchArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.keyword != null && Object.hasOwnProperty.call(message, "keyword"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.keyword);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.companyId);
+            if (message.limit != null && Object.hasOwnProperty.call(message, "limit"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.limit);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListSkusForSearchArgs message, length delimited. Does not implicitly {@link pbErpProduct.ListSkusForSearchArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchArgs} message ListSkusForSearchArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSkusForSearchArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListSkusForSearchArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ListSkusForSearchArgs} ListSkusForSearchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSkusForSearchArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ListSkusForSearchArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.keyword = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.limit = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListSkusForSearchArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ListSkusForSearchArgs} ListSkusForSearchArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSkusForSearchArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListSkusForSearchArgs message.
+         * @function verify
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListSkusForSearchArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                if (!$util.isString(message.keyword))
+                    return "keyword: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isString(message.companyId))
+                    return "companyId: string expected";
+            if (message.limit != null && message.hasOwnProperty("limit"))
+                if (!$util.isInteger(message.limit))
+                    return "limit: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ListSkusForSearchArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ListSkusForSearchArgs} ListSkusForSearchArgs
+         */
+        ListSkusForSearchArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ListSkusForSearchArgs)
+                return object;
+            var message = new $root.pbErpProduct.ListSkusForSearchArgs();
+            if (object.keyword != null)
+                message.keyword = String(object.keyword);
+            if (object.companyId != null)
+                message.companyId = String(object.companyId);
+            if (object.limit != null)
+                message.limit = object.limit | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListSkusForSearchArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {pbErpProduct.ListSkusForSearchArgs} message ListSkusForSearchArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListSkusForSearchArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.keyword = "";
+                object.companyId = "";
+                object.limit = 0;
+            }
+            if (message.keyword != null && message.hasOwnProperty("keyword"))
+                object.keyword = message.keyword;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                object.companyId = message.companyId;
+            if (message.limit != null && message.hasOwnProperty("limit"))
+                object.limit = message.limit;
+            return object;
+        };
+
+        /**
+         * Converts this ListSkusForSearchArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListSkusForSearchArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListSkusForSearchArgs
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ListSkusForSearchArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListSkusForSearchArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ListSkusForSearchArgs";
+        };
+
+        return ListSkusForSearchArgs;
+    })();
+
+    pbErpProduct.ListSkusForSearchReply = (function() {
+
+        /**
+         * Properties of a ListSkusForSearchReply.
+         * @memberof pbErpProduct
+         * @interface IListSkusForSearchReply
+         * @property {pbcommon.EnumCode|null} [code] ListSkusForSearchReply code
+         * @property {string|null} [msg] ListSkusForSearchReply msg
+         * @property {Array.<pbErpProduct.ISkuSearchHit>|null} [items] ListSkusForSearchReply items
+         */
+
+        /**
+         * Constructs a new ListSkusForSearchReply.
+         * @memberof pbErpProduct
+         * @classdesc Represents a ListSkusForSearchReply.
+         * @implements IListSkusForSearchReply
+         * @constructor
+         * @param {pbErpProduct.IListSkusForSearchReply=} [properties] Properties to set
+         */
+        function ListSkusForSearchReply(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListSkusForSearchReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @instance
+         */
+        ListSkusForSearchReply.prototype.code = 0;
+
+        /**
+         * ListSkusForSearchReply msg.
+         * @member {string} msg
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @instance
+         */
+        ListSkusForSearchReply.prototype.msg = "";
+
+        /**
+         * ListSkusForSearchReply items.
+         * @member {Array.<pbErpProduct.ISkuSearchHit>} items
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @instance
+         */
+        ListSkusForSearchReply.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new ListSkusForSearchReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchReply=} [properties] Properties to set
+         * @returns {pbErpProduct.ListSkusForSearchReply} ListSkusForSearchReply instance
+         */
+        ListSkusForSearchReply.create = function create(properties) {
+            return new ListSkusForSearchReply(properties);
+        };
+
+        /**
+         * Encodes the specified ListSkusForSearchReply message. Does not implicitly {@link pbErpProduct.ListSkusForSearchReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchReply} message ListSkusForSearchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSkusForSearchReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbErpProduct.SkuSearchHit.encode(message.items[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListSkusForSearchReply message, length delimited. Does not implicitly {@link pbErpProduct.ListSkusForSearchReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {pbErpProduct.IListSkusForSearchReply} message ListSkusForSearchReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSkusForSearchReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListSkusForSearchReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpProduct.ListSkusForSearchReply} ListSkusForSearchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSkusForSearchReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpProduct.ListSkusForSearchReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbErpProduct.SkuSearchHit.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListSkusForSearchReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpProduct.ListSkusForSearchReply} ListSkusForSearchReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSkusForSearchReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListSkusForSearchReply message.
+         * @function verify
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListSkusForSearchReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbErpProduct.SkuSearchHit.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ListSkusForSearchReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpProduct.ListSkusForSearchReply} ListSkusForSearchReply
+         */
+        ListSkusForSearchReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpProduct.ListSkusForSearchReply)
+                return object;
+            var message = new $root.pbErpProduct.ListSkusForSearchReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbErpProduct.ListSkusForSearchReply.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbErpProduct.ListSkusForSearchReply.items: object expected");
+                    message.items[i] = $root.pbErpProduct.SkuSearchHit.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListSkusForSearchReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {pbErpProduct.ListSkusForSearchReply} message ListSkusForSearchReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListSkusForSearchReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbErpProduct.SkuSearchHit.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this ListSkusForSearchReply to JSON.
+         * @function toJSON
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListSkusForSearchReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListSkusForSearchReply
+         * @function getTypeUrl
+         * @memberof pbErpProduct.ListSkusForSearchReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListSkusForSearchReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpProduct.ListSkusForSearchReply";
+        };
+
+        return ListSkusForSearchReply;
     })();
 
     pbErpProduct.UpdateStockArgs = (function() {
