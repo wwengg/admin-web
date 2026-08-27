@@ -17499,6 +17499,7 @@ $root.pbOrganization = (function() {
          * @property {string|null} [createdAt] Organization createdAt
          * @property {string|null} [updatedAt] Organization updatedAt
          * @property {string|null} [inviteCode] Organization inviteCode
+         * @property {string|null} [avatar] Organization avatar
          */
 
         /**
@@ -17621,6 +17622,14 @@ $root.pbOrganization = (function() {
         Organization.prototype.inviteCode = "";
 
         /**
+         * Organization avatar.
+         * @member {string} avatar
+         * @memberof pbOrganization.Organization
+         * @instance
+         */
+        Organization.prototype.avatar = "";
+
+        /**
          * Creates a new Organization instance using the specified properties.
          * @function create
          * @memberof pbOrganization.Organization
@@ -17670,6 +17679,8 @@ $root.pbOrganization = (function() {
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.updatedAt);
             if (message.inviteCode != null && Object.hasOwnProperty.call(message, "inviteCode"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.inviteCode);
+            if (message.avatar != null && Object.hasOwnProperty.call(message, "avatar"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.avatar);
             return writer;
         };
 
@@ -17758,6 +17769,10 @@ $root.pbOrganization = (function() {
                         message.inviteCode = reader.string();
                         break;
                     }
+                case 14: {
+                        message.avatar = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -17839,6 +17854,9 @@ $root.pbOrganization = (function() {
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 if (!$util.isString(message.inviteCode))
                     return "inviteCode: string expected";
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                if (!$util.isString(message.avatar))
+                    return "avatar: string expected";
             return null;
         };
 
@@ -17930,6 +17948,8 @@ $root.pbOrganization = (function() {
                 message.updatedAt = String(object.updatedAt);
             if (object.inviteCode != null)
                 message.inviteCode = String(object.inviteCode);
+            if (object.avatar != null)
+                message.avatar = String(object.avatar);
             return message;
         };
 
@@ -17976,6 +17996,7 @@ $root.pbOrganization = (function() {
                 object.createdAt = "";
                 object.updatedAt = "";
                 object.inviteCode = "";
+                object.avatar = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -18015,6 +18036,8 @@ $root.pbOrganization = (function() {
                 object.updatedAt = message.updatedAt;
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 object.inviteCode = message.inviteCode;
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                object.avatar = message.avatar;
             return object;
         };
 
@@ -46530,6 +46553,7966 @@ $root.pbappVersion = (function() {
     })();
 
     return pbappVersion;
+})();
+
+$root.pbSystemConfig = (function() {
+
+    /**
+     * Namespace pbSystemConfig.
+     * @exports pbSystemConfig
+     * @namespace
+     */
+    var pbSystemConfig = {};
+
+    pbSystemConfig.SystemConfigModel = (function() {
+
+        /**
+         * Properties of a SystemConfigModel.
+         * @memberof pbSystemConfig
+         * @interface ISystemConfigModel
+         * @property {number|Long|null} [id] SystemConfigModel id
+         * @property {string|null} [createdAt] SystemConfigModel createdAt
+         * @property {string|null} [updatedAt] SystemConfigModel updatedAt
+         * @property {number|Long|null} [companyId] SystemConfigModel companyId
+         * @property {string|null} [configKey] SystemConfigModel configKey
+         * @property {string|null} [configValue] SystemConfigModel configValue
+         * @property {string|null} [valueType] SystemConfigModel valueType
+         * @property {string|null} [remark] SystemConfigModel remark
+         */
+
+        /**
+         * Constructs a new SystemConfigModel.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a SystemConfigModel.
+         * @implements ISystemConfigModel
+         * @constructor
+         * @param {pbSystemConfig.ISystemConfigModel=} [properties] Properties to set
+         */
+        function SystemConfigModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SystemConfigModel id.
+         * @member {number|Long} id
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SystemConfigModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.createdAt = "";
+
+        /**
+         * SystemConfigModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.updatedAt = "";
+
+        /**
+         * SystemConfigModel companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SystemConfigModel configKey.
+         * @member {string} configKey
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.configKey = "";
+
+        /**
+         * SystemConfigModel configValue.
+         * @member {string} configValue
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.configValue = "";
+
+        /**
+         * SystemConfigModel valueType.
+         * @member {string} valueType
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.valueType = "";
+
+        /**
+         * SystemConfigModel remark.
+         * @member {string} remark
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         */
+        SystemConfigModel.prototype.remark = "";
+
+        /**
+         * Creates a new SystemConfigModel instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {pbSystemConfig.ISystemConfigModel=} [properties] Properties to set
+         * @returns {pbSystemConfig.SystemConfigModel} SystemConfigModel instance
+         */
+        SystemConfigModel.create = function create(properties) {
+            return new SystemConfigModel(properties);
+        };
+
+        /**
+         * Encodes the specified SystemConfigModel message. Does not implicitly {@link pbSystemConfig.SystemConfigModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {pbSystemConfig.ISystemConfigModel} message SystemConfigModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SystemConfigModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.companyId);
+            if (message.configKey != null && Object.hasOwnProperty.call(message, "configKey"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.configKey);
+            if (message.configValue != null && Object.hasOwnProperty.call(message, "configValue"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.configValue);
+            if (message.valueType != null && Object.hasOwnProperty.call(message, "valueType"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.valueType);
+            if (message.remark != null && Object.hasOwnProperty.call(message, "remark"))
+                writer.uint32(/* id 8, wireType 2 =*/66).string(message.remark);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SystemConfigModel message, length delimited. Does not implicitly {@link pbSystemConfig.SystemConfigModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {pbSystemConfig.ISystemConfigModel} message SystemConfigModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SystemConfigModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SystemConfigModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.SystemConfigModel} SystemConfigModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SystemConfigModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.SystemConfigModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.configKey = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.configValue = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.valueType = reader.string();
+                        break;
+                    }
+                case 8: {
+                        message.remark = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SystemConfigModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.SystemConfigModel} SystemConfigModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SystemConfigModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SystemConfigModel message.
+         * @function verify
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SystemConfigModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.configKey != null && message.hasOwnProperty("configKey"))
+                if (!$util.isString(message.configKey))
+                    return "configKey: string expected";
+            if (message.configValue != null && message.hasOwnProperty("configValue"))
+                if (!$util.isString(message.configValue))
+                    return "configValue: string expected";
+            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                if (!$util.isString(message.valueType))
+                    return "valueType: string expected";
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                if (!$util.isString(message.remark))
+                    return "remark: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a SystemConfigModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.SystemConfigModel} SystemConfigModel
+         */
+        SystemConfigModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.SystemConfigModel)
+                return object;
+            var message = new $root.pbSystemConfig.SystemConfigModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.configKey != null)
+                message.configKey = String(object.configKey);
+            if (object.configValue != null)
+                message.configValue = String(object.configValue);
+            if (object.valueType != null)
+                message.valueType = String(object.valueType);
+            if (object.remark != null)
+                message.remark = String(object.remark);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SystemConfigModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {pbSystemConfig.SystemConfigModel} message SystemConfigModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SystemConfigModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                object.configKey = "";
+                object.configValue = "";
+                object.valueType = "";
+                object.remark = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.configKey != null && message.hasOwnProperty("configKey"))
+                object.configKey = message.configKey;
+            if (message.configValue != null && message.hasOwnProperty("configValue"))
+                object.configValue = message.configValue;
+            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                object.valueType = message.valueType;
+            if (message.remark != null && message.hasOwnProperty("remark"))
+                object.remark = message.remark;
+            return object;
+        };
+
+        /**
+         * Converts this SystemConfigModel to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SystemConfigModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SystemConfigModel
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.SystemConfigModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SystemConfigModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.SystemConfigModel";
+        };
+
+        return SystemConfigModel;
+    })();
+
+    pbSystemConfig.GetSystemConfigArgs = (function() {
+
+        /**
+         * Properties of a GetSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @interface IGetSystemConfigArgs
+         * @property {string|null} [key] GetSystemConfigArgs key
+         * @property {number|Long|null} [companyId] GetSystemConfigArgs companyId
+         */
+
+        /**
+         * Constructs a new GetSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a GetSystemConfigArgs.
+         * @implements IGetSystemConfigArgs
+         * @constructor
+         * @param {pbSystemConfig.IGetSystemConfigArgs=} [properties] Properties to set
+         */
+        function GetSystemConfigArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetSystemConfigArgs key.
+         * @member {string} key
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @instance
+         */
+        GetSystemConfigArgs.prototype.key = "";
+
+        /**
+         * GetSystemConfigArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @instance
+         */
+        GetSystemConfigArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GetSystemConfigArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IGetSystemConfigArgs=} [properties] Properties to set
+         * @returns {pbSystemConfig.GetSystemConfigArgs} GetSystemConfigArgs instance
+         */
+        GetSystemConfigArgs.create = function create(properties) {
+            return new GetSystemConfigArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GetSystemConfigArgs message. Does not implicitly {@link pbSystemConfig.GetSystemConfigArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IGetSystemConfigArgs} message GetSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetSystemConfigArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.key);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.companyId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetSystemConfigArgs message, length delimited. Does not implicitly {@link pbSystemConfig.GetSystemConfigArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IGetSystemConfigArgs} message GetSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetSystemConfigArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetSystemConfigArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.GetSystemConfigArgs} GetSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetSystemConfigArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.GetSystemConfigArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.key = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetSystemConfigArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.GetSystemConfigArgs} GetSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetSystemConfigArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetSystemConfigArgs message.
+         * @function verify
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetSystemConfigArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.key != null && message.hasOwnProperty("key"))
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GetSystemConfigArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.GetSystemConfigArgs} GetSystemConfigArgs
+         */
+        GetSystemConfigArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.GetSystemConfigArgs)
+                return object;
+            var message = new $root.pbSystemConfig.GetSystemConfigArgs();
+            if (object.key != null)
+                message.key = String(object.key);
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetSystemConfigArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.GetSystemConfigArgs} message GetSystemConfigArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetSystemConfigArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.key = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+            }
+            if (message.key != null && message.hasOwnProperty("key"))
+                object.key = message.key;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            return object;
+        };
+
+        /**
+         * Converts this GetSystemConfigArgs to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetSystemConfigArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetSystemConfigArgs
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.GetSystemConfigArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetSystemConfigArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.GetSystemConfigArgs";
+        };
+
+        return GetSystemConfigArgs;
+    })();
+
+    pbSystemConfig.SetSystemConfigArgs = (function() {
+
+        /**
+         * Properties of a SetSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @interface ISetSystemConfigArgs
+         * @property {pbSystemConfig.ISystemConfigModel|null} [data] SetSystemConfigArgs data
+         */
+
+        /**
+         * Constructs a new SetSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a SetSystemConfigArgs.
+         * @implements ISetSystemConfigArgs
+         * @constructor
+         * @param {pbSystemConfig.ISetSystemConfigArgs=} [properties] Properties to set
+         */
+        function SetSystemConfigArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SetSystemConfigArgs data.
+         * @member {pbSystemConfig.ISystemConfigModel|null|undefined} data
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @instance
+         */
+        SetSystemConfigArgs.prototype.data = null;
+
+        /**
+         * Creates a new SetSystemConfigArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.ISetSystemConfigArgs=} [properties] Properties to set
+         * @returns {pbSystemConfig.SetSystemConfigArgs} SetSystemConfigArgs instance
+         */
+        SetSystemConfigArgs.create = function create(properties) {
+            return new SetSystemConfigArgs(properties);
+        };
+
+        /**
+         * Encodes the specified SetSystemConfigArgs message. Does not implicitly {@link pbSystemConfig.SetSystemConfigArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.ISetSystemConfigArgs} message SetSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetSystemConfigArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbSystemConfig.SystemConfigModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SetSystemConfigArgs message, length delimited. Does not implicitly {@link pbSystemConfig.SetSystemConfigArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.ISetSystemConfigArgs} message SetSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetSystemConfigArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SetSystemConfigArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.SetSystemConfigArgs} SetSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetSystemConfigArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.SetSystemConfigArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbSystemConfig.SystemConfigModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SetSystemConfigArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.SetSystemConfigArgs} SetSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetSystemConfigArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SetSystemConfigArgs message.
+         * @function verify
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SetSystemConfigArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbSystemConfig.SystemConfigModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a SetSystemConfigArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.SetSystemConfigArgs} SetSystemConfigArgs
+         */
+        SetSystemConfigArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.SetSystemConfigArgs)
+                return object;
+            var message = new $root.pbSystemConfig.SetSystemConfigArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbSystemConfig.SetSystemConfigArgs.data: object expected");
+                message.data = $root.pbSystemConfig.SystemConfigModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SetSystemConfigArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.SetSystemConfigArgs} message SetSystemConfigArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SetSystemConfigArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbSystemConfig.SystemConfigModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this SetSystemConfigArgs to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SetSystemConfigArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SetSystemConfigArgs
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.SetSystemConfigArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SetSystemConfigArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.SetSystemConfigArgs";
+        };
+
+        return SetSystemConfigArgs;
+    })();
+
+    pbSystemConfig.FindSystemConfigArgs = (function() {
+
+        /**
+         * Properties of a FindSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @interface IFindSystemConfigArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindSystemConfigArgs pageInfo
+         * @property {number|Long|null} [companyId] FindSystemConfigArgs companyId
+         * @property {string|null} [key] FindSystemConfigArgs key
+         */
+
+        /**
+         * Constructs a new FindSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a FindSystemConfigArgs.
+         * @implements IFindSystemConfigArgs
+         * @constructor
+         * @param {pbSystemConfig.IFindSystemConfigArgs=} [properties] Properties to set
+         */
+        function FindSystemConfigArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindSystemConfigArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @instance
+         */
+        FindSystemConfigArgs.prototype.pageInfo = null;
+
+        /**
+         * FindSystemConfigArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @instance
+         */
+        FindSystemConfigArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindSystemConfigArgs key.
+         * @member {string} key
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @instance
+         */
+        FindSystemConfigArgs.prototype.key = "";
+
+        /**
+         * Creates a new FindSystemConfigArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigArgs=} [properties] Properties to set
+         * @returns {pbSystemConfig.FindSystemConfigArgs} FindSystemConfigArgs instance
+         */
+        FindSystemConfigArgs.create = function create(properties) {
+            return new FindSystemConfigArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindSystemConfigArgs message. Does not implicitly {@link pbSystemConfig.FindSystemConfigArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigArgs} message FindSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindSystemConfigArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.companyId);
+            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.key);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindSystemConfigArgs message, length delimited. Does not implicitly {@link pbSystemConfig.FindSystemConfigArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigArgs} message FindSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindSystemConfigArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindSystemConfigArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.FindSystemConfigArgs} FindSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindSystemConfigArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.FindSystemConfigArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.key = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindSystemConfigArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.FindSystemConfigArgs} FindSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindSystemConfigArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindSystemConfigArgs message.
+         * @function verify
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindSystemConfigArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.key != null && message.hasOwnProperty("key"))
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindSystemConfigArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.FindSystemConfigArgs} FindSystemConfigArgs
+         */
+        FindSystemConfigArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.FindSystemConfigArgs)
+                return object;
+            var message = new $root.pbSystemConfig.FindSystemConfigArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbSystemConfig.FindSystemConfigArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.key != null)
+                message.key = String(object.key);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindSystemConfigArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.FindSystemConfigArgs} message FindSystemConfigArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindSystemConfigArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                object.key = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.key != null && message.hasOwnProperty("key"))
+                object.key = message.key;
+            return object;
+        };
+
+        /**
+         * Converts this FindSystemConfigArgs to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindSystemConfigArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindSystemConfigArgs
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.FindSystemConfigArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindSystemConfigArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.FindSystemConfigArgs";
+        };
+
+        return FindSystemConfigArgs;
+    })();
+
+    pbSystemConfig.DeleteSystemConfigArgs = (function() {
+
+        /**
+         * Properties of a DeleteSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @interface IDeleteSystemConfigArgs
+         * @property {number|Long|null} [id] DeleteSystemConfigArgs id
+         */
+
+        /**
+         * Constructs a new DeleteSystemConfigArgs.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a DeleteSystemConfigArgs.
+         * @implements IDeleteSystemConfigArgs
+         * @constructor
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs=} [properties] Properties to set
+         */
+        function DeleteSystemConfigArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DeleteSystemConfigArgs id.
+         * @member {number|Long} id
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @instance
+         */
+        DeleteSystemConfigArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new DeleteSystemConfigArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs=} [properties] Properties to set
+         * @returns {pbSystemConfig.DeleteSystemConfigArgs} DeleteSystemConfigArgs instance
+         */
+        DeleteSystemConfigArgs.create = function create(properties) {
+            return new DeleteSystemConfigArgs(properties);
+        };
+
+        /**
+         * Encodes the specified DeleteSystemConfigArgs message. Does not implicitly {@link pbSystemConfig.DeleteSystemConfigArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs} message DeleteSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteSystemConfigArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DeleteSystemConfigArgs message, length delimited. Does not implicitly {@link pbSystemConfig.DeleteSystemConfigArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs} message DeleteSystemConfigArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteSystemConfigArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DeleteSystemConfigArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.DeleteSystemConfigArgs} DeleteSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteSystemConfigArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.DeleteSystemConfigArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DeleteSystemConfigArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.DeleteSystemConfigArgs} DeleteSystemConfigArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteSystemConfigArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DeleteSystemConfigArgs message.
+         * @function verify
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DeleteSystemConfigArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a DeleteSystemConfigArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.DeleteSystemConfigArgs} DeleteSystemConfigArgs
+         */
+        DeleteSystemConfigArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.DeleteSystemConfigArgs)
+                return object;
+            var message = new $root.pbSystemConfig.DeleteSystemConfigArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DeleteSystemConfigArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {pbSystemConfig.DeleteSystemConfigArgs} message DeleteSystemConfigArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DeleteSystemConfigArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this DeleteSystemConfigArgs to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DeleteSystemConfigArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DeleteSystemConfigArgs
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.DeleteSystemConfigArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DeleteSystemConfigArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.DeleteSystemConfigArgs";
+        };
+
+        return DeleteSystemConfigArgs;
+    })();
+
+    pbSystemConfig.SystemConfigReply = (function() {
+
+        /**
+         * Properties of a SystemConfigReply.
+         * @memberof pbSystemConfig
+         * @interface ISystemConfigReply
+         * @property {pbcommon.EnumCode|null} [code] SystemConfigReply code
+         * @property {string|null} [msg] SystemConfigReply msg
+         * @property {pbSystemConfig.ISystemConfigModel|null} [data] SystemConfigReply data
+         */
+
+        /**
+         * Constructs a new SystemConfigReply.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a SystemConfigReply.
+         * @implements ISystemConfigReply
+         * @constructor
+         * @param {pbSystemConfig.ISystemConfigReply=} [properties] Properties to set
+         */
+        function SystemConfigReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SystemConfigReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @instance
+         */
+        SystemConfigReply.prototype.code = 0;
+
+        /**
+         * SystemConfigReply msg.
+         * @member {string} msg
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @instance
+         */
+        SystemConfigReply.prototype.msg = "";
+
+        /**
+         * SystemConfigReply data.
+         * @member {pbSystemConfig.ISystemConfigModel|null|undefined} data
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @instance
+         */
+        SystemConfigReply.prototype.data = null;
+
+        /**
+         * Creates a new SystemConfigReply instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {pbSystemConfig.ISystemConfigReply=} [properties] Properties to set
+         * @returns {pbSystemConfig.SystemConfigReply} SystemConfigReply instance
+         */
+        SystemConfigReply.create = function create(properties) {
+            return new SystemConfigReply(properties);
+        };
+
+        /**
+         * Encodes the specified SystemConfigReply message. Does not implicitly {@link pbSystemConfig.SystemConfigReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {pbSystemConfig.ISystemConfigReply} message SystemConfigReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SystemConfigReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbSystemConfig.SystemConfigModel.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SystemConfigReply message, length delimited. Does not implicitly {@link pbSystemConfig.SystemConfigReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {pbSystemConfig.ISystemConfigReply} message SystemConfigReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SystemConfigReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SystemConfigReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.SystemConfigReply} SystemConfigReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SystemConfigReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.SystemConfigReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbSystemConfig.SystemConfigModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SystemConfigReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.SystemConfigReply} SystemConfigReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SystemConfigReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SystemConfigReply message.
+         * @function verify
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SystemConfigReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbSystemConfig.SystemConfigModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a SystemConfigReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.SystemConfigReply} SystemConfigReply
+         */
+        SystemConfigReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.SystemConfigReply)
+                return object;
+            var message = new $root.pbSystemConfig.SystemConfigReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbSystemConfig.SystemConfigReply.data: object expected");
+                message.data = $root.pbSystemConfig.SystemConfigModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SystemConfigReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {pbSystemConfig.SystemConfigReply} message SystemConfigReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SystemConfigReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbSystemConfig.SystemConfigModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this SystemConfigReply to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SystemConfigReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SystemConfigReply
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.SystemConfigReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SystemConfigReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.SystemConfigReply";
+        };
+
+        return SystemConfigReply;
+    })();
+
+    pbSystemConfig.FindSystemConfigReply = (function() {
+
+        /**
+         * Properties of a FindSystemConfigReply.
+         * @memberof pbSystemConfig
+         * @interface IFindSystemConfigReply
+         * @property {pbcommon.EnumCode|null} [code] FindSystemConfigReply code
+         * @property {string|null} [msg] FindSystemConfigReply msg
+         * @property {pbSystemConfig.ISystemConfigModel|null} [data] FindSystemConfigReply data
+         * @property {Array.<pbSystemConfig.ISystemConfigModel>|null} [list] FindSystemConfigReply list
+         * @property {number|Long|null} [total] FindSystemConfigReply total
+         */
+
+        /**
+         * Constructs a new FindSystemConfigReply.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a FindSystemConfigReply.
+         * @implements IFindSystemConfigReply
+         * @constructor
+         * @param {pbSystemConfig.IFindSystemConfigReply=} [properties] Properties to set
+         */
+        function FindSystemConfigReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindSystemConfigReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         */
+        FindSystemConfigReply.prototype.code = 0;
+
+        /**
+         * FindSystemConfigReply msg.
+         * @member {string} msg
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         */
+        FindSystemConfigReply.prototype.msg = "";
+
+        /**
+         * FindSystemConfigReply data.
+         * @member {pbSystemConfig.ISystemConfigModel|null|undefined} data
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         */
+        FindSystemConfigReply.prototype.data = null;
+
+        /**
+         * FindSystemConfigReply list.
+         * @member {Array.<pbSystemConfig.ISystemConfigModel>} list
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         */
+        FindSystemConfigReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindSystemConfigReply total.
+         * @member {number|Long} total
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         */
+        FindSystemConfigReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindSystemConfigReply instance using the specified properties.
+         * @function create
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigReply=} [properties] Properties to set
+         * @returns {pbSystemConfig.FindSystemConfigReply} FindSystemConfigReply instance
+         */
+        FindSystemConfigReply.create = function create(properties) {
+            return new FindSystemConfigReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindSystemConfigReply message. Does not implicitly {@link pbSystemConfig.FindSystemConfigReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigReply} message FindSystemConfigReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindSystemConfigReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbSystemConfig.SystemConfigModel.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbSystemConfig.SystemConfigModel.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindSystemConfigReply message, length delimited. Does not implicitly {@link pbSystemConfig.FindSystemConfigReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {pbSystemConfig.IFindSystemConfigReply} message FindSystemConfigReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindSystemConfigReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindSystemConfigReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSystemConfig.FindSystemConfigReply} FindSystemConfigReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindSystemConfigReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSystemConfig.FindSystemConfigReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbSystemConfig.SystemConfigModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbSystemConfig.SystemConfigModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindSystemConfigReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSystemConfig.FindSystemConfigReply} FindSystemConfigReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindSystemConfigReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindSystemConfigReply message.
+         * @function verify
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindSystemConfigReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbSystemConfig.SystemConfigModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbSystemConfig.SystemConfigModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindSystemConfigReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSystemConfig.FindSystemConfigReply} FindSystemConfigReply
+         */
+        FindSystemConfigReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSystemConfig.FindSystemConfigReply)
+                return object;
+            var message = new $root.pbSystemConfig.FindSystemConfigReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbSystemConfig.FindSystemConfigReply.data: object expected");
+                message.data = $root.pbSystemConfig.SystemConfigModel.fromObject(object.data);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbSystemConfig.FindSystemConfigReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbSystemConfig.FindSystemConfigReply.list: object expected");
+                    message.list[i] = $root.pbSystemConfig.SystemConfigModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindSystemConfigReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {pbSystemConfig.FindSystemConfigReply} message FindSystemConfigReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindSystemConfigReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbSystemConfig.SystemConfigModel.toObject(message.data, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbSystemConfig.SystemConfigModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindSystemConfigReply to JSON.
+         * @function toJSON
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindSystemConfigReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindSystemConfigReply
+         * @function getTypeUrl
+         * @memberof pbSystemConfig.FindSystemConfigReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindSystemConfigReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSystemConfig.FindSystemConfigReply";
+        };
+
+        return FindSystemConfigReply;
+    })();
+
+    pbSystemConfig.SystemConfigService = (function() {
+
+        /**
+         * Constructs a new SystemConfigService service.
+         * @memberof pbSystemConfig
+         * @classdesc Represents a SystemConfigService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function SystemConfigService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (SystemConfigService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = SystemConfigService;
+
+        /**
+         * Creates new SystemConfigService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbSystemConfig.SystemConfigService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {SystemConfigService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        SystemConfigService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbSystemConfig.SystemConfigService#getSystemConfig}.
+         * @memberof pbSystemConfig.SystemConfigService
+         * @typedef GetSystemConfigCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSystemConfig.SystemConfigReply} [response] SystemConfigReply
+         */
+
+        /**
+         * Calls GetSystemConfig.
+         * @function getSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IGetSystemConfigArgs} request GetSystemConfigArgs message or plain object
+         * @param {pbSystemConfig.SystemConfigService.GetSystemConfigCallback} callback Node-style callback called with the error, if any, and SystemConfigReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SystemConfigService.prototype.getSystemConfig = function getSystemConfig(request, callback) {
+            return this.rpcCall(getSystemConfig, $root.pbSystemConfig.GetSystemConfigArgs, $root.pbSystemConfig.SystemConfigReply, request, callback);
+        }, "name", { value: "GetSystemConfig" });
+
+        /**
+         * Calls GetSystemConfig.
+         * @function getSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IGetSystemConfigArgs} request GetSystemConfigArgs message or plain object
+         * @returns {Promise<pbSystemConfig.SystemConfigReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbSystemConfig.SystemConfigService#setSystemConfig}.
+         * @memberof pbSystemConfig.SystemConfigService
+         * @typedef SetSystemConfigCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSystemConfig.SystemConfigReply} [response] SystemConfigReply
+         */
+
+        /**
+         * Calls SetSystemConfig.
+         * @function setSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.ISetSystemConfigArgs} request SetSystemConfigArgs message or plain object
+         * @param {pbSystemConfig.SystemConfigService.SetSystemConfigCallback} callback Node-style callback called with the error, if any, and SystemConfigReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SystemConfigService.prototype.setSystemConfig = function setSystemConfig(request, callback) {
+            return this.rpcCall(setSystemConfig, $root.pbSystemConfig.SetSystemConfigArgs, $root.pbSystemConfig.SystemConfigReply, request, callback);
+        }, "name", { value: "SetSystemConfig" });
+
+        /**
+         * Calls SetSystemConfig.
+         * @function setSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.ISetSystemConfigArgs} request SetSystemConfigArgs message or plain object
+         * @returns {Promise<pbSystemConfig.SystemConfigReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbSystemConfig.SystemConfigService#findSystemConfigList}.
+         * @memberof pbSystemConfig.SystemConfigService
+         * @typedef FindSystemConfigListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSystemConfig.FindSystemConfigReply} [response] FindSystemConfigReply
+         */
+
+        /**
+         * Calls FindSystemConfigList.
+         * @function findSystemConfigList
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IFindSystemConfigArgs} request FindSystemConfigArgs message or plain object
+         * @param {pbSystemConfig.SystemConfigService.FindSystemConfigListCallback} callback Node-style callback called with the error, if any, and FindSystemConfigReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SystemConfigService.prototype.findSystemConfigList = function findSystemConfigList(request, callback) {
+            return this.rpcCall(findSystemConfigList, $root.pbSystemConfig.FindSystemConfigArgs, $root.pbSystemConfig.FindSystemConfigReply, request, callback);
+        }, "name", { value: "FindSystemConfigList" });
+
+        /**
+         * Calls FindSystemConfigList.
+         * @function findSystemConfigList
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IFindSystemConfigArgs} request FindSystemConfigArgs message or plain object
+         * @returns {Promise<pbSystemConfig.FindSystemConfigReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbSystemConfig.SystemConfigService#deleteSystemConfig}.
+         * @memberof pbSystemConfig.SystemConfigService
+         * @typedef DeleteSystemConfigCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteSystemConfig.
+         * @function deleteSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs} request DeleteSystemConfigArgs message or plain object
+         * @param {pbSystemConfig.SystemConfigService.DeleteSystemConfigCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SystemConfigService.prototype.deleteSystemConfig = function deleteSystemConfig(request, callback) {
+            return this.rpcCall(deleteSystemConfig, $root.pbSystemConfig.DeleteSystemConfigArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteSystemConfig" });
+
+        /**
+         * Calls DeleteSystemConfig.
+         * @function deleteSystemConfig
+         * @memberof pbSystemConfig.SystemConfigService
+         * @instance
+         * @param {pbSystemConfig.IDeleteSystemConfigArgs} request DeleteSystemConfigArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        return SystemConfigService;
+    })();
+
+    return pbSystemConfig;
+})();
+
+$root.pbPoints = (function() {
+
+    /**
+     * Namespace pbPoints.
+     * @exports pbPoints
+     * @namespace
+     */
+    var pbPoints = {};
+
+    pbPoints.PointsAccountModel = (function() {
+
+        /**
+         * Properties of a PointsAccountModel.
+         * @memberof pbPoints
+         * @interface IPointsAccountModel
+         * @property {number|Long|null} [id] PointsAccountModel id
+         * @property {string|null} [createdAt] PointsAccountModel createdAt
+         * @property {string|null} [updatedAt] PointsAccountModel updatedAt
+         * @property {number|Long|null} [companyId] PointsAccountModel companyId
+         * @property {number|Long|null} [userId] PointsAccountModel userId
+         * @property {number|Long|null} [balance] PointsAccountModel balance
+         * @property {number|Long|null} [frozen] PointsAccountModel frozen
+         * @property {number|Long|null} [totalEarned] PointsAccountModel totalEarned
+         * @property {number|Long|null} [totalSpent] PointsAccountModel totalSpent
+         * @property {number|null} [version] PointsAccountModel version
+         * @property {number|null} [status] PointsAccountModel status
+         */
+
+        /**
+         * Constructs a new PointsAccountModel.
+         * @memberof pbPoints
+         * @classdesc Represents a PointsAccountModel.
+         * @implements IPointsAccountModel
+         * @constructor
+         * @param {pbPoints.IPointsAccountModel=} [properties] Properties to set
+         */
+        function PointsAccountModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PointsAccountModel id.
+         * @member {number|Long} id
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.createdAt = "";
+
+        /**
+         * PointsAccountModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.updatedAt = "";
+
+        /**
+         * PointsAccountModel companyId.
+         * @member {number|Long} companyId
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel userId.
+         * @member {number|Long} userId
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel balance.
+         * @member {number|Long} balance
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.balance = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel frozen.
+         * @member {number|Long} frozen
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.frozen = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel totalEarned.
+         * @member {number|Long} totalEarned
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.totalEarned = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel totalSpent.
+         * @member {number|Long} totalSpent
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.totalSpent = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsAccountModel version.
+         * @member {number} version
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.version = 0;
+
+        /**
+         * PointsAccountModel status.
+         * @member {number} status
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         */
+        PointsAccountModel.prototype.status = 0;
+
+        /**
+         * Creates a new PointsAccountModel instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {pbPoints.IPointsAccountModel=} [properties] Properties to set
+         * @returns {pbPoints.PointsAccountModel} PointsAccountModel instance
+         */
+        PointsAccountModel.create = function create(properties) {
+            return new PointsAccountModel(properties);
+        };
+
+        /**
+         * Encodes the specified PointsAccountModel message. Does not implicitly {@link pbPoints.PointsAccountModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {pbPoints.IPointsAccountModel} message PointsAccountModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsAccountModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.companyId);
+            if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.userId);
+            if (message.balance != null && Object.hasOwnProperty.call(message, "balance"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.balance);
+            if (message.frozen != null && Object.hasOwnProperty.call(message, "frozen"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int64(message.frozen);
+            if (message.totalEarned != null && Object.hasOwnProperty.call(message, "totalEarned"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.totalEarned);
+            if (message.totalSpent != null && Object.hasOwnProperty.call(message, "totalSpent"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int64(message.totalSpent);
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.version);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 11, wireType 0 =*/88).int32(message.status);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PointsAccountModel message, length delimited. Does not implicitly {@link pbPoints.PointsAccountModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {pbPoints.IPointsAccountModel} message PointsAccountModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsAccountModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a PointsAccountModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.PointsAccountModel} PointsAccountModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsAccountModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.PointsAccountModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.userId = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.balance = reader.int64();
+                        break;
+                    }
+                case 7: {
+                        message.frozen = reader.int64();
+                        break;
+                    }
+                case 8: {
+                        message.totalEarned = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.totalSpent = reader.int64();
+                        break;
+                    }
+                case 10: {
+                        message.version = reader.int32();
+                        break;
+                    }
+                case 11: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PointsAccountModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.PointsAccountModel} PointsAccountModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsAccountModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PointsAccountModel message.
+         * @function verify
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PointsAccountModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                    return "userId: integer|Long expected";
+            if (message.balance != null && message.hasOwnProperty("balance"))
+                if (!$util.isInteger(message.balance) && !(message.balance && $util.isInteger(message.balance.low) && $util.isInteger(message.balance.high)))
+                    return "balance: integer|Long expected";
+            if (message.frozen != null && message.hasOwnProperty("frozen"))
+                if (!$util.isInteger(message.frozen) && !(message.frozen && $util.isInteger(message.frozen.low) && $util.isInteger(message.frozen.high)))
+                    return "frozen: integer|Long expected";
+            if (message.totalEarned != null && message.hasOwnProperty("totalEarned"))
+                if (!$util.isInteger(message.totalEarned) && !(message.totalEarned && $util.isInteger(message.totalEarned.low) && $util.isInteger(message.totalEarned.high)))
+                    return "totalEarned: integer|Long expected";
+            if (message.totalSpent != null && message.hasOwnProperty("totalSpent"))
+                if (!$util.isInteger(message.totalSpent) && !(message.totalSpent && $util.isInteger(message.totalSpent.low) && $util.isInteger(message.totalSpent.high)))
+                    return "totalSpent: integer|Long expected";
+            if (message.version != null && message.hasOwnProperty("version"))
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a PointsAccountModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.PointsAccountModel} PointsAccountModel
+         */
+        PointsAccountModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.PointsAccountModel)
+                return object;
+            var message = new $root.pbPoints.PointsAccountModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.userId != null)
+                if ($util.Long)
+                    (message.userId = $util.Long.fromValue(object.userId)).unsigned = false;
+                else if (typeof object.userId === "string")
+                    message.userId = parseInt(object.userId, 10);
+                else if (typeof object.userId === "number")
+                    message.userId = object.userId;
+                else if (typeof object.userId === "object")
+                    message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber();
+            if (object.balance != null)
+                if ($util.Long)
+                    (message.balance = $util.Long.fromValue(object.balance)).unsigned = false;
+                else if (typeof object.balance === "string")
+                    message.balance = parseInt(object.balance, 10);
+                else if (typeof object.balance === "number")
+                    message.balance = object.balance;
+                else if (typeof object.balance === "object")
+                    message.balance = new $util.LongBits(object.balance.low >>> 0, object.balance.high >>> 0).toNumber();
+            if (object.frozen != null)
+                if ($util.Long)
+                    (message.frozen = $util.Long.fromValue(object.frozen)).unsigned = false;
+                else if (typeof object.frozen === "string")
+                    message.frozen = parseInt(object.frozen, 10);
+                else if (typeof object.frozen === "number")
+                    message.frozen = object.frozen;
+                else if (typeof object.frozen === "object")
+                    message.frozen = new $util.LongBits(object.frozen.low >>> 0, object.frozen.high >>> 0).toNumber();
+            if (object.totalEarned != null)
+                if ($util.Long)
+                    (message.totalEarned = $util.Long.fromValue(object.totalEarned)).unsigned = false;
+                else if (typeof object.totalEarned === "string")
+                    message.totalEarned = parseInt(object.totalEarned, 10);
+                else if (typeof object.totalEarned === "number")
+                    message.totalEarned = object.totalEarned;
+                else if (typeof object.totalEarned === "object")
+                    message.totalEarned = new $util.LongBits(object.totalEarned.low >>> 0, object.totalEarned.high >>> 0).toNumber();
+            if (object.totalSpent != null)
+                if ($util.Long)
+                    (message.totalSpent = $util.Long.fromValue(object.totalSpent)).unsigned = false;
+                else if (typeof object.totalSpent === "string")
+                    message.totalSpent = parseInt(object.totalSpent, 10);
+                else if (typeof object.totalSpent === "number")
+                    message.totalSpent = object.totalSpent;
+                else if (typeof object.totalSpent === "object")
+                    message.totalSpent = new $util.LongBits(object.totalSpent.low >>> 0, object.totalSpent.high >>> 0).toNumber();
+            if (object.version != null)
+                message.version = object.version | 0;
+            if (object.status != null)
+                message.status = object.status | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PointsAccountModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {pbPoints.PointsAccountModel} message PointsAccountModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PointsAccountModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.userId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.balance = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.balance = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.frozen = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.frozen = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.totalEarned = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.totalEarned = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.totalSpent = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.totalSpent = options.longs === String ? "0" : 0;
+                object.version = 0;
+                object.status = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (typeof message.userId === "number")
+                    object.userId = options.longs === String ? String(message.userId) : message.userId;
+                else
+                    object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber() : message.userId;
+            if (message.balance != null && message.hasOwnProperty("balance"))
+                if (typeof message.balance === "number")
+                    object.balance = options.longs === String ? String(message.balance) : message.balance;
+                else
+                    object.balance = options.longs === String ? $util.Long.prototype.toString.call(message.balance) : options.longs === Number ? new $util.LongBits(message.balance.low >>> 0, message.balance.high >>> 0).toNumber() : message.balance;
+            if (message.frozen != null && message.hasOwnProperty("frozen"))
+                if (typeof message.frozen === "number")
+                    object.frozen = options.longs === String ? String(message.frozen) : message.frozen;
+                else
+                    object.frozen = options.longs === String ? $util.Long.prototype.toString.call(message.frozen) : options.longs === Number ? new $util.LongBits(message.frozen.low >>> 0, message.frozen.high >>> 0).toNumber() : message.frozen;
+            if (message.totalEarned != null && message.hasOwnProperty("totalEarned"))
+                if (typeof message.totalEarned === "number")
+                    object.totalEarned = options.longs === String ? String(message.totalEarned) : message.totalEarned;
+                else
+                    object.totalEarned = options.longs === String ? $util.Long.prototype.toString.call(message.totalEarned) : options.longs === Number ? new $util.LongBits(message.totalEarned.low >>> 0, message.totalEarned.high >>> 0).toNumber() : message.totalEarned;
+            if (message.totalSpent != null && message.hasOwnProperty("totalSpent"))
+                if (typeof message.totalSpent === "number")
+                    object.totalSpent = options.longs === String ? String(message.totalSpent) : message.totalSpent;
+                else
+                    object.totalSpent = options.longs === String ? $util.Long.prototype.toString.call(message.totalSpent) : options.longs === Number ? new $util.LongBits(message.totalSpent.low >>> 0, message.totalSpent.high >>> 0).toNumber() : message.totalSpent;
+            if (message.version != null && message.hasOwnProperty("version"))
+                object.version = message.version;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            return object;
+        };
+
+        /**
+         * Converts this PointsAccountModel to JSON.
+         * @function toJSON
+         * @memberof pbPoints.PointsAccountModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PointsAccountModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PointsAccountModel
+         * @function getTypeUrl
+         * @memberof pbPoints.PointsAccountModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PointsAccountModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.PointsAccountModel";
+        };
+
+        return PointsAccountModel;
+    })();
+
+    pbPoints.PointsTransactionModel = (function() {
+
+        /**
+         * Properties of a PointsTransactionModel.
+         * @memberof pbPoints
+         * @interface IPointsTransactionModel
+         * @property {number|Long|null} [id] PointsTransactionModel id
+         * @property {string|null} [createdAt] PointsTransactionModel createdAt
+         * @property {string|null} [updatedAt] PointsTransactionModel updatedAt
+         * @property {number|Long|null} [companyId] PointsTransactionModel companyId
+         * @property {number|Long|null} [userId] PointsTransactionModel userId
+         * @property {number|Long|null} [amount] PointsTransactionModel amount
+         * @property {number|Long|null} [balanceAfter] PointsTransactionModel balanceAfter
+         * @property {number|null} [type] PointsTransactionModel type
+         * @property {string|null} [bizType] PointsTransactionModel bizType
+         * @property {string|null} [bizId] PointsTransactionModel bizId
+         * @property {string|null} [description] PointsTransactionModel description
+         */
+
+        /**
+         * Constructs a new PointsTransactionModel.
+         * @memberof pbPoints
+         * @classdesc Represents a PointsTransactionModel.
+         * @implements IPointsTransactionModel
+         * @constructor
+         * @param {pbPoints.IPointsTransactionModel=} [properties] Properties to set
+         */
+        function PointsTransactionModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PointsTransactionModel id.
+         * @member {number|Long} id
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsTransactionModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.createdAt = "";
+
+        /**
+         * PointsTransactionModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.updatedAt = "";
+
+        /**
+         * PointsTransactionModel companyId.
+         * @member {number|Long} companyId
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsTransactionModel userId.
+         * @member {number|Long} userId
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsTransactionModel amount.
+         * @member {number|Long} amount
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.amount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsTransactionModel balanceAfter.
+         * @member {number|Long} balanceAfter
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.balanceAfter = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PointsTransactionModel type.
+         * @member {number} type
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.type = 0;
+
+        /**
+         * PointsTransactionModel bizType.
+         * @member {string} bizType
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.bizType = "";
+
+        /**
+         * PointsTransactionModel bizId.
+         * @member {string} bizId
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.bizId = "";
+
+        /**
+         * PointsTransactionModel description.
+         * @member {string} description
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         */
+        PointsTransactionModel.prototype.description = "";
+
+        /**
+         * Creates a new PointsTransactionModel instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {pbPoints.IPointsTransactionModel=} [properties] Properties to set
+         * @returns {pbPoints.PointsTransactionModel} PointsTransactionModel instance
+         */
+        PointsTransactionModel.create = function create(properties) {
+            return new PointsTransactionModel(properties);
+        };
+
+        /**
+         * Encodes the specified PointsTransactionModel message. Does not implicitly {@link pbPoints.PointsTransactionModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {pbPoints.IPointsTransactionModel} message PointsTransactionModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsTransactionModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.companyId);
+            if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.userId);
+            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.amount);
+            if (message.balanceAfter != null && Object.hasOwnProperty.call(message, "balanceAfter"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int64(message.balanceAfter);
+            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.type);
+            if (message.bizType != null && Object.hasOwnProperty.call(message, "bizType"))
+                writer.uint32(/* id 9, wireType 2 =*/74).string(message.bizType);
+            if (message.bizId != null && Object.hasOwnProperty.call(message, "bizId"))
+                writer.uint32(/* id 10, wireType 2 =*/82).string(message.bizId);
+            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                writer.uint32(/* id 11, wireType 2 =*/90).string(message.description);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PointsTransactionModel message, length delimited. Does not implicitly {@link pbPoints.PointsTransactionModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {pbPoints.IPointsTransactionModel} message PointsTransactionModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsTransactionModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a PointsTransactionModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.PointsTransactionModel} PointsTransactionModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsTransactionModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.PointsTransactionModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.userId = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.amount = reader.int64();
+                        break;
+                    }
+                case 7: {
+                        message.balanceAfter = reader.int64();
+                        break;
+                    }
+                case 8: {
+                        message.type = reader.int32();
+                        break;
+                    }
+                case 9: {
+                        message.bizType = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.bizId = reader.string();
+                        break;
+                    }
+                case 11: {
+                        message.description = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PointsTransactionModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.PointsTransactionModel} PointsTransactionModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsTransactionModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PointsTransactionModel message.
+         * @function verify
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PointsTransactionModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                    return "userId: integer|Long expected";
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (!$util.isInteger(message.amount) && !(message.amount && $util.isInteger(message.amount.low) && $util.isInteger(message.amount.high)))
+                    return "amount: integer|Long expected";
+            if (message.balanceAfter != null && message.hasOwnProperty("balanceAfter"))
+                if (!$util.isInteger(message.balanceAfter) && !(message.balanceAfter && $util.isInteger(message.balanceAfter.low) && $util.isInteger(message.balanceAfter.high)))
+                    return "balanceAfter: integer|Long expected";
+            if (message.type != null && message.hasOwnProperty("type"))
+                if (!$util.isInteger(message.type))
+                    return "type: integer expected";
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                if (!$util.isString(message.bizType))
+                    return "bizType: string expected";
+            if (message.bizId != null && message.hasOwnProperty("bizId"))
+                if (!$util.isString(message.bizId))
+                    return "bizId: string expected";
+            if (message.description != null && message.hasOwnProperty("description"))
+                if (!$util.isString(message.description))
+                    return "description: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a PointsTransactionModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.PointsTransactionModel} PointsTransactionModel
+         */
+        PointsTransactionModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.PointsTransactionModel)
+                return object;
+            var message = new $root.pbPoints.PointsTransactionModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.userId != null)
+                if ($util.Long)
+                    (message.userId = $util.Long.fromValue(object.userId)).unsigned = false;
+                else if (typeof object.userId === "string")
+                    message.userId = parseInt(object.userId, 10);
+                else if (typeof object.userId === "number")
+                    message.userId = object.userId;
+                else if (typeof object.userId === "object")
+                    message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber();
+            if (object.amount != null)
+                if ($util.Long)
+                    (message.amount = $util.Long.fromValue(object.amount)).unsigned = false;
+                else if (typeof object.amount === "string")
+                    message.amount = parseInt(object.amount, 10);
+                else if (typeof object.amount === "number")
+                    message.amount = object.amount;
+                else if (typeof object.amount === "object")
+                    message.amount = new $util.LongBits(object.amount.low >>> 0, object.amount.high >>> 0).toNumber();
+            if (object.balanceAfter != null)
+                if ($util.Long)
+                    (message.balanceAfter = $util.Long.fromValue(object.balanceAfter)).unsigned = false;
+                else if (typeof object.balanceAfter === "string")
+                    message.balanceAfter = parseInt(object.balanceAfter, 10);
+                else if (typeof object.balanceAfter === "number")
+                    message.balanceAfter = object.balanceAfter;
+                else if (typeof object.balanceAfter === "object")
+                    message.balanceAfter = new $util.LongBits(object.balanceAfter.low >>> 0, object.balanceAfter.high >>> 0).toNumber();
+            if (object.type != null)
+                message.type = object.type | 0;
+            if (object.bizType != null)
+                message.bizType = String(object.bizType);
+            if (object.bizId != null)
+                message.bizId = String(object.bizId);
+            if (object.description != null)
+                message.description = String(object.description);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PointsTransactionModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {pbPoints.PointsTransactionModel} message PointsTransactionModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PointsTransactionModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.userId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.amount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.amount = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.balanceAfter = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.balanceAfter = options.longs === String ? "0" : 0;
+                object.type = 0;
+                object.bizType = "";
+                object.bizId = "";
+                object.description = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (typeof message.userId === "number")
+                    object.userId = options.longs === String ? String(message.userId) : message.userId;
+                else
+                    object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber() : message.userId;
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (typeof message.amount === "number")
+                    object.amount = options.longs === String ? String(message.amount) : message.amount;
+                else
+                    object.amount = options.longs === String ? $util.Long.prototype.toString.call(message.amount) : options.longs === Number ? new $util.LongBits(message.amount.low >>> 0, message.amount.high >>> 0).toNumber() : message.amount;
+            if (message.balanceAfter != null && message.hasOwnProperty("balanceAfter"))
+                if (typeof message.balanceAfter === "number")
+                    object.balanceAfter = options.longs === String ? String(message.balanceAfter) : message.balanceAfter;
+                else
+                    object.balanceAfter = options.longs === String ? $util.Long.prototype.toString.call(message.balanceAfter) : options.longs === Number ? new $util.LongBits(message.balanceAfter.low >>> 0, message.balanceAfter.high >>> 0).toNumber() : message.balanceAfter;
+            if (message.type != null && message.hasOwnProperty("type"))
+                object.type = message.type;
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                object.bizType = message.bizType;
+            if (message.bizId != null && message.hasOwnProperty("bizId"))
+                object.bizId = message.bizId;
+            if (message.description != null && message.hasOwnProperty("description"))
+                object.description = message.description;
+            return object;
+        };
+
+        /**
+         * Converts this PointsTransactionModel to JSON.
+         * @function toJSON
+         * @memberof pbPoints.PointsTransactionModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PointsTransactionModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PointsTransactionModel
+         * @function getTypeUrl
+         * @memberof pbPoints.PointsTransactionModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PointsTransactionModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.PointsTransactionModel";
+        };
+
+        return PointsTransactionModel;
+    })();
+
+    pbPoints.GetPointsAccountArgs = (function() {
+
+        /**
+         * Properties of a GetPointsAccountArgs.
+         * @memberof pbPoints
+         * @interface IGetPointsAccountArgs
+         * @property {number|Long|null} [companyId] GetPointsAccountArgs companyId
+         * @property {number|Long|null} [userId] GetPointsAccountArgs userId
+         */
+
+        /**
+         * Constructs a new GetPointsAccountArgs.
+         * @memberof pbPoints
+         * @classdesc Represents a GetPointsAccountArgs.
+         * @implements IGetPointsAccountArgs
+         * @constructor
+         * @param {pbPoints.IGetPointsAccountArgs=} [properties] Properties to set
+         */
+        function GetPointsAccountArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetPointsAccountArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @instance
+         */
+        GetPointsAccountArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GetPointsAccountArgs userId.
+         * @member {number|Long} userId
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @instance
+         */
+        GetPointsAccountArgs.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GetPointsAccountArgs instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {pbPoints.IGetPointsAccountArgs=} [properties] Properties to set
+         * @returns {pbPoints.GetPointsAccountArgs} GetPointsAccountArgs instance
+         */
+        GetPointsAccountArgs.create = function create(properties) {
+            return new GetPointsAccountArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GetPointsAccountArgs message. Does not implicitly {@link pbPoints.GetPointsAccountArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {pbPoints.IGetPointsAccountArgs} message GetPointsAccountArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetPointsAccountArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.companyId);
+            if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.userId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetPointsAccountArgs message, length delimited. Does not implicitly {@link pbPoints.GetPointsAccountArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {pbPoints.IGetPointsAccountArgs} message GetPointsAccountArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetPointsAccountArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetPointsAccountArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.GetPointsAccountArgs} GetPointsAccountArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetPointsAccountArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.GetPointsAccountArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.userId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetPointsAccountArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.GetPointsAccountArgs} GetPointsAccountArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetPointsAccountArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetPointsAccountArgs message.
+         * @function verify
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetPointsAccountArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                    return "userId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GetPointsAccountArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.GetPointsAccountArgs} GetPointsAccountArgs
+         */
+        GetPointsAccountArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.GetPointsAccountArgs)
+                return object;
+            var message = new $root.pbPoints.GetPointsAccountArgs();
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.userId != null)
+                if ($util.Long)
+                    (message.userId = $util.Long.fromValue(object.userId)).unsigned = false;
+                else if (typeof object.userId === "string")
+                    message.userId = parseInt(object.userId, 10);
+                else if (typeof object.userId === "number")
+                    message.userId = object.userId;
+                else if (typeof object.userId === "object")
+                    message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetPointsAccountArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {pbPoints.GetPointsAccountArgs} message GetPointsAccountArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetPointsAccountArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.userId = options.longs === String ? "0" : 0;
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (typeof message.userId === "number")
+                    object.userId = options.longs === String ? String(message.userId) : message.userId;
+                else
+                    object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber() : message.userId;
+            return object;
+        };
+
+        /**
+         * Converts this GetPointsAccountArgs to JSON.
+         * @function toJSON
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetPointsAccountArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetPointsAccountArgs
+         * @function getTypeUrl
+         * @memberof pbPoints.GetPointsAccountArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetPointsAccountArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.GetPointsAccountArgs";
+        };
+
+        return GetPointsAccountArgs;
+    })();
+
+    pbPoints.PointsAccountReply = (function() {
+
+        /**
+         * Properties of a PointsAccountReply.
+         * @memberof pbPoints
+         * @interface IPointsAccountReply
+         * @property {pbcommon.EnumCode|null} [code] PointsAccountReply code
+         * @property {string|null} [msg] PointsAccountReply msg
+         * @property {pbPoints.IPointsAccountModel|null} [data] PointsAccountReply data
+         */
+
+        /**
+         * Constructs a new PointsAccountReply.
+         * @memberof pbPoints
+         * @classdesc Represents a PointsAccountReply.
+         * @implements IPointsAccountReply
+         * @constructor
+         * @param {pbPoints.IPointsAccountReply=} [properties] Properties to set
+         */
+        function PointsAccountReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PointsAccountReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbPoints.PointsAccountReply
+         * @instance
+         */
+        PointsAccountReply.prototype.code = 0;
+
+        /**
+         * PointsAccountReply msg.
+         * @member {string} msg
+         * @memberof pbPoints.PointsAccountReply
+         * @instance
+         */
+        PointsAccountReply.prototype.msg = "";
+
+        /**
+         * PointsAccountReply data.
+         * @member {pbPoints.IPointsAccountModel|null|undefined} data
+         * @memberof pbPoints.PointsAccountReply
+         * @instance
+         */
+        PointsAccountReply.prototype.data = null;
+
+        /**
+         * Creates a new PointsAccountReply instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {pbPoints.IPointsAccountReply=} [properties] Properties to set
+         * @returns {pbPoints.PointsAccountReply} PointsAccountReply instance
+         */
+        PointsAccountReply.create = function create(properties) {
+            return new PointsAccountReply(properties);
+        };
+
+        /**
+         * Encodes the specified PointsAccountReply message. Does not implicitly {@link pbPoints.PointsAccountReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {pbPoints.IPointsAccountReply} message PointsAccountReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsAccountReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbPoints.PointsAccountModel.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PointsAccountReply message, length delimited. Does not implicitly {@link pbPoints.PointsAccountReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {pbPoints.IPointsAccountReply} message PointsAccountReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PointsAccountReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a PointsAccountReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.PointsAccountReply} PointsAccountReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsAccountReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.PointsAccountReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbPoints.PointsAccountModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PointsAccountReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.PointsAccountReply} PointsAccountReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PointsAccountReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PointsAccountReply message.
+         * @function verify
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PointsAccountReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbPoints.PointsAccountModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PointsAccountReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.PointsAccountReply} PointsAccountReply
+         */
+        PointsAccountReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.PointsAccountReply)
+                return object;
+            var message = new $root.pbPoints.PointsAccountReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbPoints.PointsAccountReply.data: object expected");
+                message.data = $root.pbPoints.PointsAccountModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PointsAccountReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {pbPoints.PointsAccountReply} message PointsAccountReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PointsAccountReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbPoints.PointsAccountModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this PointsAccountReply to JSON.
+         * @function toJSON
+         * @memberof pbPoints.PointsAccountReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PointsAccountReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PointsAccountReply
+         * @function getTypeUrl
+         * @memberof pbPoints.PointsAccountReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PointsAccountReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.PointsAccountReply";
+        };
+
+        return PointsAccountReply;
+    })();
+
+    pbPoints.FindPointsTxListArgs = (function() {
+
+        /**
+         * Properties of a FindPointsTxListArgs.
+         * @memberof pbPoints
+         * @interface IFindPointsTxListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindPointsTxListArgs pageInfo
+         * @property {number|Long|null} [companyId] FindPointsTxListArgs companyId
+         * @property {number|Long|null} [userId] FindPointsTxListArgs userId
+         * @property {number|null} [type] FindPointsTxListArgs type
+         * @property {string|null} [bizType] FindPointsTxListArgs bizType
+         * @property {string|null} [startCreatedAt] FindPointsTxListArgs startCreatedAt
+         * @property {string|null} [endCreatedAt] FindPointsTxListArgs endCreatedAt
+         */
+
+        /**
+         * Constructs a new FindPointsTxListArgs.
+         * @memberof pbPoints
+         * @classdesc Represents a FindPointsTxListArgs.
+         * @implements IFindPointsTxListArgs
+         * @constructor
+         * @param {pbPoints.IFindPointsTxListArgs=} [properties] Properties to set
+         */
+        function FindPointsTxListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindPointsTxListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.pageInfo = null;
+
+        /**
+         * FindPointsTxListArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindPointsTxListArgs userId.
+         * @member {number|Long} userId
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindPointsTxListArgs type.
+         * @member {number} type
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.type = 0;
+
+        /**
+         * FindPointsTxListArgs bizType.
+         * @member {string} bizType
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.bizType = "";
+
+        /**
+         * FindPointsTxListArgs startCreatedAt.
+         * @member {string} startCreatedAt
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.startCreatedAt = "";
+
+        /**
+         * FindPointsTxListArgs endCreatedAt.
+         * @member {string} endCreatedAt
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         */
+        FindPointsTxListArgs.prototype.endCreatedAt = "";
+
+        /**
+         * Creates a new FindPointsTxListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {pbPoints.IFindPointsTxListArgs=} [properties] Properties to set
+         * @returns {pbPoints.FindPointsTxListArgs} FindPointsTxListArgs instance
+         */
+        FindPointsTxListArgs.create = function create(properties) {
+            return new FindPointsTxListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindPointsTxListArgs message. Does not implicitly {@link pbPoints.FindPointsTxListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {pbPoints.IFindPointsTxListArgs} message FindPointsTxListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindPointsTxListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.companyId);
+            if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.userId);
+            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.type);
+            if (message.bizType != null && Object.hasOwnProperty.call(message, "bizType"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.bizType);
+            if (message.startCreatedAt != null && Object.hasOwnProperty.call(message, "startCreatedAt"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.startCreatedAt);
+            if (message.endCreatedAt != null && Object.hasOwnProperty.call(message, "endCreatedAt"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.endCreatedAt);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindPointsTxListArgs message, length delimited. Does not implicitly {@link pbPoints.FindPointsTxListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {pbPoints.IFindPointsTxListArgs} message FindPointsTxListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindPointsTxListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindPointsTxListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.FindPointsTxListArgs} FindPointsTxListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindPointsTxListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.FindPointsTxListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.userId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.type = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.bizType = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.startCreatedAt = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.endCreatedAt = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindPointsTxListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.FindPointsTxListArgs} FindPointsTxListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindPointsTxListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindPointsTxListArgs message.
+         * @function verify
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindPointsTxListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                    return "userId: integer|Long expected";
+            if (message.type != null && message.hasOwnProperty("type"))
+                if (!$util.isInteger(message.type))
+                    return "type: integer expected";
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                if (!$util.isString(message.bizType))
+                    return "bizType: string expected";
+            if (message.startCreatedAt != null && message.hasOwnProperty("startCreatedAt"))
+                if (!$util.isString(message.startCreatedAt))
+                    return "startCreatedAt: string expected";
+            if (message.endCreatedAt != null && message.hasOwnProperty("endCreatedAt"))
+                if (!$util.isString(message.endCreatedAt))
+                    return "endCreatedAt: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindPointsTxListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.FindPointsTxListArgs} FindPointsTxListArgs
+         */
+        FindPointsTxListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.FindPointsTxListArgs)
+                return object;
+            var message = new $root.pbPoints.FindPointsTxListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbPoints.FindPointsTxListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.userId != null)
+                if ($util.Long)
+                    (message.userId = $util.Long.fromValue(object.userId)).unsigned = false;
+                else if (typeof object.userId === "string")
+                    message.userId = parseInt(object.userId, 10);
+                else if (typeof object.userId === "number")
+                    message.userId = object.userId;
+                else if (typeof object.userId === "object")
+                    message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber();
+            if (object.type != null)
+                message.type = object.type | 0;
+            if (object.bizType != null)
+                message.bizType = String(object.bizType);
+            if (object.startCreatedAt != null)
+                message.startCreatedAt = String(object.startCreatedAt);
+            if (object.endCreatedAt != null)
+                message.endCreatedAt = String(object.endCreatedAt);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindPointsTxListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {pbPoints.FindPointsTxListArgs} message FindPointsTxListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindPointsTxListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.userId = options.longs === String ? "0" : 0;
+                object.type = 0;
+                object.bizType = "";
+                object.startCreatedAt = "";
+                object.endCreatedAt = "";
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (typeof message.userId === "number")
+                    object.userId = options.longs === String ? String(message.userId) : message.userId;
+                else
+                    object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber() : message.userId;
+            if (message.type != null && message.hasOwnProperty("type"))
+                object.type = message.type;
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                object.bizType = message.bizType;
+            if (message.startCreatedAt != null && message.hasOwnProperty("startCreatedAt"))
+                object.startCreatedAt = message.startCreatedAt;
+            if (message.endCreatedAt != null && message.hasOwnProperty("endCreatedAt"))
+                object.endCreatedAt = message.endCreatedAt;
+            return object;
+        };
+
+        /**
+         * Converts this FindPointsTxListArgs to JSON.
+         * @function toJSON
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindPointsTxListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindPointsTxListArgs
+         * @function getTypeUrl
+         * @memberof pbPoints.FindPointsTxListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindPointsTxListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.FindPointsTxListArgs";
+        };
+
+        return FindPointsTxListArgs;
+    })();
+
+    pbPoints.FindPointsTxListReply = (function() {
+
+        /**
+         * Properties of a FindPointsTxListReply.
+         * @memberof pbPoints
+         * @interface IFindPointsTxListReply
+         * @property {pbcommon.EnumCode|null} [code] FindPointsTxListReply code
+         * @property {string|null} [msg] FindPointsTxListReply msg
+         * @property {Array.<pbPoints.IPointsTransactionModel>|null} [list] FindPointsTxListReply list
+         * @property {number|Long|null} [total] FindPointsTxListReply total
+         */
+
+        /**
+         * Constructs a new FindPointsTxListReply.
+         * @memberof pbPoints
+         * @classdesc Represents a FindPointsTxListReply.
+         * @implements IFindPointsTxListReply
+         * @constructor
+         * @param {pbPoints.IFindPointsTxListReply=} [properties] Properties to set
+         */
+        function FindPointsTxListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindPointsTxListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbPoints.FindPointsTxListReply
+         * @instance
+         */
+        FindPointsTxListReply.prototype.code = 0;
+
+        /**
+         * FindPointsTxListReply msg.
+         * @member {string} msg
+         * @memberof pbPoints.FindPointsTxListReply
+         * @instance
+         */
+        FindPointsTxListReply.prototype.msg = "";
+
+        /**
+         * FindPointsTxListReply list.
+         * @member {Array.<pbPoints.IPointsTransactionModel>} list
+         * @memberof pbPoints.FindPointsTxListReply
+         * @instance
+         */
+        FindPointsTxListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindPointsTxListReply total.
+         * @member {number|Long} total
+         * @memberof pbPoints.FindPointsTxListReply
+         * @instance
+         */
+        FindPointsTxListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindPointsTxListReply instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {pbPoints.IFindPointsTxListReply=} [properties] Properties to set
+         * @returns {pbPoints.FindPointsTxListReply} FindPointsTxListReply instance
+         */
+        FindPointsTxListReply.create = function create(properties) {
+            return new FindPointsTxListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindPointsTxListReply message. Does not implicitly {@link pbPoints.FindPointsTxListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {pbPoints.IFindPointsTxListReply} message FindPointsTxListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindPointsTxListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbPoints.PointsTransactionModel.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindPointsTxListReply message, length delimited. Does not implicitly {@link pbPoints.FindPointsTxListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {pbPoints.IFindPointsTxListReply} message FindPointsTxListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindPointsTxListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindPointsTxListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.FindPointsTxListReply} FindPointsTxListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindPointsTxListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.FindPointsTxListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbPoints.PointsTransactionModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindPointsTxListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.FindPointsTxListReply} FindPointsTxListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindPointsTxListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindPointsTxListReply message.
+         * @function verify
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindPointsTxListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbPoints.PointsTransactionModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindPointsTxListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.FindPointsTxListReply} FindPointsTxListReply
+         */
+        FindPointsTxListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.FindPointsTxListReply)
+                return object;
+            var message = new $root.pbPoints.FindPointsTxListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbPoints.FindPointsTxListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbPoints.FindPointsTxListReply.list: object expected");
+                    message.list[i] = $root.pbPoints.PointsTransactionModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindPointsTxListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {pbPoints.FindPointsTxListReply} message FindPointsTxListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindPointsTxListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbPoints.PointsTransactionModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindPointsTxListReply to JSON.
+         * @function toJSON
+         * @memberof pbPoints.FindPointsTxListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindPointsTxListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindPointsTxListReply
+         * @function getTypeUrl
+         * @memberof pbPoints.FindPointsTxListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindPointsTxListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.FindPointsTxListReply";
+        };
+
+        return FindPointsTxListReply;
+    })();
+
+    pbPoints.AdjustPointsArgs = (function() {
+
+        /**
+         * Properties of an AdjustPointsArgs.
+         * @memberof pbPoints
+         * @interface IAdjustPointsArgs
+         * @property {number|Long|null} [companyId] AdjustPointsArgs companyId
+         * @property {number|Long|null} [userId] AdjustPointsArgs userId
+         * @property {number|Long|null} [amount] AdjustPointsArgs amount
+         * @property {number|null} [type] AdjustPointsArgs type
+         * @property {string|null} [bizType] AdjustPointsArgs bizType
+         * @property {string|null} [bizId] AdjustPointsArgs bizId
+         * @property {string|null} [description] AdjustPointsArgs description
+         */
+
+        /**
+         * Constructs a new AdjustPointsArgs.
+         * @memberof pbPoints
+         * @classdesc Represents an AdjustPointsArgs.
+         * @implements IAdjustPointsArgs
+         * @constructor
+         * @param {pbPoints.IAdjustPointsArgs=} [properties] Properties to set
+         */
+        function AdjustPointsArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * AdjustPointsArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * AdjustPointsArgs userId.
+         * @member {number|Long} userId
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * AdjustPointsArgs amount.
+         * @member {number|Long} amount
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.amount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * AdjustPointsArgs type.
+         * @member {number} type
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.type = 0;
+
+        /**
+         * AdjustPointsArgs bizType.
+         * @member {string} bizType
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.bizType = "";
+
+        /**
+         * AdjustPointsArgs bizId.
+         * @member {string} bizId
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.bizId = "";
+
+        /**
+         * AdjustPointsArgs description.
+         * @member {string} description
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         */
+        AdjustPointsArgs.prototype.description = "";
+
+        /**
+         * Creates a new AdjustPointsArgs instance using the specified properties.
+         * @function create
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {pbPoints.IAdjustPointsArgs=} [properties] Properties to set
+         * @returns {pbPoints.AdjustPointsArgs} AdjustPointsArgs instance
+         */
+        AdjustPointsArgs.create = function create(properties) {
+            return new AdjustPointsArgs(properties);
+        };
+
+        /**
+         * Encodes the specified AdjustPointsArgs message. Does not implicitly {@link pbPoints.AdjustPointsArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {pbPoints.IAdjustPointsArgs} message AdjustPointsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AdjustPointsArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.companyId);
+            if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.userId);
+            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.amount);
+            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.type);
+            if (message.bizType != null && Object.hasOwnProperty.call(message, "bizType"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.bizType);
+            if (message.bizId != null && Object.hasOwnProperty.call(message, "bizId"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.bizId);
+            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.description);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AdjustPointsArgs message, length delimited. Does not implicitly {@link pbPoints.AdjustPointsArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {pbPoints.IAdjustPointsArgs} message AdjustPointsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AdjustPointsArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an AdjustPointsArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbPoints.AdjustPointsArgs} AdjustPointsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AdjustPointsArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbPoints.AdjustPointsArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.userId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.amount = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.type = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.bizType = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.bizId = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.description = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an AdjustPointsArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbPoints.AdjustPointsArgs} AdjustPointsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AdjustPointsArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an AdjustPointsArgs message.
+         * @function verify
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AdjustPointsArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                    return "userId: integer|Long expected";
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (!$util.isInteger(message.amount) && !(message.amount && $util.isInteger(message.amount.low) && $util.isInteger(message.amount.high)))
+                    return "amount: integer|Long expected";
+            if (message.type != null && message.hasOwnProperty("type"))
+                if (!$util.isInteger(message.type))
+                    return "type: integer expected";
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                if (!$util.isString(message.bizType))
+                    return "bizType: string expected";
+            if (message.bizId != null && message.hasOwnProperty("bizId"))
+                if (!$util.isString(message.bizId))
+                    return "bizId: string expected";
+            if (message.description != null && message.hasOwnProperty("description"))
+                if (!$util.isString(message.description))
+                    return "description: string expected";
+            return null;
+        };
+
+        /**
+         * Creates an AdjustPointsArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbPoints.AdjustPointsArgs} AdjustPointsArgs
+         */
+        AdjustPointsArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbPoints.AdjustPointsArgs)
+                return object;
+            var message = new $root.pbPoints.AdjustPointsArgs();
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.userId != null)
+                if ($util.Long)
+                    (message.userId = $util.Long.fromValue(object.userId)).unsigned = false;
+                else if (typeof object.userId === "string")
+                    message.userId = parseInt(object.userId, 10);
+                else if (typeof object.userId === "number")
+                    message.userId = object.userId;
+                else if (typeof object.userId === "object")
+                    message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber();
+            if (object.amount != null)
+                if ($util.Long)
+                    (message.amount = $util.Long.fromValue(object.amount)).unsigned = false;
+                else if (typeof object.amount === "string")
+                    message.amount = parseInt(object.amount, 10);
+                else if (typeof object.amount === "number")
+                    message.amount = object.amount;
+                else if (typeof object.amount === "object")
+                    message.amount = new $util.LongBits(object.amount.low >>> 0, object.amount.high >>> 0).toNumber();
+            if (object.type != null)
+                message.type = object.type | 0;
+            if (object.bizType != null)
+                message.bizType = String(object.bizType);
+            if (object.bizId != null)
+                message.bizId = String(object.bizId);
+            if (object.description != null)
+                message.description = String(object.description);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AdjustPointsArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {pbPoints.AdjustPointsArgs} message AdjustPointsArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AdjustPointsArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.userId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.amount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.amount = options.longs === String ? "0" : 0;
+                object.type = 0;
+                object.bizType = "";
+                object.bizId = "";
+                object.description = "";
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.userId != null && message.hasOwnProperty("userId"))
+                if (typeof message.userId === "number")
+                    object.userId = options.longs === String ? String(message.userId) : message.userId;
+                else
+                    object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber() : message.userId;
+            if (message.amount != null && message.hasOwnProperty("amount"))
+                if (typeof message.amount === "number")
+                    object.amount = options.longs === String ? String(message.amount) : message.amount;
+                else
+                    object.amount = options.longs === String ? $util.Long.prototype.toString.call(message.amount) : options.longs === Number ? new $util.LongBits(message.amount.low >>> 0, message.amount.high >>> 0).toNumber() : message.amount;
+            if (message.type != null && message.hasOwnProperty("type"))
+                object.type = message.type;
+            if (message.bizType != null && message.hasOwnProperty("bizType"))
+                object.bizType = message.bizType;
+            if (message.bizId != null && message.hasOwnProperty("bizId"))
+                object.bizId = message.bizId;
+            if (message.description != null && message.hasOwnProperty("description"))
+                object.description = message.description;
+            return object;
+        };
+
+        /**
+         * Converts this AdjustPointsArgs to JSON.
+         * @function toJSON
+         * @memberof pbPoints.AdjustPointsArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AdjustPointsArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for AdjustPointsArgs
+         * @function getTypeUrl
+         * @memberof pbPoints.AdjustPointsArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        AdjustPointsArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbPoints.AdjustPointsArgs";
+        };
+
+        return AdjustPointsArgs;
+    })();
+
+    pbPoints.PointsService = (function() {
+
+        /**
+         * Constructs a new PointsService service.
+         * @memberof pbPoints
+         * @classdesc Represents a PointsService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function PointsService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (PointsService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = PointsService;
+
+        /**
+         * Creates new PointsService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbPoints.PointsService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {PointsService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        PointsService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbPoints.PointsService#getPointsAccount}.
+         * @memberof pbPoints.PointsService
+         * @typedef GetPointsAccountCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbPoints.PointsAccountReply} [response] PointsAccountReply
+         */
+
+        /**
+         * Calls GetPointsAccount.
+         * @function getPointsAccount
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IGetPointsAccountArgs} request GetPointsAccountArgs message or plain object
+         * @param {pbPoints.PointsService.GetPointsAccountCallback} callback Node-style callback called with the error, if any, and PointsAccountReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(PointsService.prototype.getPointsAccount = function getPointsAccount(request, callback) {
+            return this.rpcCall(getPointsAccount, $root.pbPoints.GetPointsAccountArgs, $root.pbPoints.PointsAccountReply, request, callback);
+        }, "name", { value: "GetPointsAccount" });
+
+        /**
+         * Calls GetPointsAccount.
+         * @function getPointsAccount
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IGetPointsAccountArgs} request GetPointsAccountArgs message or plain object
+         * @returns {Promise<pbPoints.PointsAccountReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbPoints.PointsService#findPointsTransactionList}.
+         * @memberof pbPoints.PointsService
+         * @typedef FindPointsTransactionListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbPoints.FindPointsTxListReply} [response] FindPointsTxListReply
+         */
+
+        /**
+         * Calls FindPointsTransactionList.
+         * @function findPointsTransactionList
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IFindPointsTxListArgs} request FindPointsTxListArgs message or plain object
+         * @param {pbPoints.PointsService.FindPointsTransactionListCallback} callback Node-style callback called with the error, if any, and FindPointsTxListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(PointsService.prototype.findPointsTransactionList = function findPointsTransactionList(request, callback) {
+            return this.rpcCall(findPointsTransactionList, $root.pbPoints.FindPointsTxListArgs, $root.pbPoints.FindPointsTxListReply, request, callback);
+        }, "name", { value: "FindPointsTransactionList" });
+
+        /**
+         * Calls FindPointsTransactionList.
+         * @function findPointsTransactionList
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IFindPointsTxListArgs} request FindPointsTxListArgs message or plain object
+         * @returns {Promise<pbPoints.FindPointsTxListReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbPoints.PointsService#adjustPoints}.
+         * @memberof pbPoints.PointsService
+         * @typedef AdjustPointsCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbPoints.PointsAccountReply} [response] PointsAccountReply
+         */
+
+        /**
+         * Calls AdjustPoints.
+         * @function adjustPoints
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IAdjustPointsArgs} request AdjustPointsArgs message or plain object
+         * @param {pbPoints.PointsService.AdjustPointsCallback} callback Node-style callback called with the error, if any, and PointsAccountReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(PointsService.prototype.adjustPoints = function adjustPoints(request, callback) {
+            return this.rpcCall(adjustPoints, $root.pbPoints.AdjustPointsArgs, $root.pbPoints.PointsAccountReply, request, callback);
+        }, "name", { value: "AdjustPoints" });
+
+        /**
+         * Calls AdjustPoints.
+         * @function adjustPoints
+         * @memberof pbPoints.PointsService
+         * @instance
+         * @param {pbPoints.IAdjustPointsArgs} request AdjustPointsArgs message or plain object
+         * @returns {Promise<pbPoints.PointsAccountReply>} Promise
+         * @variation 2
+         */
+
+        return PointsService;
+    })();
+
+    return pbPoints;
+})();
+
+$root.pbSubscription = (function() {
+
+    /**
+     * Namespace pbSubscription.
+     * @exports pbSubscription
+     * @namespace
+     */
+    var pbSubscription = {};
+
+    pbSubscription.SubscriptionModel = (function() {
+
+        /**
+         * Properties of a SubscriptionModel.
+         * @memberof pbSubscription
+         * @interface ISubscriptionModel
+         * @property {number|Long|null} [id] SubscriptionModel id
+         * @property {string|null} [createdAt] SubscriptionModel createdAt
+         * @property {string|null} [updatedAt] SubscriptionModel updatedAt
+         * @property {number|Long|null} [companyId] SubscriptionModel companyId
+         * @property {string|null} [moduleCode] SubscriptionModel moduleCode
+         * @property {string|null} [plan] SubscriptionModel plan
+         * @property {string|null} [startDate] SubscriptionModel startDate
+         * @property {string|null} [endDate] SubscriptionModel endDate
+         * @property {boolean|null} [autoRenew] SubscriptionModel autoRenew
+         * @property {number|null} [status] SubscriptionModel status
+         */
+
+        /**
+         * Constructs a new SubscriptionModel.
+         * @memberof pbSubscription
+         * @classdesc Represents a SubscriptionModel.
+         * @implements ISubscriptionModel
+         * @constructor
+         * @param {pbSubscription.ISubscriptionModel=} [properties] Properties to set
+         */
+        function SubscriptionModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SubscriptionModel id.
+         * @member {number|Long} id
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SubscriptionModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.createdAt = "";
+
+        /**
+         * SubscriptionModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.updatedAt = "";
+
+        /**
+         * SubscriptionModel companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SubscriptionModel moduleCode.
+         * @member {string} moduleCode
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.moduleCode = "";
+
+        /**
+         * SubscriptionModel plan.
+         * @member {string} plan
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.plan = "";
+
+        /**
+         * SubscriptionModel startDate.
+         * @member {string} startDate
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.startDate = "";
+
+        /**
+         * SubscriptionModel endDate.
+         * @member {string} endDate
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.endDate = "";
+
+        /**
+         * SubscriptionModel autoRenew.
+         * @member {boolean} autoRenew
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.autoRenew = false;
+
+        /**
+         * SubscriptionModel status.
+         * @member {number} status
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         */
+        SubscriptionModel.prototype.status = 0;
+
+        /**
+         * Creates a new SubscriptionModel instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {pbSubscription.ISubscriptionModel=} [properties] Properties to set
+         * @returns {pbSubscription.SubscriptionModel} SubscriptionModel instance
+         */
+        SubscriptionModel.create = function create(properties) {
+            return new SubscriptionModel(properties);
+        };
+
+        /**
+         * Encodes the specified SubscriptionModel message. Does not implicitly {@link pbSubscription.SubscriptionModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {pbSubscription.ISubscriptionModel} message SubscriptionModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SubscriptionModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.companyId);
+            if (message.moduleCode != null && Object.hasOwnProperty.call(message, "moduleCode"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.moduleCode);
+            if (message.plan != null && Object.hasOwnProperty.call(message, "plan"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.plan);
+            if (message.startDate != null && Object.hasOwnProperty.call(message, "startDate"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.startDate);
+            if (message.endDate != null && Object.hasOwnProperty.call(message, "endDate"))
+                writer.uint32(/* id 8, wireType 2 =*/66).string(message.endDate);
+            if (message.autoRenew != null && Object.hasOwnProperty.call(message, "autoRenew"))
+                writer.uint32(/* id 9, wireType 0 =*/72).bool(message.autoRenew);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.status);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SubscriptionModel message, length delimited. Does not implicitly {@link pbSubscription.SubscriptionModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {pbSubscription.ISubscriptionModel} message SubscriptionModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SubscriptionModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SubscriptionModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.SubscriptionModel} SubscriptionModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SubscriptionModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.SubscriptionModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.moduleCode = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.plan = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.startDate = reader.string();
+                        break;
+                    }
+                case 8: {
+                        message.endDate = reader.string();
+                        break;
+                    }
+                case 9: {
+                        message.autoRenew = reader.bool();
+                        break;
+                    }
+                case 10: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SubscriptionModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.SubscriptionModel} SubscriptionModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SubscriptionModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SubscriptionModel message.
+         * @function verify
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SubscriptionModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.moduleCode != null && message.hasOwnProperty("moduleCode"))
+                if (!$util.isString(message.moduleCode))
+                    return "moduleCode: string expected";
+            if (message.plan != null && message.hasOwnProperty("plan"))
+                if (!$util.isString(message.plan))
+                    return "plan: string expected";
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                if (!$util.isString(message.startDate))
+                    return "startDate: string expected";
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                if (!$util.isString(message.endDate))
+                    return "endDate: string expected";
+            if (message.autoRenew != null && message.hasOwnProperty("autoRenew"))
+                if (typeof message.autoRenew !== "boolean")
+                    return "autoRenew: boolean expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a SubscriptionModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.SubscriptionModel} SubscriptionModel
+         */
+        SubscriptionModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.SubscriptionModel)
+                return object;
+            var message = new $root.pbSubscription.SubscriptionModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.moduleCode != null)
+                message.moduleCode = String(object.moduleCode);
+            if (object.plan != null)
+                message.plan = String(object.plan);
+            if (object.startDate != null)
+                message.startDate = String(object.startDate);
+            if (object.endDate != null)
+                message.endDate = String(object.endDate);
+            if (object.autoRenew != null)
+                message.autoRenew = Boolean(object.autoRenew);
+            if (object.status != null)
+                message.status = object.status | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SubscriptionModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {pbSubscription.SubscriptionModel} message SubscriptionModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SubscriptionModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                object.moduleCode = "";
+                object.plan = "";
+                object.startDate = "";
+                object.endDate = "";
+                object.autoRenew = false;
+                object.status = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.moduleCode != null && message.hasOwnProperty("moduleCode"))
+                object.moduleCode = message.moduleCode;
+            if (message.plan != null && message.hasOwnProperty("plan"))
+                object.plan = message.plan;
+            if (message.startDate != null && message.hasOwnProperty("startDate"))
+                object.startDate = message.startDate;
+            if (message.endDate != null && message.hasOwnProperty("endDate"))
+                object.endDate = message.endDate;
+            if (message.autoRenew != null && message.hasOwnProperty("autoRenew"))
+                object.autoRenew = message.autoRenew;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            return object;
+        };
+
+        /**
+         * Converts this SubscriptionModel to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.SubscriptionModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SubscriptionModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SubscriptionModel
+         * @function getTypeUrl
+         * @memberof pbSubscription.SubscriptionModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SubscriptionModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.SubscriptionModel";
+        };
+
+        return SubscriptionModel;
+    })();
+
+    pbSubscription.GetSubscriptionArgs = (function() {
+
+        /**
+         * Properties of a GetSubscriptionArgs.
+         * @memberof pbSubscription
+         * @interface IGetSubscriptionArgs
+         * @property {number|Long|null} [companyId] GetSubscriptionArgs companyId
+         * @property {string|null} [moduleCode] GetSubscriptionArgs moduleCode
+         */
+
+        /**
+         * Constructs a new GetSubscriptionArgs.
+         * @memberof pbSubscription
+         * @classdesc Represents a GetSubscriptionArgs.
+         * @implements IGetSubscriptionArgs
+         * @constructor
+         * @param {pbSubscription.IGetSubscriptionArgs=} [properties] Properties to set
+         */
+        function GetSubscriptionArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetSubscriptionArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @instance
+         */
+        GetSubscriptionArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GetSubscriptionArgs moduleCode.
+         * @member {string} moduleCode
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @instance
+         */
+        GetSubscriptionArgs.prototype.moduleCode = "";
+
+        /**
+         * Creates a new GetSubscriptionArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IGetSubscriptionArgs=} [properties] Properties to set
+         * @returns {pbSubscription.GetSubscriptionArgs} GetSubscriptionArgs instance
+         */
+        GetSubscriptionArgs.create = function create(properties) {
+            return new GetSubscriptionArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GetSubscriptionArgs message. Does not implicitly {@link pbSubscription.GetSubscriptionArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IGetSubscriptionArgs} message GetSubscriptionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetSubscriptionArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.companyId);
+            if (message.moduleCode != null && Object.hasOwnProperty.call(message, "moduleCode"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.moduleCode);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetSubscriptionArgs message, length delimited. Does not implicitly {@link pbSubscription.GetSubscriptionArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IGetSubscriptionArgs} message GetSubscriptionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetSubscriptionArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetSubscriptionArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.GetSubscriptionArgs} GetSubscriptionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetSubscriptionArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.GetSubscriptionArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.moduleCode = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetSubscriptionArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.GetSubscriptionArgs} GetSubscriptionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetSubscriptionArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetSubscriptionArgs message.
+         * @function verify
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetSubscriptionArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.moduleCode != null && message.hasOwnProperty("moduleCode"))
+                if (!$util.isString(message.moduleCode))
+                    return "moduleCode: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a GetSubscriptionArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.GetSubscriptionArgs} GetSubscriptionArgs
+         */
+        GetSubscriptionArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.GetSubscriptionArgs)
+                return object;
+            var message = new $root.pbSubscription.GetSubscriptionArgs();
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.moduleCode != null)
+                message.moduleCode = String(object.moduleCode);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetSubscriptionArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {pbSubscription.GetSubscriptionArgs} message GetSubscriptionArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetSubscriptionArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                object.moduleCode = "";
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.moduleCode != null && message.hasOwnProperty("moduleCode"))
+                object.moduleCode = message.moduleCode;
+            return object;
+        };
+
+        /**
+         * Converts this GetSubscriptionArgs to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetSubscriptionArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetSubscriptionArgs
+         * @function getTypeUrl
+         * @memberof pbSubscription.GetSubscriptionArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetSubscriptionArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.GetSubscriptionArgs";
+        };
+
+        return GetSubscriptionArgs;
+    })();
+
+    pbSubscription.ListSubscriptionsArgs = (function() {
+
+        /**
+         * Properties of a ListSubscriptionsArgs.
+         * @memberof pbSubscription
+         * @interface IListSubscriptionsArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] ListSubscriptionsArgs pageInfo
+         * @property {number|Long|null} [companyId] ListSubscriptionsArgs companyId
+         * @property {number|null} [status] ListSubscriptionsArgs status
+         */
+
+        /**
+         * Constructs a new ListSubscriptionsArgs.
+         * @memberof pbSubscription
+         * @classdesc Represents a ListSubscriptionsArgs.
+         * @implements IListSubscriptionsArgs
+         * @constructor
+         * @param {pbSubscription.IListSubscriptionsArgs=} [properties] Properties to set
+         */
+        function ListSubscriptionsArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListSubscriptionsArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @instance
+         */
+        ListSubscriptionsArgs.prototype.pageInfo = null;
+
+        /**
+         * ListSubscriptionsArgs companyId.
+         * @member {number|Long} companyId
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @instance
+         */
+        ListSubscriptionsArgs.prototype.companyId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ListSubscriptionsArgs status.
+         * @member {number} status
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @instance
+         */
+        ListSubscriptionsArgs.prototype.status = 0;
+
+        /**
+         * Creates a new ListSubscriptionsArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {pbSubscription.IListSubscriptionsArgs=} [properties] Properties to set
+         * @returns {pbSubscription.ListSubscriptionsArgs} ListSubscriptionsArgs instance
+         */
+        ListSubscriptionsArgs.create = function create(properties) {
+            return new ListSubscriptionsArgs(properties);
+        };
+
+        /**
+         * Encodes the specified ListSubscriptionsArgs message. Does not implicitly {@link pbSubscription.ListSubscriptionsArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {pbSubscription.IListSubscriptionsArgs} message ListSubscriptionsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSubscriptionsArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.companyId != null && Object.hasOwnProperty.call(message, "companyId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.companyId);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.status);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListSubscriptionsArgs message, length delimited. Does not implicitly {@link pbSubscription.ListSubscriptionsArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {pbSubscription.IListSubscriptionsArgs} message ListSubscriptionsArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSubscriptionsArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListSubscriptionsArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.ListSubscriptionsArgs} ListSubscriptionsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSubscriptionsArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.ListSubscriptionsArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.companyId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListSubscriptionsArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.ListSubscriptionsArgs} ListSubscriptionsArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSubscriptionsArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListSubscriptionsArgs message.
+         * @function verify
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListSubscriptionsArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (!$util.isInteger(message.companyId) && !(message.companyId && $util.isInteger(message.companyId.low) && $util.isInteger(message.companyId.high)))
+                    return "companyId: integer|Long expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ListSubscriptionsArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.ListSubscriptionsArgs} ListSubscriptionsArgs
+         */
+        ListSubscriptionsArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.ListSubscriptionsArgs)
+                return object;
+            var message = new $root.pbSubscription.ListSubscriptionsArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbSubscription.ListSubscriptionsArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.companyId != null)
+                if ($util.Long)
+                    (message.companyId = $util.Long.fromValue(object.companyId)).unsigned = false;
+                else if (typeof object.companyId === "string")
+                    message.companyId = parseInt(object.companyId, 10);
+                else if (typeof object.companyId === "number")
+                    message.companyId = object.companyId;
+                else if (typeof object.companyId === "object")
+                    message.companyId = new $util.LongBits(object.companyId.low >>> 0, object.companyId.high >>> 0).toNumber();
+            if (object.status != null)
+                message.status = object.status | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListSubscriptionsArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {pbSubscription.ListSubscriptionsArgs} message ListSubscriptionsArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListSubscriptionsArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.companyId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.companyId = options.longs === String ? "0" : 0;
+                object.status = 0;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.companyId != null && message.hasOwnProperty("companyId"))
+                if (typeof message.companyId === "number")
+                    object.companyId = options.longs === String ? String(message.companyId) : message.companyId;
+                else
+                    object.companyId = options.longs === String ? $util.Long.prototype.toString.call(message.companyId) : options.longs === Number ? new $util.LongBits(message.companyId.low >>> 0, message.companyId.high >>> 0).toNumber() : message.companyId;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            return object;
+        };
+
+        /**
+         * Converts this ListSubscriptionsArgs to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListSubscriptionsArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListSubscriptionsArgs
+         * @function getTypeUrl
+         * @memberof pbSubscription.ListSubscriptionsArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListSubscriptionsArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.ListSubscriptionsArgs";
+        };
+
+        return ListSubscriptionsArgs;
+    })();
+
+    pbSubscription.UpsertSubscriptionArgs = (function() {
+
+        /**
+         * Properties of an UpsertSubscriptionArgs.
+         * @memberof pbSubscription
+         * @interface IUpsertSubscriptionArgs
+         * @property {pbSubscription.ISubscriptionModel|null} [data] UpsertSubscriptionArgs data
+         */
+
+        /**
+         * Constructs a new UpsertSubscriptionArgs.
+         * @memberof pbSubscription
+         * @classdesc Represents an UpsertSubscriptionArgs.
+         * @implements IUpsertSubscriptionArgs
+         * @constructor
+         * @param {pbSubscription.IUpsertSubscriptionArgs=} [properties] Properties to set
+         */
+        function UpsertSubscriptionArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpsertSubscriptionArgs data.
+         * @member {pbSubscription.ISubscriptionModel|null|undefined} data
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @instance
+         */
+        UpsertSubscriptionArgs.prototype.data = null;
+
+        /**
+         * Creates a new UpsertSubscriptionArgs instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IUpsertSubscriptionArgs=} [properties] Properties to set
+         * @returns {pbSubscription.UpsertSubscriptionArgs} UpsertSubscriptionArgs instance
+         */
+        UpsertSubscriptionArgs.create = function create(properties) {
+            return new UpsertSubscriptionArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpsertSubscriptionArgs message. Does not implicitly {@link pbSubscription.UpsertSubscriptionArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IUpsertSubscriptionArgs} message UpsertSubscriptionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertSubscriptionArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbSubscription.SubscriptionModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpsertSubscriptionArgs message, length delimited. Does not implicitly {@link pbSubscription.UpsertSubscriptionArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {pbSubscription.IUpsertSubscriptionArgs} message UpsertSubscriptionArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertSubscriptionArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpsertSubscriptionArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.UpsertSubscriptionArgs} UpsertSubscriptionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertSubscriptionArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.UpsertSubscriptionArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbSubscription.SubscriptionModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpsertSubscriptionArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.UpsertSubscriptionArgs} UpsertSubscriptionArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertSubscriptionArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpsertSubscriptionArgs message.
+         * @function verify
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpsertSubscriptionArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbSubscription.SubscriptionModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpsertSubscriptionArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.UpsertSubscriptionArgs} UpsertSubscriptionArgs
+         */
+        UpsertSubscriptionArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.UpsertSubscriptionArgs)
+                return object;
+            var message = new $root.pbSubscription.UpsertSubscriptionArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbSubscription.UpsertSubscriptionArgs.data: object expected");
+                message.data = $root.pbSubscription.SubscriptionModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpsertSubscriptionArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {pbSubscription.UpsertSubscriptionArgs} message UpsertSubscriptionArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpsertSubscriptionArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbSubscription.SubscriptionModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this UpsertSubscriptionArgs to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpsertSubscriptionArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpsertSubscriptionArgs
+         * @function getTypeUrl
+         * @memberof pbSubscription.UpsertSubscriptionArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpsertSubscriptionArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.UpsertSubscriptionArgs";
+        };
+
+        return UpsertSubscriptionArgs;
+    })();
+
+    pbSubscription.SubscriptionReply = (function() {
+
+        /**
+         * Properties of a SubscriptionReply.
+         * @memberof pbSubscription
+         * @interface ISubscriptionReply
+         * @property {pbcommon.EnumCode|null} [code] SubscriptionReply code
+         * @property {string|null} [msg] SubscriptionReply msg
+         * @property {pbSubscription.ISubscriptionModel|null} [data] SubscriptionReply data
+         */
+
+        /**
+         * Constructs a new SubscriptionReply.
+         * @memberof pbSubscription
+         * @classdesc Represents a SubscriptionReply.
+         * @implements ISubscriptionReply
+         * @constructor
+         * @param {pbSubscription.ISubscriptionReply=} [properties] Properties to set
+         */
+        function SubscriptionReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SubscriptionReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbSubscription.SubscriptionReply
+         * @instance
+         */
+        SubscriptionReply.prototype.code = 0;
+
+        /**
+         * SubscriptionReply msg.
+         * @member {string} msg
+         * @memberof pbSubscription.SubscriptionReply
+         * @instance
+         */
+        SubscriptionReply.prototype.msg = "";
+
+        /**
+         * SubscriptionReply data.
+         * @member {pbSubscription.ISubscriptionModel|null|undefined} data
+         * @memberof pbSubscription.SubscriptionReply
+         * @instance
+         */
+        SubscriptionReply.prototype.data = null;
+
+        /**
+         * Creates a new SubscriptionReply instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {pbSubscription.ISubscriptionReply=} [properties] Properties to set
+         * @returns {pbSubscription.SubscriptionReply} SubscriptionReply instance
+         */
+        SubscriptionReply.create = function create(properties) {
+            return new SubscriptionReply(properties);
+        };
+
+        /**
+         * Encodes the specified SubscriptionReply message. Does not implicitly {@link pbSubscription.SubscriptionReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {pbSubscription.ISubscriptionReply} message SubscriptionReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SubscriptionReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbSubscription.SubscriptionModel.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SubscriptionReply message, length delimited. Does not implicitly {@link pbSubscription.SubscriptionReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {pbSubscription.ISubscriptionReply} message SubscriptionReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SubscriptionReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SubscriptionReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.SubscriptionReply} SubscriptionReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SubscriptionReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.SubscriptionReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbSubscription.SubscriptionModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SubscriptionReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.SubscriptionReply} SubscriptionReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SubscriptionReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SubscriptionReply message.
+         * @function verify
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SubscriptionReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbSubscription.SubscriptionModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a SubscriptionReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.SubscriptionReply} SubscriptionReply
+         */
+        SubscriptionReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.SubscriptionReply)
+                return object;
+            var message = new $root.pbSubscription.SubscriptionReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbSubscription.SubscriptionReply.data: object expected");
+                message.data = $root.pbSubscription.SubscriptionModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SubscriptionReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {pbSubscription.SubscriptionReply} message SubscriptionReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SubscriptionReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbSubscription.SubscriptionModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this SubscriptionReply to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.SubscriptionReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SubscriptionReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SubscriptionReply
+         * @function getTypeUrl
+         * @memberof pbSubscription.SubscriptionReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SubscriptionReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.SubscriptionReply";
+        };
+
+        return SubscriptionReply;
+    })();
+
+    pbSubscription.ListSubscriptionsReply = (function() {
+
+        /**
+         * Properties of a ListSubscriptionsReply.
+         * @memberof pbSubscription
+         * @interface IListSubscriptionsReply
+         * @property {pbcommon.EnumCode|null} [code] ListSubscriptionsReply code
+         * @property {string|null} [msg] ListSubscriptionsReply msg
+         * @property {Array.<pbSubscription.ISubscriptionModel>|null} [list] ListSubscriptionsReply list
+         * @property {number|Long|null} [total] ListSubscriptionsReply total
+         */
+
+        /**
+         * Constructs a new ListSubscriptionsReply.
+         * @memberof pbSubscription
+         * @classdesc Represents a ListSubscriptionsReply.
+         * @implements IListSubscriptionsReply
+         * @constructor
+         * @param {pbSubscription.IListSubscriptionsReply=} [properties] Properties to set
+         */
+        function ListSubscriptionsReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ListSubscriptionsReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @instance
+         */
+        ListSubscriptionsReply.prototype.code = 0;
+
+        /**
+         * ListSubscriptionsReply msg.
+         * @member {string} msg
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @instance
+         */
+        ListSubscriptionsReply.prototype.msg = "";
+
+        /**
+         * ListSubscriptionsReply list.
+         * @member {Array.<pbSubscription.ISubscriptionModel>} list
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @instance
+         */
+        ListSubscriptionsReply.prototype.list = $util.emptyArray;
+
+        /**
+         * ListSubscriptionsReply total.
+         * @member {number|Long} total
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @instance
+         */
+        ListSubscriptionsReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new ListSubscriptionsReply instance using the specified properties.
+         * @function create
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {pbSubscription.IListSubscriptionsReply=} [properties] Properties to set
+         * @returns {pbSubscription.ListSubscriptionsReply} ListSubscriptionsReply instance
+         */
+        ListSubscriptionsReply.create = function create(properties) {
+            return new ListSubscriptionsReply(properties);
+        };
+
+        /**
+         * Encodes the specified ListSubscriptionsReply message. Does not implicitly {@link pbSubscription.ListSubscriptionsReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {pbSubscription.IListSubscriptionsReply} message ListSubscriptionsReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSubscriptionsReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbSubscription.SubscriptionModel.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ListSubscriptionsReply message, length delimited. Does not implicitly {@link pbSubscription.ListSubscriptionsReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {pbSubscription.IListSubscriptionsReply} message ListSubscriptionsReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ListSubscriptionsReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ListSubscriptionsReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbSubscription.ListSubscriptionsReply} ListSubscriptionsReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSubscriptionsReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbSubscription.ListSubscriptionsReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbSubscription.SubscriptionModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ListSubscriptionsReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbSubscription.ListSubscriptionsReply} ListSubscriptionsReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ListSubscriptionsReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ListSubscriptionsReply message.
+         * @function verify
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ListSubscriptionsReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbSubscription.SubscriptionModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a ListSubscriptionsReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbSubscription.ListSubscriptionsReply} ListSubscriptionsReply
+         */
+        ListSubscriptionsReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbSubscription.ListSubscriptionsReply)
+                return object;
+            var message = new $root.pbSubscription.ListSubscriptionsReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbSubscription.ListSubscriptionsReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbSubscription.ListSubscriptionsReply.list: object expected");
+                    message.list[i] = $root.pbSubscription.SubscriptionModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ListSubscriptionsReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {pbSubscription.ListSubscriptionsReply} message ListSubscriptionsReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ListSubscriptionsReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbSubscription.SubscriptionModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this ListSubscriptionsReply to JSON.
+         * @function toJSON
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ListSubscriptionsReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ListSubscriptionsReply
+         * @function getTypeUrl
+         * @memberof pbSubscription.ListSubscriptionsReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ListSubscriptionsReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbSubscription.ListSubscriptionsReply";
+        };
+
+        return ListSubscriptionsReply;
+    })();
+
+    pbSubscription.SubscriptionService = (function() {
+
+        /**
+         * Constructs a new SubscriptionService service.
+         * @memberof pbSubscription
+         * @classdesc Represents a SubscriptionService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function SubscriptionService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (SubscriptionService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = SubscriptionService;
+
+        /**
+         * Creates new SubscriptionService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbSubscription.SubscriptionService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {SubscriptionService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        SubscriptionService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbSubscription.SubscriptionService#getSubscription}.
+         * @memberof pbSubscription.SubscriptionService
+         * @typedef GetSubscriptionCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSubscription.SubscriptionReply} [response] SubscriptionReply
+         */
+
+        /**
+         * Calls GetSubscription.
+         * @function getSubscription
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IGetSubscriptionArgs} request GetSubscriptionArgs message or plain object
+         * @param {pbSubscription.SubscriptionService.GetSubscriptionCallback} callback Node-style callback called with the error, if any, and SubscriptionReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SubscriptionService.prototype.getSubscription = function getSubscription(request, callback) {
+            return this.rpcCall(getSubscription, $root.pbSubscription.GetSubscriptionArgs, $root.pbSubscription.SubscriptionReply, request, callback);
+        }, "name", { value: "GetSubscription" });
+
+        /**
+         * Calls GetSubscription.
+         * @function getSubscription
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IGetSubscriptionArgs} request GetSubscriptionArgs message or plain object
+         * @returns {Promise<pbSubscription.SubscriptionReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbSubscription.SubscriptionService#listSubscriptions}.
+         * @memberof pbSubscription.SubscriptionService
+         * @typedef ListSubscriptionsCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSubscription.ListSubscriptionsReply} [response] ListSubscriptionsReply
+         */
+
+        /**
+         * Calls ListSubscriptions.
+         * @function listSubscriptions
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IListSubscriptionsArgs} request ListSubscriptionsArgs message or plain object
+         * @param {pbSubscription.SubscriptionService.ListSubscriptionsCallback} callback Node-style callback called with the error, if any, and ListSubscriptionsReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SubscriptionService.prototype.listSubscriptions = function listSubscriptions(request, callback) {
+            return this.rpcCall(listSubscriptions, $root.pbSubscription.ListSubscriptionsArgs, $root.pbSubscription.ListSubscriptionsReply, request, callback);
+        }, "name", { value: "ListSubscriptions" });
+
+        /**
+         * Calls ListSubscriptions.
+         * @function listSubscriptions
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IListSubscriptionsArgs} request ListSubscriptionsArgs message or plain object
+         * @returns {Promise<pbSubscription.ListSubscriptionsReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbSubscription.SubscriptionService#upsertSubscription}.
+         * @memberof pbSubscription.SubscriptionService
+         * @typedef UpsertSubscriptionCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbSubscription.SubscriptionReply} [response] SubscriptionReply
+         */
+
+        /**
+         * Calls UpsertSubscription.
+         * @function upsertSubscription
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IUpsertSubscriptionArgs} request UpsertSubscriptionArgs message or plain object
+         * @param {pbSubscription.SubscriptionService.UpsertSubscriptionCallback} callback Node-style callback called with the error, if any, and SubscriptionReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(SubscriptionService.prototype.upsertSubscription = function upsertSubscription(request, callback) {
+            return this.rpcCall(upsertSubscription, $root.pbSubscription.UpsertSubscriptionArgs, $root.pbSubscription.SubscriptionReply, request, callback);
+        }, "name", { value: "UpsertSubscription" });
+
+        /**
+         * Calls UpsertSubscription.
+         * @function upsertSubscription
+         * @memberof pbSubscription.SubscriptionService
+         * @instance
+         * @param {pbSubscription.IUpsertSubscriptionArgs} request UpsertSubscriptionArgs message or plain object
+         * @returns {Promise<pbSubscription.SubscriptionReply>} Promise
+         * @variation 2
+         */
+
+        return SubscriptionService;
+    })();
+
+    return pbSubscription;
 })();
 
 module.exports = $root;

@@ -43759,6 +43759,8 @@ $root.pbErpSales = (function() {
          * @property {number|Long|null} [customerId] SalesOrderModel customerId
          * @property {number|null} [paidAmount] SalesOrderModel paidAmount
          * @property {string|null} [operator] SalesOrderModel operator
+         * @property {number|null} [channel] SalesOrderModel channel
+         * @property {string|null} [externalOrderNo] SalesOrderModel externalOrderNo
          */
 
         /**
@@ -43905,6 +43907,22 @@ $root.pbErpSales = (function() {
         SalesOrderModel.prototype.operator = "";
 
         /**
+         * SalesOrderModel channel.
+         * @member {number} channel
+         * @memberof pbErpSales.SalesOrderModel
+         * @instance
+         */
+        SalesOrderModel.prototype.channel = 0;
+
+        /**
+         * SalesOrderModel externalOrderNo.
+         * @member {string} externalOrderNo
+         * @memberof pbErpSales.SalesOrderModel
+         * @instance
+         */
+        SalesOrderModel.prototype.externalOrderNo = "";
+
+        /**
          * Creates a new SalesOrderModel instance using the specified properties.
          * @function create
          * @memberof pbErpSales.SalesOrderModel
@@ -43960,6 +43978,10 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 15, wireType 1 =*/121).double(message.paidAmount);
             if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
                 writer.uint32(/* id 16, wireType 2 =*/130).string(message.operator);
+            if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
+                writer.uint32(/* id 17, wireType 0 =*/136).int32(message.channel);
+            if (message.externalOrderNo != null && Object.hasOwnProperty.call(message, "externalOrderNo"))
+                writer.uint32(/* id 18, wireType 2 =*/146).string(message.externalOrderNo);
             return writer;
         };
 
@@ -44060,6 +44082,14 @@ $root.pbErpSales = (function() {
                         message.operator = reader.string();
                         break;
                     }
+                case 17: {
+                        message.channel = reader.int32();
+                        break;
+                    }
+                case 18: {
+                        message.externalOrderNo = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -44154,6 +44184,12 @@ $root.pbErpSales = (function() {
             if (message.operator != null && message.hasOwnProperty("operator"))
                 if (!$util.isString(message.operator))
                     return "operator: string expected";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                if (!$util.isInteger(message.channel))
+                    return "channel: integer expected";
+            if (message.externalOrderNo != null && message.hasOwnProperty("externalOrderNo"))
+                if (!$util.isString(message.externalOrderNo))
+                    return "externalOrderNo: string expected";
             return null;
         };
 
@@ -44253,6 +44289,10 @@ $root.pbErpSales = (function() {
                 message.paidAmount = Number(object.paidAmount);
             if (object.operator != null)
                 message.operator = String(object.operator);
+            if (object.channel != null)
+                message.channel = object.channel | 0;
+            if (object.externalOrderNo != null)
+                message.externalOrderNo = String(object.externalOrderNo);
             return message;
         };
 
@@ -44294,6 +44334,8 @@ $root.pbErpSales = (function() {
                     object.customerId = options.longs === String ? "0" : 0;
                 object.paidAmount = 0;
                 object.operator = "";
+                object.channel = 0;
+                object.externalOrderNo = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -44333,6 +44375,10 @@ $root.pbErpSales = (function() {
                 object.paidAmount = options.json && !isFinite(message.paidAmount) ? String(message.paidAmount) : message.paidAmount;
             if (message.operator != null && message.hasOwnProperty("operator"))
                 object.operator = message.operator;
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                object.channel = message.channel;
+            if (message.externalOrderNo != null && message.hasOwnProperty("externalOrderNo"))
+                object.externalOrderNo = message.externalOrderNo;
             return object;
         };
 
@@ -46040,6 +46086,7 @@ $root.pbErpSales = (function() {
          * @property {Array.<pbErpCommon.OrderStatus>|null} [statuses] FindSalesOrderArgs statuses
          * @property {string|null} [startDate] FindSalesOrderArgs startDate
          * @property {string|null} [endDate] FindSalesOrderArgs endDate
+         * @property {number|null} [channel] FindSalesOrderArgs channel
          */
 
         /**
@@ -46107,6 +46154,14 @@ $root.pbErpSales = (function() {
         FindSalesOrderArgs.prototype.endDate = "";
 
         /**
+         * FindSalesOrderArgs channel.
+         * @member {number} channel
+         * @memberof pbErpSales.FindSalesOrderArgs
+         * @instance
+         */
+        FindSalesOrderArgs.prototype.channel = 0;
+
+        /**
          * Creates a new FindSalesOrderArgs instance using the specified properties.
          * @function create
          * @memberof pbErpSales.FindSalesOrderArgs
@@ -46146,6 +46201,8 @@ $root.pbErpSales = (function() {
                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.startDate);
             if (message.endDate != null && Object.hasOwnProperty.call(message, "endDate"))
                 writer.uint32(/* id 6, wireType 2 =*/50).string(message.endDate);
+            if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.channel);
             return writer;
         };
 
@@ -46211,6 +46268,10 @@ $root.pbErpSales = (function() {
                     }
                 case 6: {
                         message.endDate = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.channel = reader.int32();
                         break;
                     }
                 default:
@@ -46285,6 +46346,9 @@ $root.pbErpSales = (function() {
             if (message.endDate != null && message.hasOwnProperty("endDate"))
                 if (!$util.isString(message.endDate))
                     return "endDate: string expected";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                if (!$util.isInteger(message.channel))
+                    return "channel: integer expected";
             return null;
         };
 
@@ -46361,6 +46425,8 @@ $root.pbErpSales = (function() {
                 message.startDate = String(object.startDate);
             if (object.endDate != null)
                 message.endDate = String(object.endDate);
+            if (object.channel != null)
+                message.channel = object.channel | 0;
             return message;
         };
 
@@ -46385,6 +46451,7 @@ $root.pbErpSales = (function() {
                 object.keyword = "";
                 object.startDate = "";
                 object.endDate = "";
+                object.channel = 0;
             }
             if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
                 object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
@@ -46401,6 +46468,8 @@ $root.pbErpSales = (function() {
                 object.startDate = message.startDate;
             if (message.endDate != null && message.hasOwnProperty("endDate"))
                 object.endDate = message.endDate;
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                object.channel = message.channel;
             return object;
         };
 
@@ -65095,6 +65164,9623 @@ $root.pbErpReplenishment = (function() {
     })();
 
     return pbErpReplenishment;
+})();
+
+$root.pbErpListing = (function() {
+
+    /**
+     * Namespace pbErpListing.
+     * @exports pbErpListing
+     * @namespace
+     */
+    var pbErpListing = {};
+
+    pbErpListing.ProductSkuListingModel = (function() {
+
+        /**
+         * Properties of a ProductSkuListingModel.
+         * @memberof pbErpListing
+         * @interface IProductSkuListingModel
+         * @property {number|Long|null} [id] ProductSkuListingModel id
+         * @property {string|null} [createdAt] ProductSkuListingModel createdAt
+         * @property {string|null} [updatedAt] ProductSkuListingModel updatedAt
+         * @property {number|Long|null} [skuId] ProductSkuListingModel skuId
+         * @property {string|null} [channel] ProductSkuListingModel channel
+         * @property {boolean|null} [listed] ProductSkuListingModel listed
+         * @property {number|null} [listPrice] ProductSkuListingModel listPrice
+         * @property {number|Long|null} [showStock] ProductSkuListingModel showStock
+         * @property {number|null} [sort] ProductSkuListingModel sort
+         * @property {string|null} [coverImage] ProductSkuListingModel coverImage
+         * @property {Object.<string,string>|null} [tags] ProductSkuListingModel tags
+         * @property {string|null} [listedAt] ProductSkuListingModel listedAt
+         * @property {string|null} [delistedAt] ProductSkuListingModel delistedAt
+         * @property {string|null} [productName] ProductSkuListingModel productName
+         * @property {string|null} [skuCode] ProductSkuListingModel skuCode
+         * @property {string|null} [spec] ProductSkuListingModel spec
+         */
+
+        /**
+         * Constructs a new ProductSkuListingModel.
+         * @memberof pbErpListing
+         * @classdesc Represents a ProductSkuListingModel.
+         * @implements IProductSkuListingModel
+         * @constructor
+         * @param {pbErpListing.IProductSkuListingModel=} [properties] Properties to set
+         */
+        function ProductSkuListingModel(properties) {
+            this.tags = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ProductSkuListingModel id.
+         * @member {number|Long} id
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSkuListingModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.createdAt = "";
+
+        /**
+         * ProductSkuListingModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.updatedAt = "";
+
+        /**
+         * ProductSkuListingModel skuId.
+         * @member {number|Long} skuId
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.skuId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSkuListingModel channel.
+         * @member {string} channel
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.channel = "";
+
+        /**
+         * ProductSkuListingModel listed.
+         * @member {boolean} listed
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.listed = false;
+
+        /**
+         * ProductSkuListingModel listPrice.
+         * @member {number} listPrice
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.listPrice = 0;
+
+        /**
+         * ProductSkuListingModel showStock.
+         * @member {number|Long} showStock
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.showStock = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ProductSkuListingModel sort.
+         * @member {number} sort
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.sort = 0;
+
+        /**
+         * ProductSkuListingModel coverImage.
+         * @member {string} coverImage
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.coverImage = "";
+
+        /**
+         * ProductSkuListingModel tags.
+         * @member {Object.<string,string>} tags
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.tags = $util.emptyObject;
+
+        /**
+         * ProductSkuListingModel listedAt.
+         * @member {string} listedAt
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.listedAt = "";
+
+        /**
+         * ProductSkuListingModel delistedAt.
+         * @member {string} delistedAt
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.delistedAt = "";
+
+        /**
+         * ProductSkuListingModel productName.
+         * @member {string} productName
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.productName = "";
+
+        /**
+         * ProductSkuListingModel skuCode.
+         * @member {string} skuCode
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.skuCode = "";
+
+        /**
+         * ProductSkuListingModel spec.
+         * @member {string} spec
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         */
+        ProductSkuListingModel.prototype.spec = "";
+
+        /**
+         * Creates a new ProductSkuListingModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {pbErpListing.IProductSkuListingModel=} [properties] Properties to set
+         * @returns {pbErpListing.ProductSkuListingModel} ProductSkuListingModel instance
+         */
+        ProductSkuListingModel.create = function create(properties) {
+            return new ProductSkuListingModel(properties);
+        };
+
+        /**
+         * Encodes the specified ProductSkuListingModel message. Does not implicitly {@link pbErpListing.ProductSkuListingModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {pbErpListing.IProductSkuListingModel} message ProductSkuListingModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSkuListingModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.skuId);
+            if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.channel);
+            if (message.listed != null && Object.hasOwnProperty.call(message, "listed"))
+                writer.uint32(/* id 6, wireType 0 =*/48).bool(message.listed);
+            if (message.listPrice != null && Object.hasOwnProperty.call(message, "listPrice"))
+                writer.uint32(/* id 7, wireType 1 =*/57).double(message.listPrice);
+            if (message.showStock != null && Object.hasOwnProperty.call(message, "showStock"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.showStock);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.sort);
+            if (message.coverImage != null && Object.hasOwnProperty.call(message, "coverImage"))
+                writer.uint32(/* id 10, wireType 2 =*/82).string(message.coverImage);
+            if (message.tags != null && Object.hasOwnProperty.call(message, "tags"))
+                for (var keys = Object.keys(message.tags), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 11, wireType 2 =*/90).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.tags[keys[i]]).ldelim();
+            if (message.listedAt != null && Object.hasOwnProperty.call(message, "listedAt"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.listedAt);
+            if (message.delistedAt != null && Object.hasOwnProperty.call(message, "delistedAt"))
+                writer.uint32(/* id 13, wireType 2 =*/106).string(message.delistedAt);
+            if (message.productName != null && Object.hasOwnProperty.call(message, "productName"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.productName);
+            if (message.skuCode != null && Object.hasOwnProperty.call(message, "skuCode"))
+                writer.uint32(/* id 15, wireType 2 =*/122).string(message.skuCode);
+            if (message.spec != null && Object.hasOwnProperty.call(message, "spec"))
+                writer.uint32(/* id 16, wireType 2 =*/130).string(message.spec);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ProductSkuListingModel message, length delimited. Does not implicitly {@link pbErpListing.ProductSkuListingModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {pbErpListing.IProductSkuListingModel} message ProductSkuListingModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductSkuListingModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ProductSkuListingModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.ProductSkuListingModel} ProductSkuListingModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSkuListingModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.ProductSkuListingModel(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.skuId = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.channel = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.listed = reader.bool();
+                        break;
+                    }
+                case 7: {
+                        message.listPrice = reader.double();
+                        break;
+                    }
+                case 8: {
+                        message.showStock = reader.int64();
+                        break;
+                    }
+                case 9: {
+                        message.sort = reader.int32();
+                        break;
+                    }
+                case 10: {
+                        message.coverImage = reader.string();
+                        break;
+                    }
+                case 11: {
+                        if (message.tags === $util.emptyObject)
+                            message.tags = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = "";
+                        value = "";
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.string();
+                                break;
+                            case 2:
+                                value = reader.string();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.tags[key] = value;
+                        break;
+                    }
+                case 12: {
+                        message.listedAt = reader.string();
+                        break;
+                    }
+                case 13: {
+                        message.delistedAt = reader.string();
+                        break;
+                    }
+                case 14: {
+                        message.productName = reader.string();
+                        break;
+                    }
+                case 15: {
+                        message.skuCode = reader.string();
+                        break;
+                    }
+                case 16: {
+                        message.spec = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ProductSkuListingModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.ProductSkuListingModel} ProductSkuListingModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductSkuListingModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ProductSkuListingModel message.
+         * @function verify
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ProductSkuListingModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isInteger(message.skuId) && !(message.skuId && $util.isInteger(message.skuId.low) && $util.isInteger(message.skuId.high)))
+                    return "skuId: integer|Long expected";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                if (!$util.isString(message.channel))
+                    return "channel: string expected";
+            if (message.listed != null && message.hasOwnProperty("listed"))
+                if (typeof message.listed !== "boolean")
+                    return "listed: boolean expected";
+            if (message.listPrice != null && message.hasOwnProperty("listPrice"))
+                if (typeof message.listPrice !== "number")
+                    return "listPrice: number expected";
+            if (message.showStock != null && message.hasOwnProperty("showStock"))
+                if (!$util.isInteger(message.showStock) && !(message.showStock && $util.isInteger(message.showStock.low) && $util.isInteger(message.showStock.high)))
+                    return "showStock: integer|Long expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
+            if (message.coverImage != null && message.hasOwnProperty("coverImage"))
+                if (!$util.isString(message.coverImage))
+                    return "coverImage: string expected";
+            if (message.tags != null && message.hasOwnProperty("tags")) {
+                if (!$util.isObject(message.tags))
+                    return "tags: object expected";
+                var key = Object.keys(message.tags);
+                for (var i = 0; i < key.length; ++i)
+                    if (!$util.isString(message.tags[key[i]]))
+                        return "tags: string{k:string} expected";
+            }
+            if (message.listedAt != null && message.hasOwnProperty("listedAt"))
+                if (!$util.isString(message.listedAt))
+                    return "listedAt: string expected";
+            if (message.delistedAt != null && message.hasOwnProperty("delistedAt"))
+                if (!$util.isString(message.delistedAt))
+                    return "delistedAt: string expected";
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                if (!$util.isString(message.productName))
+                    return "productName: string expected";
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                if (!$util.isString(message.skuCode))
+                    return "skuCode: string expected";
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                if (!$util.isString(message.spec))
+                    return "spec: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a ProductSkuListingModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.ProductSkuListingModel} ProductSkuListingModel
+         */
+        ProductSkuListingModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.ProductSkuListingModel)
+                return object;
+            var message = new $root.pbErpListing.ProductSkuListingModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.skuId != null)
+                if ($util.Long)
+                    (message.skuId = $util.Long.fromValue(object.skuId)).unsigned = false;
+                else if (typeof object.skuId === "string")
+                    message.skuId = parseInt(object.skuId, 10);
+                else if (typeof object.skuId === "number")
+                    message.skuId = object.skuId;
+                else if (typeof object.skuId === "object")
+                    message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
+            if (object.channel != null)
+                message.channel = String(object.channel);
+            if (object.listed != null)
+                message.listed = Boolean(object.listed);
+            if (object.listPrice != null)
+                message.listPrice = Number(object.listPrice);
+            if (object.showStock != null)
+                if ($util.Long)
+                    (message.showStock = $util.Long.fromValue(object.showStock)).unsigned = false;
+                else if (typeof object.showStock === "string")
+                    message.showStock = parseInt(object.showStock, 10);
+                else if (typeof object.showStock === "number")
+                    message.showStock = object.showStock;
+                else if (typeof object.showStock === "object")
+                    message.showStock = new $util.LongBits(object.showStock.low >>> 0, object.showStock.high >>> 0).toNumber();
+            if (object.sort != null)
+                message.sort = object.sort | 0;
+            if (object.coverImage != null)
+                message.coverImage = String(object.coverImage);
+            if (object.tags) {
+                if (typeof object.tags !== "object")
+                    throw TypeError(".pbErpListing.ProductSkuListingModel.tags: object expected");
+                message.tags = {};
+                for (var keys = Object.keys(object.tags), i = 0; i < keys.length; ++i)
+                    message.tags[keys[i]] = String(object.tags[keys[i]]);
+            }
+            if (object.listedAt != null)
+                message.listedAt = String(object.listedAt);
+            if (object.delistedAt != null)
+                message.delistedAt = String(object.delistedAt);
+            if (object.productName != null)
+                message.productName = String(object.productName);
+            if (object.skuCode != null)
+                message.skuCode = String(object.skuCode);
+            if (object.spec != null)
+                message.spec = String(object.spec);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ProductSkuListingModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {pbErpListing.ProductSkuListingModel} message ProductSkuListingModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ProductSkuListingModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults)
+                object.tags = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.skuId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.skuId = options.longs === String ? "0" : 0;
+                object.channel = "";
+                object.listed = false;
+                object.listPrice = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.showStock = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.showStock = options.longs === String ? "0" : 0;
+                object.sort = 0;
+                object.coverImage = "";
+                object.listedAt = "";
+                object.delistedAt = "";
+                object.productName = "";
+                object.skuCode = "";
+                object.spec = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (typeof message.skuId === "number")
+                    object.skuId = options.longs === String ? String(message.skuId) : message.skuId;
+                else
+                    object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                object.channel = message.channel;
+            if (message.listed != null && message.hasOwnProperty("listed"))
+                object.listed = message.listed;
+            if (message.listPrice != null && message.hasOwnProperty("listPrice"))
+                object.listPrice = options.json && !isFinite(message.listPrice) ? String(message.listPrice) : message.listPrice;
+            if (message.showStock != null && message.hasOwnProperty("showStock"))
+                if (typeof message.showStock === "number")
+                    object.showStock = options.longs === String ? String(message.showStock) : message.showStock;
+                else
+                    object.showStock = options.longs === String ? $util.Long.prototype.toString.call(message.showStock) : options.longs === Number ? new $util.LongBits(message.showStock.low >>> 0, message.showStock.high >>> 0).toNumber() : message.showStock;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
+            if (message.coverImage != null && message.hasOwnProperty("coverImage"))
+                object.coverImage = message.coverImage;
+            var keys2;
+            if (message.tags && (keys2 = Object.keys(message.tags)).length) {
+                object.tags = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.tags[keys2[j]] = message.tags[keys2[j]];
+            }
+            if (message.listedAt != null && message.hasOwnProperty("listedAt"))
+                object.listedAt = message.listedAt;
+            if (message.delistedAt != null && message.hasOwnProperty("delistedAt"))
+                object.delistedAt = message.delistedAt;
+            if (message.productName != null && message.hasOwnProperty("productName"))
+                object.productName = message.productName;
+            if (message.skuCode != null && message.hasOwnProperty("skuCode"))
+                object.skuCode = message.skuCode;
+            if (message.spec != null && message.hasOwnProperty("spec"))
+                object.spec = message.spec;
+            return object;
+        };
+
+        /**
+         * Converts this ProductSkuListingModel to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ProductSkuListingModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ProductSkuListingModel
+         * @function getTypeUrl
+         * @memberof pbErpListing.ProductSkuListingModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ProductSkuListingModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.ProductSkuListingModel";
+        };
+
+        return ProductSkuListingModel;
+    })();
+
+    pbErpListing.UpsertProductListingArgs = (function() {
+
+        /**
+         * Properties of an UpsertProductListingArgs.
+         * @memberof pbErpListing
+         * @interface IUpsertProductListingArgs
+         * @property {pbErpListing.IProductSkuListingModel|null} [data] UpsertProductListingArgs data
+         */
+
+        /**
+         * Constructs a new UpsertProductListingArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents an UpsertProductListingArgs.
+         * @implements IUpsertProductListingArgs
+         * @constructor
+         * @param {pbErpListing.IUpsertProductListingArgs=} [properties] Properties to set
+         */
+        function UpsertProductListingArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpsertProductListingArgs data.
+         * @member {pbErpListing.IProductSkuListingModel|null|undefined} data
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @instance
+         */
+        UpsertProductListingArgs.prototype.data = null;
+
+        /**
+         * Creates a new UpsertProductListingArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {pbErpListing.IUpsertProductListingArgs=} [properties] Properties to set
+         * @returns {pbErpListing.UpsertProductListingArgs} UpsertProductListingArgs instance
+         */
+        UpsertProductListingArgs.create = function create(properties) {
+            return new UpsertProductListingArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpsertProductListingArgs message. Does not implicitly {@link pbErpListing.UpsertProductListingArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {pbErpListing.IUpsertProductListingArgs} message UpsertProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertProductListingArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpListing.ProductSkuListingModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpsertProductListingArgs message, length delimited. Does not implicitly {@link pbErpListing.UpsertProductListingArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {pbErpListing.IUpsertProductListingArgs} message UpsertProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertProductListingArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpsertProductListingArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.UpsertProductListingArgs} UpsertProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertProductListingArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.UpsertProductListingArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbErpListing.ProductSkuListingModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpsertProductListingArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.UpsertProductListingArgs} UpsertProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertProductListingArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpsertProductListingArgs message.
+         * @function verify
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpsertProductListingArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpListing.ProductSkuListingModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpsertProductListingArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.UpsertProductListingArgs} UpsertProductListingArgs
+         */
+        UpsertProductListingArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.UpsertProductListingArgs)
+                return object;
+            var message = new $root.pbErpListing.UpsertProductListingArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpListing.UpsertProductListingArgs.data: object expected");
+                message.data = $root.pbErpListing.ProductSkuListingModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpsertProductListingArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {pbErpListing.UpsertProductListingArgs} message UpsertProductListingArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpsertProductListingArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpListing.ProductSkuListingModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this UpsertProductListingArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpsertProductListingArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpsertProductListingArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.UpsertProductListingArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpsertProductListingArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.UpsertProductListingArgs";
+        };
+
+        return UpsertProductListingArgs;
+    })();
+
+    pbErpListing.SetListedArgs = (function() {
+
+        /**
+         * Properties of a SetListedArgs.
+         * @memberof pbErpListing
+         * @interface ISetListedArgs
+         * @property {number|Long|null} [id] SetListedArgs id
+         * @property {boolean|null} [listed] SetListedArgs listed
+         */
+
+        /**
+         * Constructs a new SetListedArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents a SetListedArgs.
+         * @implements ISetListedArgs
+         * @constructor
+         * @param {pbErpListing.ISetListedArgs=} [properties] Properties to set
+         */
+        function SetListedArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SetListedArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpListing.SetListedArgs
+         * @instance
+         */
+        SetListedArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * SetListedArgs listed.
+         * @member {boolean} listed
+         * @memberof pbErpListing.SetListedArgs
+         * @instance
+         */
+        SetListedArgs.prototype.listed = false;
+
+        /**
+         * Creates a new SetListedArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {pbErpListing.ISetListedArgs=} [properties] Properties to set
+         * @returns {pbErpListing.SetListedArgs} SetListedArgs instance
+         */
+        SetListedArgs.create = function create(properties) {
+            return new SetListedArgs(properties);
+        };
+
+        /**
+         * Encodes the specified SetListedArgs message. Does not implicitly {@link pbErpListing.SetListedArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {pbErpListing.ISetListedArgs} message SetListedArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetListedArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.listed != null && Object.hasOwnProperty.call(message, "listed"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.listed);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SetListedArgs message, length delimited. Does not implicitly {@link pbErpListing.SetListedArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {pbErpListing.ISetListedArgs} message SetListedArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SetListedArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SetListedArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.SetListedArgs} SetListedArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetListedArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.SetListedArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.listed = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SetListedArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.SetListedArgs} SetListedArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SetListedArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SetListedArgs message.
+         * @function verify
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SetListedArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.listed != null && message.hasOwnProperty("listed"))
+                if (typeof message.listed !== "boolean")
+                    return "listed: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a SetListedArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.SetListedArgs} SetListedArgs
+         */
+        SetListedArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.SetListedArgs)
+                return object;
+            var message = new $root.pbErpListing.SetListedArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.listed != null)
+                message.listed = Boolean(object.listed);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SetListedArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {pbErpListing.SetListedArgs} message SetListedArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SetListedArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.listed = false;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.listed != null && message.hasOwnProperty("listed"))
+                object.listed = message.listed;
+            return object;
+        };
+
+        /**
+         * Converts this SetListedArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.SetListedArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SetListedArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SetListedArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.SetListedArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SetListedArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.SetListedArgs";
+        };
+
+        return SetListedArgs;
+    })();
+
+    pbErpListing.DeleteProductListingArgs = (function() {
+
+        /**
+         * Properties of a DeleteProductListingArgs.
+         * @memberof pbErpListing
+         * @interface IDeleteProductListingArgs
+         * @property {number|Long|null} [id] DeleteProductListingArgs id
+         */
+
+        /**
+         * Constructs a new DeleteProductListingArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents a DeleteProductListingArgs.
+         * @implements IDeleteProductListingArgs
+         * @constructor
+         * @param {pbErpListing.IDeleteProductListingArgs=} [properties] Properties to set
+         */
+        function DeleteProductListingArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DeleteProductListingArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @instance
+         */
+        DeleteProductListingArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new DeleteProductListingArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {pbErpListing.IDeleteProductListingArgs=} [properties] Properties to set
+         * @returns {pbErpListing.DeleteProductListingArgs} DeleteProductListingArgs instance
+         */
+        DeleteProductListingArgs.create = function create(properties) {
+            return new DeleteProductListingArgs(properties);
+        };
+
+        /**
+         * Encodes the specified DeleteProductListingArgs message. Does not implicitly {@link pbErpListing.DeleteProductListingArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {pbErpListing.IDeleteProductListingArgs} message DeleteProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteProductListingArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DeleteProductListingArgs message, length delimited. Does not implicitly {@link pbErpListing.DeleteProductListingArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {pbErpListing.IDeleteProductListingArgs} message DeleteProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteProductListingArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DeleteProductListingArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.DeleteProductListingArgs} DeleteProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteProductListingArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.DeleteProductListingArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DeleteProductListingArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.DeleteProductListingArgs} DeleteProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteProductListingArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DeleteProductListingArgs message.
+         * @function verify
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DeleteProductListingArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a DeleteProductListingArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.DeleteProductListingArgs} DeleteProductListingArgs
+         */
+        DeleteProductListingArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.DeleteProductListingArgs)
+                return object;
+            var message = new $root.pbErpListing.DeleteProductListingArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DeleteProductListingArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {pbErpListing.DeleteProductListingArgs} message DeleteProductListingArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DeleteProductListingArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this DeleteProductListingArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DeleteProductListingArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DeleteProductListingArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.DeleteProductListingArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DeleteProductListingArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.DeleteProductListingArgs";
+        };
+
+        return DeleteProductListingArgs;
+    })();
+
+    pbErpListing.FindProductListingArgs = (function() {
+
+        /**
+         * Properties of a FindProductListingArgs.
+         * @memberof pbErpListing
+         * @interface IFindProductListingArgs
+         * @property {number|Long|null} [id] FindProductListingArgs id
+         */
+
+        /**
+         * Constructs a new FindProductListingArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents a FindProductListingArgs.
+         * @implements IFindProductListingArgs
+         * @constructor
+         * @param {pbErpListing.IFindProductListingArgs=} [properties] Properties to set
+         */
+        function FindProductListingArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductListingArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpListing.FindProductListingArgs
+         * @instance
+         */
+        FindProductListingArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindProductListingArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingArgs=} [properties] Properties to set
+         * @returns {pbErpListing.FindProductListingArgs} FindProductListingArgs instance
+         */
+        FindProductListingArgs.create = function create(properties) {
+            return new FindProductListingArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductListingArgs message. Does not implicitly {@link pbErpListing.FindProductListingArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingArgs} message FindProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductListingArgs message, length delimited. Does not implicitly {@link pbErpListing.FindProductListingArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingArgs} message FindProductListingArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductListingArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.FindProductListingArgs} FindProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.FindProductListingArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductListingArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.FindProductListingArgs} FindProductListingArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductListingArgs message.
+         * @function verify
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductListingArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductListingArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.FindProductListingArgs} FindProductListingArgs
+         */
+        FindProductListingArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.FindProductListingArgs)
+                return object;
+            var message = new $root.pbErpListing.FindProductListingArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductListingArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {pbErpListing.FindProductListingArgs} message FindProductListingArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductListingArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductListingArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.FindProductListingArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductListingArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductListingArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.FindProductListingArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductListingArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.FindProductListingArgs";
+        };
+
+        return FindProductListingArgs;
+    })();
+
+    pbErpListing.ProductListingReply = (function() {
+
+        /**
+         * Properties of a ProductListingReply.
+         * @memberof pbErpListing
+         * @interface IProductListingReply
+         * @property {pbcommon.EnumCode|null} [code] ProductListingReply code
+         * @property {string|null} [msg] ProductListingReply msg
+         * @property {pbErpListing.IProductSkuListingModel|null} [data] ProductListingReply data
+         */
+
+        /**
+         * Constructs a new ProductListingReply.
+         * @memberof pbErpListing
+         * @classdesc Represents a ProductListingReply.
+         * @implements IProductListingReply
+         * @constructor
+         * @param {pbErpListing.IProductListingReply=} [properties] Properties to set
+         */
+        function ProductListingReply(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * ProductListingReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpListing.ProductListingReply
+         * @instance
+         */
+        ProductListingReply.prototype.code = 0;
+
+        /**
+         * ProductListingReply msg.
+         * @member {string} msg
+         * @memberof pbErpListing.ProductListingReply
+         * @instance
+         */
+        ProductListingReply.prototype.msg = "";
+
+        /**
+         * ProductListingReply data.
+         * @member {pbErpListing.IProductSkuListingModel|null|undefined} data
+         * @memberof pbErpListing.ProductListingReply
+         * @instance
+         */
+        ProductListingReply.prototype.data = null;
+
+        /**
+         * Creates a new ProductListingReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {pbErpListing.IProductListingReply=} [properties] Properties to set
+         * @returns {pbErpListing.ProductListingReply} ProductListingReply instance
+         */
+        ProductListingReply.create = function create(properties) {
+            return new ProductListingReply(properties);
+        };
+
+        /**
+         * Encodes the specified ProductListingReply message. Does not implicitly {@link pbErpListing.ProductListingReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {pbErpListing.IProductListingReply} message ProductListingReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductListingReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpListing.ProductSkuListingModel.encode(message.data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ProductListingReply message, length delimited. Does not implicitly {@link pbErpListing.ProductListingReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {pbErpListing.IProductListingReply} message ProductListingReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ProductListingReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a ProductListingReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.ProductListingReply} ProductListingReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductListingReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.ProductListingReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.data = $root.pbErpListing.ProductSkuListingModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a ProductListingReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.ProductListingReply} ProductListingReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ProductListingReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ProductListingReply message.
+         * @function verify
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ProductListingReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpListing.ProductSkuListingModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a ProductListingReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.ProductListingReply} ProductListingReply
+         */
+        ProductListingReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.ProductListingReply)
+                return object;
+            var message = new $root.pbErpListing.ProductListingReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpListing.ProductListingReply.data: object expected");
+                message.data = $root.pbErpListing.ProductSkuListingModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ProductListingReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {pbErpListing.ProductListingReply} message ProductListingReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ProductListingReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.data = null;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpListing.ProductSkuListingModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this ProductListingReply to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.ProductListingReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ProductListingReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for ProductListingReply
+         * @function getTypeUrl
+         * @memberof pbErpListing.ProductListingReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        ProductListingReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.ProductListingReply";
+        };
+
+        return ProductListingReply;
+    })();
+
+    pbErpListing.FindProductListingListArgs = (function() {
+
+        /**
+         * Properties of a FindProductListingListArgs.
+         * @memberof pbErpListing
+         * @interface IFindProductListingListArgs
+         * @property {string|null} [channel] FindProductListingListArgs channel
+         * @property {boolean|null} [onlyListed] FindProductListingListArgs onlyListed
+         * @property {number|Long|null} [skuId] FindProductListingListArgs skuId
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindProductListingListArgs pageInfo
+         */
+
+        /**
+         * Constructs a new FindProductListingListArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents a FindProductListingListArgs.
+         * @implements IFindProductListingListArgs
+         * @constructor
+         * @param {pbErpListing.IFindProductListingListArgs=} [properties] Properties to set
+         */
+        function FindProductListingListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductListingListArgs channel.
+         * @member {string} channel
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @instance
+         */
+        FindProductListingListArgs.prototype.channel = "";
+
+        /**
+         * FindProductListingListArgs onlyListed.
+         * @member {boolean} onlyListed
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @instance
+         */
+        FindProductListingListArgs.prototype.onlyListed = false;
+
+        /**
+         * FindProductListingListArgs skuId.
+         * @member {number|Long} skuId
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @instance
+         */
+        FindProductListingListArgs.prototype.skuId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * FindProductListingListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @instance
+         */
+        FindProductListingListArgs.prototype.pageInfo = null;
+
+        /**
+         * Creates a new FindProductListingListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingListArgs=} [properties] Properties to set
+         * @returns {pbErpListing.FindProductListingListArgs} FindProductListingListArgs instance
+         */
+        FindProductListingListArgs.create = function create(properties) {
+            return new FindProductListingListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductListingListArgs message. Does not implicitly {@link pbErpListing.FindProductListingListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingListArgs} message FindProductListingListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.channel);
+            if (message.onlyListed != null && Object.hasOwnProperty.call(message, "onlyListed"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.onlyListed);
+            if (message.skuId != null && Object.hasOwnProperty.call(message, "skuId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.skuId);
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductListingListArgs message, length delimited. Does not implicitly {@link pbErpListing.FindProductListingListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {pbErpListing.IFindProductListingListArgs} message FindProductListingListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductListingListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.FindProductListingListArgs} FindProductListingListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.FindProductListingListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.channel = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.onlyListed = reader.bool();
+                        break;
+                    }
+                case 3: {
+                        message.skuId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductListingListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.FindProductListingListArgs} FindProductListingListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductListingListArgs message.
+         * @function verify
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductListingListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                if (!$util.isString(message.channel))
+                    return "channel: string expected";
+            if (message.onlyListed != null && message.hasOwnProperty("onlyListed"))
+                if (typeof message.onlyListed !== "boolean")
+                    return "onlyListed: boolean expected";
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (!$util.isInteger(message.skuId) && !(message.skuId && $util.isInteger(message.skuId.low) && $util.isInteger(message.skuId.high)))
+                    return "skuId: integer|Long expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindProductListingListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.FindProductListingListArgs} FindProductListingListArgs
+         */
+        FindProductListingListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.FindProductListingListArgs)
+                return object;
+            var message = new $root.pbErpListing.FindProductListingListArgs();
+            if (object.channel != null)
+                message.channel = String(object.channel);
+            if (object.onlyListed != null)
+                message.onlyListed = Boolean(object.onlyListed);
+            if (object.skuId != null)
+                if ($util.Long)
+                    (message.skuId = $util.Long.fromValue(object.skuId)).unsigned = false;
+                else if (typeof object.skuId === "string")
+                    message.skuId = parseInt(object.skuId, 10);
+                else if (typeof object.skuId === "number")
+                    message.skuId = object.skuId;
+                else if (typeof object.skuId === "object")
+                    message.skuId = new $util.LongBits(object.skuId.low >>> 0, object.skuId.high >>> 0).toNumber();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpListing.FindProductListingListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductListingListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {pbErpListing.FindProductListingListArgs} message FindProductListingListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductListingListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.channel = "";
+                object.onlyListed = false;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.skuId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.skuId = options.longs === String ? "0" : 0;
+                object.pageInfo = null;
+            }
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                object.channel = message.channel;
+            if (message.onlyListed != null && message.hasOwnProperty("onlyListed"))
+                object.onlyListed = message.onlyListed;
+            if (message.skuId != null && message.hasOwnProperty("skuId"))
+                if (typeof message.skuId === "number")
+                    object.skuId = options.longs === String ? String(message.skuId) : message.skuId;
+                else
+                    object.skuId = options.longs === String ? $util.Long.prototype.toString.call(message.skuId) : options.longs === Number ? new $util.LongBits(message.skuId.low >>> 0, message.skuId.high >>> 0).toNumber() : message.skuId;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindProductListingListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductListingListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductListingListArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.FindProductListingListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductListingListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.FindProductListingListArgs";
+        };
+
+        return FindProductListingListArgs;
+    })();
+
+    pbErpListing.FindProductListingListReply = (function() {
+
+        /**
+         * Properties of a FindProductListingListReply.
+         * @memberof pbErpListing
+         * @interface IFindProductListingListReply
+         * @property {pbcommon.EnumCode|null} [code] FindProductListingListReply code
+         * @property {string|null} [msg] FindProductListingListReply msg
+         * @property {Array.<pbErpListing.IProductSkuListingModel>|null} [list] FindProductListingListReply list
+         * @property {number|Long|null} [total] FindProductListingListReply total
+         */
+
+        /**
+         * Constructs a new FindProductListingListReply.
+         * @memberof pbErpListing
+         * @classdesc Represents a FindProductListingListReply.
+         * @implements IFindProductListingListReply
+         * @constructor
+         * @param {pbErpListing.IFindProductListingListReply=} [properties] Properties to set
+         */
+        function FindProductListingListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindProductListingListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpListing.FindProductListingListReply
+         * @instance
+         */
+        FindProductListingListReply.prototype.code = 0;
+
+        /**
+         * FindProductListingListReply msg.
+         * @member {string} msg
+         * @memberof pbErpListing.FindProductListingListReply
+         * @instance
+         */
+        FindProductListingListReply.prototype.msg = "";
+
+        /**
+         * FindProductListingListReply list.
+         * @member {Array.<pbErpListing.IProductSkuListingModel>} list
+         * @memberof pbErpListing.FindProductListingListReply
+         * @instance
+         */
+        FindProductListingListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindProductListingListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpListing.FindProductListingListReply
+         * @instance
+         */
+        FindProductListingListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindProductListingListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {pbErpListing.IFindProductListingListReply=} [properties] Properties to set
+         * @returns {pbErpListing.FindProductListingListReply} FindProductListingListReply instance
+         */
+        FindProductListingListReply.create = function create(properties) {
+            return new FindProductListingListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindProductListingListReply message. Does not implicitly {@link pbErpListing.FindProductListingListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {pbErpListing.IFindProductListingListReply} message FindProductListingListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpListing.ProductSkuListingModel.encode(message.list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindProductListingListReply message, length delimited. Does not implicitly {@link pbErpListing.FindProductListingListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {pbErpListing.IFindProductListingListReply} message FindProductListingListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindProductListingListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindProductListingListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.FindProductListingListReply} FindProductListingListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.FindProductListingListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpListing.ProductSkuListingModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindProductListingListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.FindProductListingListReply} FindProductListingListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindProductListingListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindProductListingListReply message.
+         * @function verify
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindProductListingListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpListing.ProductSkuListingModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindProductListingListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.FindProductListingListReply} FindProductListingListReply
+         */
+        FindProductListingListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.FindProductListingListReply)
+                return object;
+            var message = new $root.pbErpListing.FindProductListingListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpListing.FindProductListingListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpListing.FindProductListingListReply.list: object expected");
+                    message.list[i] = $root.pbErpListing.ProductSkuListingModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindProductListingListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {pbErpListing.FindProductListingListReply} message FindProductListingListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindProductListingListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpListing.ProductSkuListingModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindProductListingListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.FindProductListingListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindProductListingListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindProductListingListReply
+         * @function getTypeUrl
+         * @memberof pbErpListing.FindProductListingListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindProductListingListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.FindProductListingListReply";
+        };
+
+        return FindProductListingListReply;
+    })();
+
+    pbErpListing.FindB2bProductListArgs = (function() {
+
+        /**
+         * Properties of a FindB2bProductListArgs.
+         * @memberof pbErpListing
+         * @interface IFindB2bProductListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindB2bProductListArgs pageInfo
+         * @property {number|Long|null} [categoryId] FindB2bProductListArgs categoryId
+         */
+
+        /**
+         * Constructs a new FindB2bProductListArgs.
+         * @memberof pbErpListing
+         * @classdesc Represents a FindB2bProductListArgs.
+         * @implements IFindB2bProductListArgs
+         * @constructor
+         * @param {pbErpListing.IFindB2bProductListArgs=} [properties] Properties to set
+         */
+        function FindB2bProductListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindB2bProductListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @instance
+         */
+        FindB2bProductListArgs.prototype.pageInfo = null;
+
+        /**
+         * FindB2bProductListArgs categoryId.
+         * @member {number|Long} categoryId
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @instance
+         */
+        FindB2bProductListArgs.prototype.categoryId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindB2bProductListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {pbErpListing.IFindB2bProductListArgs=} [properties] Properties to set
+         * @returns {pbErpListing.FindB2bProductListArgs} FindB2bProductListArgs instance
+         */
+        FindB2bProductListArgs.create = function create(properties) {
+            return new FindB2bProductListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindB2bProductListArgs message. Does not implicitly {@link pbErpListing.FindB2bProductListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {pbErpListing.IFindB2bProductListArgs} message FindB2bProductListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindB2bProductListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.categoryId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindB2bProductListArgs message, length delimited. Does not implicitly {@link pbErpListing.FindB2bProductListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {pbErpListing.IFindB2bProductListArgs} message FindB2bProductListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindB2bProductListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindB2bProductListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpListing.FindB2bProductListArgs} FindB2bProductListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindB2bProductListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpListing.FindB2bProductListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.categoryId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindB2bProductListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpListing.FindB2bProductListArgs} FindB2bProductListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindB2bProductListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindB2bProductListArgs message.
+         * @function verify
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindB2bProductListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.categoryId != null && message.hasOwnProperty("categoryId"))
+                if (!$util.isInteger(message.categoryId) && !(message.categoryId && $util.isInteger(message.categoryId.low) && $util.isInteger(message.categoryId.high)))
+                    return "categoryId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindB2bProductListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpListing.FindB2bProductListArgs} FindB2bProductListArgs
+         */
+        FindB2bProductListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpListing.FindB2bProductListArgs)
+                return object;
+            var message = new $root.pbErpListing.FindB2bProductListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpListing.FindB2bProductListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.categoryId != null)
+                if ($util.Long)
+                    (message.categoryId = $util.Long.fromValue(object.categoryId)).unsigned = false;
+                else if (typeof object.categoryId === "string")
+                    message.categoryId = parseInt(object.categoryId, 10);
+                else if (typeof object.categoryId === "number")
+                    message.categoryId = object.categoryId;
+                else if (typeof object.categoryId === "object")
+                    message.categoryId = new $util.LongBits(object.categoryId.low >>> 0, object.categoryId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindB2bProductListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {pbErpListing.FindB2bProductListArgs} message FindB2bProductListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindB2bProductListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.categoryId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.categoryId = options.longs === String ? "0" : 0;
+            }
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.categoryId != null && message.hasOwnProperty("categoryId"))
+                if (typeof message.categoryId === "number")
+                    object.categoryId = options.longs === String ? String(message.categoryId) : message.categoryId;
+                else
+                    object.categoryId = options.longs === String ? $util.Long.prototype.toString.call(message.categoryId) : options.longs === Number ? new $util.LongBits(message.categoryId.low >>> 0, message.categoryId.high >>> 0).toNumber() : message.categoryId;
+            return object;
+        };
+
+        /**
+         * Converts this FindB2bProductListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindB2bProductListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindB2bProductListArgs
+         * @function getTypeUrl
+         * @memberof pbErpListing.FindB2bProductListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindB2bProductListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpListing.FindB2bProductListArgs";
+        };
+
+        return FindB2bProductListArgs;
+    })();
+
+    pbErpListing.ProductListingService = (function() {
+
+        /**
+         * Constructs a new ProductListingService service.
+         * @memberof pbErpListing
+         * @classdesc Represents a ProductListingService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function ProductListingService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (ProductListingService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = ProductListingService;
+
+        /**
+         * Creates new ProductListingService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbErpListing.ProductListingService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {ProductListingService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        ProductListingService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#upsertProductListing}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef UpsertProductListingCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.ProductListingReply} [response] ProductListingReply
+         */
+
+        /**
+         * Calls UpsertProductListing.
+         * @function upsertProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IUpsertProductListingArgs} request UpsertProductListingArgs message or plain object
+         * @param {pbErpListing.ProductListingService.UpsertProductListingCallback} callback Node-style callback called with the error, if any, and ProductListingReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.upsertProductListing = function upsertProductListing(request, callback) {
+            return this.rpcCall(upsertProductListing, $root.pbErpListing.UpsertProductListingArgs, $root.pbErpListing.ProductListingReply, request, callback);
+        }, "name", { value: "UpsertProductListing" });
+
+        /**
+         * Calls UpsertProductListing.
+         * @function upsertProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IUpsertProductListingArgs} request UpsertProductListingArgs message or plain object
+         * @returns {Promise<pbErpListing.ProductListingReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#setListed}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef SetListedCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.ProductListingReply} [response] ProductListingReply
+         */
+
+        /**
+         * Calls SetListed.
+         * @function setListed
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.ISetListedArgs} request SetListedArgs message or plain object
+         * @param {pbErpListing.ProductListingService.SetListedCallback} callback Node-style callback called with the error, if any, and ProductListingReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.setListed = function setListed(request, callback) {
+            return this.rpcCall(setListed, $root.pbErpListing.SetListedArgs, $root.pbErpListing.ProductListingReply, request, callback);
+        }, "name", { value: "SetListed" });
+
+        /**
+         * Calls SetListed.
+         * @function setListed
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.ISetListedArgs} request SetListedArgs message or plain object
+         * @returns {Promise<pbErpListing.ProductListingReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#deleteProductListing}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef DeleteProductListingCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.ProductListingReply} [response] ProductListingReply
+         */
+
+        /**
+         * Calls DeleteProductListing.
+         * @function deleteProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IDeleteProductListingArgs} request DeleteProductListingArgs message or plain object
+         * @param {pbErpListing.ProductListingService.DeleteProductListingCallback} callback Node-style callback called with the error, if any, and ProductListingReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.deleteProductListing = function deleteProductListing(request, callback) {
+            return this.rpcCall(deleteProductListing, $root.pbErpListing.DeleteProductListingArgs, $root.pbErpListing.ProductListingReply, request, callback);
+        }, "name", { value: "DeleteProductListing" });
+
+        /**
+         * Calls DeleteProductListing.
+         * @function deleteProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IDeleteProductListingArgs} request DeleteProductListingArgs message or plain object
+         * @returns {Promise<pbErpListing.ProductListingReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#findProductListing}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef FindProductListingCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.ProductListingReply} [response] ProductListingReply
+         */
+
+        /**
+         * Calls FindProductListing.
+         * @function findProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindProductListingArgs} request FindProductListingArgs message or plain object
+         * @param {pbErpListing.ProductListingService.FindProductListingCallback} callback Node-style callback called with the error, if any, and ProductListingReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.findProductListing = function findProductListing(request, callback) {
+            return this.rpcCall(findProductListing, $root.pbErpListing.FindProductListingArgs, $root.pbErpListing.ProductListingReply, request, callback);
+        }, "name", { value: "FindProductListing" });
+
+        /**
+         * Calls FindProductListing.
+         * @function findProductListing
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindProductListingArgs} request FindProductListingArgs message or plain object
+         * @returns {Promise<pbErpListing.ProductListingReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#findProductListingList}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef FindProductListingListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.FindProductListingListReply} [response] FindProductListingListReply
+         */
+
+        /**
+         * Calls FindProductListingList.
+         * @function findProductListingList
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindProductListingListArgs} request FindProductListingListArgs message or plain object
+         * @param {pbErpListing.ProductListingService.FindProductListingListCallback} callback Node-style callback called with the error, if any, and FindProductListingListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.findProductListingList = function findProductListingList(request, callback) {
+            return this.rpcCall(findProductListingList, $root.pbErpListing.FindProductListingListArgs, $root.pbErpListing.FindProductListingListReply, request, callback);
+        }, "name", { value: "FindProductListingList" });
+
+        /**
+         * Calls FindProductListingList.
+         * @function findProductListingList
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindProductListingListArgs} request FindProductListingListArgs message or plain object
+         * @returns {Promise<pbErpListing.FindProductListingListReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpListing.ProductListingService#findB2bProductList}.
+         * @memberof pbErpListing.ProductListingService
+         * @typedef FindB2bProductListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpListing.FindProductListingListReply} [response] FindProductListingListReply
+         */
+
+        /**
+         * Calls FindB2bProductList.
+         * @function findB2bProductList
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindB2bProductListArgs} request FindB2bProductListArgs message or plain object
+         * @param {pbErpListing.ProductListingService.FindB2bProductListCallback} callback Node-style callback called with the error, if any, and FindProductListingListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(ProductListingService.prototype.findB2bProductList = function findB2bProductList(request, callback) {
+            return this.rpcCall(findB2bProductList, $root.pbErpListing.FindB2bProductListArgs, $root.pbErpListing.FindProductListingListReply, request, callback);
+        }, "name", { value: "FindB2bProductList" });
+
+        /**
+         * Calls FindB2bProductList.
+         * @function findB2bProductList
+         * @memberof pbErpListing.ProductListingService
+         * @instance
+         * @param {pbErpListing.IFindB2bProductListArgs} request FindB2bProductListArgs message or plain object
+         * @returns {Promise<pbErpListing.FindProductListingListReply>} Promise
+         * @variation 2
+         */
+
+        return ProductListingService;
+    })();
+
+    return pbErpListing;
+})();
+
+$root.pbErpMall = (function() {
+
+    /**
+     * Namespace pbErpMall.
+     * @exports pbErpMall
+     * @namespace
+     */
+    var pbErpMall = {};
+
+    pbErpMall.MallBannerModel = (function() {
+
+        /**
+         * Properties of a MallBannerModel.
+         * @memberof pbErpMall
+         * @interface IMallBannerModel
+         * @property {number|Long|null} [id] MallBannerModel id
+         * @property {string|null} [createdAt] MallBannerModel createdAt
+         * @property {string|null} [updatedAt] MallBannerModel updatedAt
+         * @property {string|null} [position] MallBannerModel position
+         * @property {string|null} [imageUrl] MallBannerModel imageUrl
+         * @property {string|null} [title] MallBannerModel title
+         * @property {string|null} [linkType] MallBannerModel linkType
+         * @property {string|null} [linkValue] MallBannerModel linkValue
+         * @property {number|null} [sort] MallBannerModel sort
+         * @property {number|null} [status] MallBannerModel status
+         * @property {string|null} [startAt] MallBannerModel startAt
+         * @property {string|null} [endAt] MallBannerModel endAt
+         */
+
+        /**
+         * Constructs a new MallBannerModel.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallBannerModel.
+         * @implements IMallBannerModel
+         * @constructor
+         * @param {pbErpMall.IMallBannerModel=} [properties] Properties to set
+         */
+        function MallBannerModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * MallBannerModel id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallBannerModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.createdAt = "";
+
+        /**
+         * MallBannerModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.updatedAt = "";
+
+        /**
+         * MallBannerModel position.
+         * @member {string} position
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.position = "";
+
+        /**
+         * MallBannerModel imageUrl.
+         * @member {string} imageUrl
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.imageUrl = "";
+
+        /**
+         * MallBannerModel title.
+         * @member {string} title
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.title = "";
+
+        /**
+         * MallBannerModel linkType.
+         * @member {string} linkType
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.linkType = "";
+
+        /**
+         * MallBannerModel linkValue.
+         * @member {string} linkValue
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.linkValue = "";
+
+        /**
+         * MallBannerModel sort.
+         * @member {number} sort
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.sort = 0;
+
+        /**
+         * MallBannerModel status.
+         * @member {number} status
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.status = 0;
+
+        /**
+         * MallBannerModel startAt.
+         * @member {string} startAt
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.startAt = "";
+
+        /**
+         * MallBannerModel endAt.
+         * @member {string} endAt
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         */
+        MallBannerModel.prototype.endAt = "";
+
+        /**
+         * Creates a new MallBannerModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {pbErpMall.IMallBannerModel=} [properties] Properties to set
+         * @returns {pbErpMall.MallBannerModel} MallBannerModel instance
+         */
+        MallBannerModel.create = function create(properties) {
+            return new MallBannerModel(properties);
+        };
+
+        /**
+         * Encodes the specified MallBannerModel message. Does not implicitly {@link pbErpMall.MallBannerModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {pbErpMall.IMallBannerModel} message MallBannerModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallBannerModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.position != null && Object.hasOwnProperty.call(message, "position"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.position);
+            if (message.imageUrl != null && Object.hasOwnProperty.call(message, "imageUrl"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.imageUrl);
+            if (message.title != null && Object.hasOwnProperty.call(message, "title"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.title);
+            if (message.linkType != null && Object.hasOwnProperty.call(message, "linkType"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.linkType);
+            if (message.linkValue != null && Object.hasOwnProperty.call(message, "linkValue"))
+                writer.uint32(/* id 8, wireType 2 =*/66).string(message.linkValue);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.sort);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.status);
+            if (message.startAt != null && Object.hasOwnProperty.call(message, "startAt"))
+                writer.uint32(/* id 11, wireType 2 =*/90).string(message.startAt);
+            if (message.endAt != null && Object.hasOwnProperty.call(message, "endAt"))
+                writer.uint32(/* id 12, wireType 2 =*/98).string(message.endAt);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MallBannerModel message, length delimited. Does not implicitly {@link pbErpMall.MallBannerModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {pbErpMall.IMallBannerModel} message MallBannerModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallBannerModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a MallBannerModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.MallBannerModel} MallBannerModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallBannerModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.MallBannerModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.position = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.imageUrl = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.title = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.linkType = reader.string();
+                        break;
+                    }
+                case 8: {
+                        message.linkValue = reader.string();
+                        break;
+                    }
+                case 9: {
+                        message.sort = reader.int32();
+                        break;
+                    }
+                case 10: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                case 11: {
+                        message.startAt = reader.string();
+                        break;
+                    }
+                case 12: {
+                        message.endAt = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a MallBannerModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.MallBannerModel} MallBannerModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallBannerModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a MallBannerModel message.
+         * @function verify
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MallBannerModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.position != null && message.hasOwnProperty("position"))
+                if (!$util.isString(message.position))
+                    return "position: string expected";
+            if (message.imageUrl != null && message.hasOwnProperty("imageUrl"))
+                if (!$util.isString(message.imageUrl))
+                    return "imageUrl: string expected";
+            if (message.title != null && message.hasOwnProperty("title"))
+                if (!$util.isString(message.title))
+                    return "title: string expected";
+            if (message.linkType != null && message.hasOwnProperty("linkType"))
+                if (!$util.isString(message.linkType))
+                    return "linkType: string expected";
+            if (message.linkValue != null && message.hasOwnProperty("linkValue"))
+                if (!$util.isString(message.linkValue))
+                    return "linkValue: string expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            if (message.startAt != null && message.hasOwnProperty("startAt"))
+                if (!$util.isString(message.startAt))
+                    return "startAt: string expected";
+            if (message.endAt != null && message.hasOwnProperty("endAt"))
+                if (!$util.isString(message.endAt))
+                    return "endAt: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a MallBannerModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.MallBannerModel} MallBannerModel
+         */
+        MallBannerModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.MallBannerModel)
+                return object;
+            var message = new $root.pbErpMall.MallBannerModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.position != null)
+                message.position = String(object.position);
+            if (object.imageUrl != null)
+                message.imageUrl = String(object.imageUrl);
+            if (object.title != null)
+                message.title = String(object.title);
+            if (object.linkType != null)
+                message.linkType = String(object.linkType);
+            if (object.linkValue != null)
+                message.linkValue = String(object.linkValue);
+            if (object.sort != null)
+                message.sort = object.sort | 0;
+            if (object.status != null)
+                message.status = object.status | 0;
+            if (object.startAt != null)
+                message.startAt = String(object.startAt);
+            if (object.endAt != null)
+                message.endAt = String(object.endAt);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MallBannerModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {pbErpMall.MallBannerModel} message MallBannerModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MallBannerModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                object.position = "";
+                object.imageUrl = "";
+                object.title = "";
+                object.linkType = "";
+                object.linkValue = "";
+                object.sort = 0;
+                object.status = 0;
+                object.startAt = "";
+                object.endAt = "";
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.position != null && message.hasOwnProperty("position"))
+                object.position = message.position;
+            if (message.imageUrl != null && message.hasOwnProperty("imageUrl"))
+                object.imageUrl = message.imageUrl;
+            if (message.title != null && message.hasOwnProperty("title"))
+                object.title = message.title;
+            if (message.linkType != null && message.hasOwnProperty("linkType"))
+                object.linkType = message.linkType;
+            if (message.linkValue != null && message.hasOwnProperty("linkValue"))
+                object.linkValue = message.linkValue;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            if (message.startAt != null && message.hasOwnProperty("startAt"))
+                object.startAt = message.startAt;
+            if (message.endAt != null && message.hasOwnProperty("endAt"))
+                object.endAt = message.endAt;
+            return object;
+        };
+
+        /**
+         * Converts this MallBannerModel to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.MallBannerModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MallBannerModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for MallBannerModel
+         * @function getTypeUrl
+         * @memberof pbErpMall.MallBannerModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        MallBannerModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.MallBannerModel";
+        };
+
+        return MallBannerModel;
+    })();
+
+    pbErpMall.MallNavModel = (function() {
+
+        /**
+         * Properties of a MallNavModel.
+         * @memberof pbErpMall
+         * @interface IMallNavModel
+         * @property {number|Long|null} [id] MallNavModel id
+         * @property {string|null} [createdAt] MallNavModel createdAt
+         * @property {string|null} [updatedAt] MallNavModel updatedAt
+         * @property {string|null} [icon] MallNavModel icon
+         * @property {string|null} [name] MallNavModel name
+         * @property {string|null} [linkType] MallNavModel linkType
+         * @property {string|null} [linkValue] MallNavModel linkValue
+         * @property {number|null} [sort] MallNavModel sort
+         * @property {number|null} [status] MallNavModel status
+         */
+
+        /**
+         * Constructs a new MallNavModel.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallNavModel.
+         * @implements IMallNavModel
+         * @constructor
+         * @param {pbErpMall.IMallNavModel=} [properties] Properties to set
+         */
+        function MallNavModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * MallNavModel id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallNavModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.createdAt = "";
+
+        /**
+         * MallNavModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.updatedAt = "";
+
+        /**
+         * MallNavModel icon.
+         * @member {string} icon
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.icon = "";
+
+        /**
+         * MallNavModel name.
+         * @member {string} name
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.name = "";
+
+        /**
+         * MallNavModel linkType.
+         * @member {string} linkType
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.linkType = "";
+
+        /**
+         * MallNavModel linkValue.
+         * @member {string} linkValue
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.linkValue = "";
+
+        /**
+         * MallNavModel sort.
+         * @member {number} sort
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.sort = 0;
+
+        /**
+         * MallNavModel status.
+         * @member {number} status
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         */
+        MallNavModel.prototype.status = 0;
+
+        /**
+         * Creates a new MallNavModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {pbErpMall.IMallNavModel=} [properties] Properties to set
+         * @returns {pbErpMall.MallNavModel} MallNavModel instance
+         */
+        MallNavModel.create = function create(properties) {
+            return new MallNavModel(properties);
+        };
+
+        /**
+         * Encodes the specified MallNavModel message. Does not implicitly {@link pbErpMall.MallNavModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {pbErpMall.IMallNavModel} message MallNavModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallNavModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.icon != null && Object.hasOwnProperty.call(message, "icon"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.icon);
+            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.name);
+            if (message.linkType != null && Object.hasOwnProperty.call(message, "linkType"))
+                writer.uint32(/* id 6, wireType 2 =*/50).string(message.linkType);
+            if (message.linkValue != null && Object.hasOwnProperty.call(message, "linkValue"))
+                writer.uint32(/* id 7, wireType 2 =*/58).string(message.linkValue);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.sort);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.status);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MallNavModel message, length delimited. Does not implicitly {@link pbErpMall.MallNavModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {pbErpMall.IMallNavModel} message MallNavModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallNavModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a MallNavModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.MallNavModel} MallNavModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallNavModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.MallNavModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.icon = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.name = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.linkType = reader.string();
+                        break;
+                    }
+                case 7: {
+                        message.linkValue = reader.string();
+                        break;
+                    }
+                case 8: {
+                        message.sort = reader.int32();
+                        break;
+                    }
+                case 9: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a MallNavModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.MallNavModel} MallNavModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallNavModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a MallNavModel message.
+         * @function verify
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MallNavModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.icon != null && message.hasOwnProperty("icon"))
+                if (!$util.isString(message.icon))
+                    return "icon: string expected";
+            if (message.name != null && message.hasOwnProperty("name"))
+                if (!$util.isString(message.name))
+                    return "name: string expected";
+            if (message.linkType != null && message.hasOwnProperty("linkType"))
+                if (!$util.isString(message.linkType))
+                    return "linkType: string expected";
+            if (message.linkValue != null && message.hasOwnProperty("linkValue"))
+                if (!$util.isString(message.linkValue))
+                    return "linkValue: string expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a MallNavModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.MallNavModel} MallNavModel
+         */
+        MallNavModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.MallNavModel)
+                return object;
+            var message = new $root.pbErpMall.MallNavModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.icon != null)
+                message.icon = String(object.icon);
+            if (object.name != null)
+                message.name = String(object.name);
+            if (object.linkType != null)
+                message.linkType = String(object.linkType);
+            if (object.linkValue != null)
+                message.linkValue = String(object.linkValue);
+            if (object.sort != null)
+                message.sort = object.sort | 0;
+            if (object.status != null)
+                message.status = object.status | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MallNavModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {pbErpMall.MallNavModel} message MallNavModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MallNavModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                object.icon = "";
+                object.name = "";
+                object.linkType = "";
+                object.linkValue = "";
+                object.sort = 0;
+                object.status = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.icon != null && message.hasOwnProperty("icon"))
+                object.icon = message.icon;
+            if (message.name != null && message.hasOwnProperty("name"))
+                object.name = message.name;
+            if (message.linkType != null && message.hasOwnProperty("linkType"))
+                object.linkType = message.linkType;
+            if (message.linkValue != null && message.hasOwnProperty("linkValue"))
+                object.linkValue = message.linkValue;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            return object;
+        };
+
+        /**
+         * Converts this MallNavModel to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.MallNavModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MallNavModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for MallNavModel
+         * @function getTypeUrl
+         * @memberof pbErpMall.MallNavModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        MallNavModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.MallNavModel";
+        };
+
+        return MallNavModel;
+    })();
+
+    pbErpMall.MallFloorItemModel = (function() {
+
+        /**
+         * Properties of a MallFloorItemModel.
+         * @memberof pbErpMall
+         * @interface IMallFloorItemModel
+         * @property {number|Long|null} [id] MallFloorItemModel id
+         * @property {number|Long|null} [floorId] MallFloorItemModel floorId
+         * @property {number|Long|null} [listingId] MallFloorItemModel listingId
+         * @property {number|null} [sort] MallFloorItemModel sort
+         * @property {pbErpListing.IProductSkuListingModel|null} [listing] MallFloorItemModel listing
+         */
+
+        /**
+         * Constructs a new MallFloorItemModel.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallFloorItemModel.
+         * @implements IMallFloorItemModel
+         * @constructor
+         * @param {pbErpMall.IMallFloorItemModel=} [properties] Properties to set
+         */
+        function MallFloorItemModel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * MallFloorItemModel id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         */
+        MallFloorItemModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallFloorItemModel floorId.
+         * @member {number|Long} floorId
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         */
+        MallFloorItemModel.prototype.floorId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallFloorItemModel listingId.
+         * @member {number|Long} listingId
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         */
+        MallFloorItemModel.prototype.listingId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallFloorItemModel sort.
+         * @member {number} sort
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         */
+        MallFloorItemModel.prototype.sort = 0;
+
+        /**
+         * MallFloorItemModel listing.
+         * @member {pbErpListing.IProductSkuListingModel|null|undefined} listing
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         */
+        MallFloorItemModel.prototype.listing = null;
+
+        /**
+         * Creates a new MallFloorItemModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {pbErpMall.IMallFloorItemModel=} [properties] Properties to set
+         * @returns {pbErpMall.MallFloorItemModel} MallFloorItemModel instance
+         */
+        MallFloorItemModel.create = function create(properties) {
+            return new MallFloorItemModel(properties);
+        };
+
+        /**
+         * Encodes the specified MallFloorItemModel message. Does not implicitly {@link pbErpMall.MallFloorItemModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {pbErpMall.IMallFloorItemModel} message MallFloorItemModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallFloorItemModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.floorId != null && Object.hasOwnProperty.call(message, "floorId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.floorId);
+            if (message.listingId != null && Object.hasOwnProperty.call(message, "listingId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.listingId);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.sort);
+            if (message.listing != null && Object.hasOwnProperty.call(message, "listing"))
+                $root.pbErpListing.ProductSkuListingModel.encode(message.listing, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MallFloorItemModel message, length delimited. Does not implicitly {@link pbErpMall.MallFloorItemModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {pbErpMall.IMallFloorItemModel} message MallFloorItemModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallFloorItemModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a MallFloorItemModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.MallFloorItemModel} MallFloorItemModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallFloorItemModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.MallFloorItemModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.floorId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.listingId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.sort = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.listing = $root.pbErpListing.ProductSkuListingModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a MallFloorItemModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.MallFloorItemModel} MallFloorItemModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallFloorItemModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a MallFloorItemModel message.
+         * @function verify
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MallFloorItemModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.floorId != null && message.hasOwnProperty("floorId"))
+                if (!$util.isInteger(message.floorId) && !(message.floorId && $util.isInteger(message.floorId.low) && $util.isInteger(message.floorId.high)))
+                    return "floorId: integer|Long expected";
+            if (message.listingId != null && message.hasOwnProperty("listingId"))
+                if (!$util.isInteger(message.listingId) && !(message.listingId && $util.isInteger(message.listingId.low) && $util.isInteger(message.listingId.high)))
+                    return "listingId: integer|Long expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
+            if (message.listing != null && message.hasOwnProperty("listing")) {
+                var error = $root.pbErpListing.ProductSkuListingModel.verify(message.listing);
+                if (error)
+                    return "listing." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a MallFloorItemModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.MallFloorItemModel} MallFloorItemModel
+         */
+        MallFloorItemModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.MallFloorItemModel)
+                return object;
+            var message = new $root.pbErpMall.MallFloorItemModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.floorId != null)
+                if ($util.Long)
+                    (message.floorId = $util.Long.fromValue(object.floorId)).unsigned = false;
+                else if (typeof object.floorId === "string")
+                    message.floorId = parseInt(object.floorId, 10);
+                else if (typeof object.floorId === "number")
+                    message.floorId = object.floorId;
+                else if (typeof object.floorId === "object")
+                    message.floorId = new $util.LongBits(object.floorId.low >>> 0, object.floorId.high >>> 0).toNumber();
+            if (object.listingId != null)
+                if ($util.Long)
+                    (message.listingId = $util.Long.fromValue(object.listingId)).unsigned = false;
+                else if (typeof object.listingId === "string")
+                    message.listingId = parseInt(object.listingId, 10);
+                else if (typeof object.listingId === "number")
+                    message.listingId = object.listingId;
+                else if (typeof object.listingId === "object")
+                    message.listingId = new $util.LongBits(object.listingId.low >>> 0, object.listingId.high >>> 0).toNumber();
+            if (object.sort != null)
+                message.sort = object.sort | 0;
+            if (object.listing != null) {
+                if (typeof object.listing !== "object")
+                    throw TypeError(".pbErpMall.MallFloorItemModel.listing: object expected");
+                message.listing = $root.pbErpListing.ProductSkuListingModel.fromObject(object.listing);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MallFloorItemModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {pbErpMall.MallFloorItemModel} message MallFloorItemModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MallFloorItemModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.floorId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.floorId = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.listingId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.listingId = options.longs === String ? "0" : 0;
+                object.sort = 0;
+                object.listing = null;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.floorId != null && message.hasOwnProperty("floorId"))
+                if (typeof message.floorId === "number")
+                    object.floorId = options.longs === String ? String(message.floorId) : message.floorId;
+                else
+                    object.floorId = options.longs === String ? $util.Long.prototype.toString.call(message.floorId) : options.longs === Number ? new $util.LongBits(message.floorId.low >>> 0, message.floorId.high >>> 0).toNumber() : message.floorId;
+            if (message.listingId != null && message.hasOwnProperty("listingId"))
+                if (typeof message.listingId === "number")
+                    object.listingId = options.longs === String ? String(message.listingId) : message.listingId;
+                else
+                    object.listingId = options.longs === String ? $util.Long.prototype.toString.call(message.listingId) : options.longs === Number ? new $util.LongBits(message.listingId.low >>> 0, message.listingId.high >>> 0).toNumber() : message.listingId;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
+            if (message.listing != null && message.hasOwnProperty("listing"))
+                object.listing = $root.pbErpListing.ProductSkuListingModel.toObject(message.listing, options);
+            return object;
+        };
+
+        /**
+         * Converts this MallFloorItemModel to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.MallFloorItemModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MallFloorItemModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for MallFloorItemModel
+         * @function getTypeUrl
+         * @memberof pbErpMall.MallFloorItemModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        MallFloorItemModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.MallFloorItemModel";
+        };
+
+        return MallFloorItemModel;
+    })();
+
+    pbErpMall.MallFloorBlockModel = (function() {
+
+        /**
+         * Properties of a MallFloorBlockModel.
+         * @memberof pbErpMall
+         * @interface IMallFloorBlockModel
+         * @property {number|Long|null} [id] MallFloorBlockModel id
+         * @property {string|null} [createdAt] MallFloorBlockModel createdAt
+         * @property {string|null} [updatedAt] MallFloorBlockModel updatedAt
+         * @property {string|null} [title] MallFloorBlockModel title
+         * @property {string|null} [subtitle] MallFloorBlockModel subtitle
+         * @property {number|null} [sort] MallFloorBlockModel sort
+         * @property {number|null} [status] MallFloorBlockModel status
+         * @property {Array.<pbErpMall.IMallFloorItemModel>|null} [items] MallFloorBlockModel items
+         */
+
+        /**
+         * Constructs a new MallFloorBlockModel.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallFloorBlockModel.
+         * @implements IMallFloorBlockModel
+         * @constructor
+         * @param {pbErpMall.IMallFloorBlockModel=} [properties] Properties to set
+         */
+        function MallFloorBlockModel(properties) {
+            this.items = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * MallFloorBlockModel id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * MallFloorBlockModel createdAt.
+         * @member {string} createdAt
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.createdAt = "";
+
+        /**
+         * MallFloorBlockModel updatedAt.
+         * @member {string} updatedAt
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.updatedAt = "";
+
+        /**
+         * MallFloorBlockModel title.
+         * @member {string} title
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.title = "";
+
+        /**
+         * MallFloorBlockModel subtitle.
+         * @member {string} subtitle
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.subtitle = "";
+
+        /**
+         * MallFloorBlockModel sort.
+         * @member {number} sort
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.sort = 0;
+
+        /**
+         * MallFloorBlockModel status.
+         * @member {number} status
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.status = 0;
+
+        /**
+         * MallFloorBlockModel items.
+         * @member {Array.<pbErpMall.IMallFloorItemModel>} items
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         */
+        MallFloorBlockModel.prototype.items = $util.emptyArray;
+
+        /**
+         * Creates a new MallFloorBlockModel instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {pbErpMall.IMallFloorBlockModel=} [properties] Properties to set
+         * @returns {pbErpMall.MallFloorBlockModel} MallFloorBlockModel instance
+         */
+        MallFloorBlockModel.create = function create(properties) {
+            return new MallFloorBlockModel(properties);
+        };
+
+        /**
+         * Encodes the specified MallFloorBlockModel message. Does not implicitly {@link pbErpMall.MallFloorBlockModel.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {pbErpMall.IMallFloorBlockModel} message MallFloorBlockModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallFloorBlockModel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            if (message.createdAt != null && Object.hasOwnProperty.call(message, "createdAt"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.createdAt);
+            if (message.updatedAt != null && Object.hasOwnProperty.call(message, "updatedAt"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.updatedAt);
+            if (message.title != null && Object.hasOwnProperty.call(message, "title"))
+                writer.uint32(/* id 4, wireType 2 =*/34).string(message.title);
+            if (message.subtitle != null && Object.hasOwnProperty.call(message, "subtitle"))
+                writer.uint32(/* id 5, wireType 2 =*/42).string(message.subtitle);
+            if (message.sort != null && Object.hasOwnProperty.call(message, "sort"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.sort);
+            if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.status);
+            if (message.items != null && message.items.length)
+                for (var i = 0; i < message.items.length; ++i)
+                    $root.pbErpMall.MallFloorItemModel.encode(message.items[i], writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MallFloorBlockModel message, length delimited. Does not implicitly {@link pbErpMall.MallFloorBlockModel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {pbErpMall.IMallFloorBlockModel} message MallFloorBlockModel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallFloorBlockModel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a MallFloorBlockModel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.MallFloorBlockModel} MallFloorBlockModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallFloorBlockModel.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.MallFloorBlockModel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.createdAt = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.updatedAt = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.title = reader.string();
+                        break;
+                    }
+                case 5: {
+                        message.subtitle = reader.string();
+                        break;
+                    }
+                case 6: {
+                        message.sort = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.status = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        if (!(message.items && message.items.length))
+                            message.items = [];
+                        message.items.push($root.pbErpMall.MallFloorItemModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a MallFloorBlockModel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.MallFloorBlockModel} MallFloorBlockModel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallFloorBlockModel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a MallFloorBlockModel message.
+         * @function verify
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MallFloorBlockModel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                if (!$util.isString(message.createdAt))
+                    return "createdAt: string expected";
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                if (!$util.isString(message.updatedAt))
+                    return "updatedAt: string expected";
+            if (message.title != null && message.hasOwnProperty("title"))
+                if (!$util.isString(message.title))
+                    return "title: string expected";
+            if (message.subtitle != null && message.hasOwnProperty("subtitle"))
+                if (!$util.isString(message.subtitle))
+                    return "subtitle: string expected";
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                if (!$util.isInteger(message.sort))
+                    return "sort: integer expected";
+            if (message.status != null && message.hasOwnProperty("status"))
+                if (!$util.isInteger(message.status))
+                    return "status: integer expected";
+            if (message.items != null && message.hasOwnProperty("items")) {
+                if (!Array.isArray(message.items))
+                    return "items: array expected";
+                for (var i = 0; i < message.items.length; ++i) {
+                    var error = $root.pbErpMall.MallFloorItemModel.verify(message.items[i]);
+                    if (error)
+                        return "items." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a MallFloorBlockModel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.MallFloorBlockModel} MallFloorBlockModel
+         */
+        MallFloorBlockModel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.MallFloorBlockModel)
+                return object;
+            var message = new $root.pbErpMall.MallFloorBlockModel();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            if (object.createdAt != null)
+                message.createdAt = String(object.createdAt);
+            if (object.updatedAt != null)
+                message.updatedAt = String(object.updatedAt);
+            if (object.title != null)
+                message.title = String(object.title);
+            if (object.subtitle != null)
+                message.subtitle = String(object.subtitle);
+            if (object.sort != null)
+                message.sort = object.sort | 0;
+            if (object.status != null)
+                message.status = object.status | 0;
+            if (object.items) {
+                if (!Array.isArray(object.items))
+                    throw TypeError(".pbErpMall.MallFloorBlockModel.items: array expected");
+                message.items = [];
+                for (var i = 0; i < object.items.length; ++i) {
+                    if (typeof object.items[i] !== "object")
+                        throw TypeError(".pbErpMall.MallFloorBlockModel.items: object expected");
+                    message.items[i] = $root.pbErpMall.MallFloorItemModel.fromObject(object.items[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MallFloorBlockModel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {pbErpMall.MallFloorBlockModel} message MallFloorBlockModel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MallFloorBlockModel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.items = [];
+            if (options.defaults) {
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+                object.createdAt = "";
+                object.updatedAt = "";
+                object.title = "";
+                object.subtitle = "";
+                object.sort = 0;
+                object.status = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            if (message.createdAt != null && message.hasOwnProperty("createdAt"))
+                object.createdAt = message.createdAt;
+            if (message.updatedAt != null && message.hasOwnProperty("updatedAt"))
+                object.updatedAt = message.updatedAt;
+            if (message.title != null && message.hasOwnProperty("title"))
+                object.title = message.title;
+            if (message.subtitle != null && message.hasOwnProperty("subtitle"))
+                object.subtitle = message.subtitle;
+            if (message.sort != null && message.hasOwnProperty("sort"))
+                object.sort = message.sort;
+            if (message.status != null && message.hasOwnProperty("status"))
+                object.status = message.status;
+            if (message.items && message.items.length) {
+                object.items = [];
+                for (var j = 0; j < message.items.length; ++j)
+                    object.items[j] = $root.pbErpMall.MallFloorItemModel.toObject(message.items[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this MallFloorBlockModel to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MallFloorBlockModel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for MallFloorBlockModel
+         * @function getTypeUrl
+         * @memberof pbErpMall.MallFloorBlockModel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        MallFloorBlockModel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.MallFloorBlockModel";
+        };
+
+        return MallFloorBlockModel;
+    })();
+
+    pbErpMall.GetMallHomePageArgs = (function() {
+
+        /**
+         * Properties of a GetMallHomePageArgs.
+         * @memberof pbErpMall
+         * @interface IGetMallHomePageArgs
+         * @property {string|null} [channel] GetMallHomePageArgs channel
+         */
+
+        /**
+         * Constructs a new GetMallHomePageArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a GetMallHomePageArgs.
+         * @implements IGetMallHomePageArgs
+         * @constructor
+         * @param {pbErpMall.IGetMallHomePageArgs=} [properties] Properties to set
+         */
+        function GetMallHomePageArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GetMallHomePageArgs channel.
+         * @member {string} channel
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @instance
+         */
+        GetMallHomePageArgs.prototype.channel = "";
+
+        /**
+         * Creates a new GetMallHomePageArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {pbErpMall.IGetMallHomePageArgs=} [properties] Properties to set
+         * @returns {pbErpMall.GetMallHomePageArgs} GetMallHomePageArgs instance
+         */
+        GetMallHomePageArgs.create = function create(properties) {
+            return new GetMallHomePageArgs(properties);
+        };
+
+        /**
+         * Encodes the specified GetMallHomePageArgs message. Does not implicitly {@link pbErpMall.GetMallHomePageArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {pbErpMall.IGetMallHomePageArgs} message GetMallHomePageArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetMallHomePageArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.channel);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GetMallHomePageArgs message, length delimited. Does not implicitly {@link pbErpMall.GetMallHomePageArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {pbErpMall.IGetMallHomePageArgs} message GetMallHomePageArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GetMallHomePageArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a GetMallHomePageArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.GetMallHomePageArgs} GetMallHomePageArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetMallHomePageArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.GetMallHomePageArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.channel = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GetMallHomePageArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.GetMallHomePageArgs} GetMallHomePageArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GetMallHomePageArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GetMallHomePageArgs message.
+         * @function verify
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GetMallHomePageArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                if (!$util.isString(message.channel))
+                    return "channel: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a GetMallHomePageArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.GetMallHomePageArgs} GetMallHomePageArgs
+         */
+        GetMallHomePageArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.GetMallHomePageArgs)
+                return object;
+            var message = new $root.pbErpMall.GetMallHomePageArgs();
+            if (object.channel != null)
+                message.channel = String(object.channel);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GetMallHomePageArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {pbErpMall.GetMallHomePageArgs} message GetMallHomePageArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GetMallHomePageArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.channel = "";
+            if (message.channel != null && message.hasOwnProperty("channel"))
+                object.channel = message.channel;
+            return object;
+        };
+
+        /**
+         * Converts this GetMallHomePageArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GetMallHomePageArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GetMallHomePageArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.GetMallHomePageArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GetMallHomePageArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.GetMallHomePageArgs";
+        };
+
+        return GetMallHomePageArgs;
+    })();
+
+    pbErpMall.MallHomePageReply = (function() {
+
+        /**
+         * Properties of a MallHomePageReply.
+         * @memberof pbErpMall
+         * @interface IMallHomePageReply
+         * @property {pbcommon.EnumCode|null} [code] MallHomePageReply code
+         * @property {string|null} [msg] MallHomePageReply msg
+         * @property {Array.<pbErpMall.IMallBannerModel>|null} [banners] MallHomePageReply banners
+         * @property {Array.<pbErpMall.IMallNavModel>|null} [navs] MallHomePageReply navs
+         * @property {Array.<pbErpMall.IMallFloorBlockModel>|null} [floors] MallHomePageReply floors
+         * @property {Array.<pbErpProduct.IProductCategory>|null} [categories] MallHomePageReply categories
+         */
+
+        /**
+         * Constructs a new MallHomePageReply.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallHomePageReply.
+         * @implements IMallHomePageReply
+         * @constructor
+         * @param {pbErpMall.IMallHomePageReply=} [properties] Properties to set
+         */
+        function MallHomePageReply(properties) {
+            this.banners = [];
+            this.navs = [];
+            this.floors = [];
+            this.categories = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * MallHomePageReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.code = 0;
+
+        /**
+         * MallHomePageReply msg.
+         * @member {string} msg
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.msg = "";
+
+        /**
+         * MallHomePageReply banners.
+         * @member {Array.<pbErpMall.IMallBannerModel>} banners
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.banners = $util.emptyArray;
+
+        /**
+         * MallHomePageReply navs.
+         * @member {Array.<pbErpMall.IMallNavModel>} navs
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.navs = $util.emptyArray;
+
+        /**
+         * MallHomePageReply floors.
+         * @member {Array.<pbErpMall.IMallFloorBlockModel>} floors
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.floors = $util.emptyArray;
+
+        /**
+         * MallHomePageReply categories.
+         * @member {Array.<pbErpProduct.IProductCategory>} categories
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         */
+        MallHomePageReply.prototype.categories = $util.emptyArray;
+
+        /**
+         * Creates a new MallHomePageReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {pbErpMall.IMallHomePageReply=} [properties] Properties to set
+         * @returns {pbErpMall.MallHomePageReply} MallHomePageReply instance
+         */
+        MallHomePageReply.create = function create(properties) {
+            return new MallHomePageReply(properties);
+        };
+
+        /**
+         * Encodes the specified MallHomePageReply message. Does not implicitly {@link pbErpMall.MallHomePageReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {pbErpMall.IMallHomePageReply} message MallHomePageReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallHomePageReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.banners != null && message.banners.length)
+                for (var i = 0; i < message.banners.length; ++i)
+                    $root.pbErpMall.MallBannerModel.encode(message.banners[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.navs != null && message.navs.length)
+                for (var i = 0; i < message.navs.length; ++i)
+                    $root.pbErpMall.MallNavModel.encode(message.navs[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.floors != null && message.floors.length)
+                for (var i = 0; i < message.floors.length; ++i)
+                    $root.pbErpMall.MallFloorBlockModel.encode(message.floors[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+            if (message.categories != null && message.categories.length)
+                for (var i = 0; i < message.categories.length; ++i)
+                    $root.pbErpProduct.ProductCategory.encode(message.categories[i], writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MallHomePageReply message, length delimited. Does not implicitly {@link pbErpMall.MallHomePageReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {pbErpMall.IMallHomePageReply} message MallHomePageReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MallHomePageReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a MallHomePageReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.MallHomePageReply} MallHomePageReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallHomePageReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.MallHomePageReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.banners && message.banners.length))
+                            message.banners = [];
+                        message.banners.push($root.pbErpMall.MallBannerModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 4: {
+                        if (!(message.navs && message.navs.length))
+                            message.navs = [];
+                        message.navs.push($root.pbErpMall.MallNavModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        if (!(message.floors && message.floors.length))
+                            message.floors = [];
+                        message.floors.push($root.pbErpMall.MallFloorBlockModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 6: {
+                        if (!(message.categories && message.categories.length))
+                            message.categories = [];
+                        message.categories.push($root.pbErpProduct.ProductCategory.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a MallHomePageReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.MallHomePageReply} MallHomePageReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MallHomePageReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a MallHomePageReply message.
+         * @function verify
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MallHomePageReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.banners != null && message.hasOwnProperty("banners")) {
+                if (!Array.isArray(message.banners))
+                    return "banners: array expected";
+                for (var i = 0; i < message.banners.length; ++i) {
+                    var error = $root.pbErpMall.MallBannerModel.verify(message.banners[i]);
+                    if (error)
+                        return "banners." + error;
+                }
+            }
+            if (message.navs != null && message.hasOwnProperty("navs")) {
+                if (!Array.isArray(message.navs))
+                    return "navs: array expected";
+                for (var i = 0; i < message.navs.length; ++i) {
+                    var error = $root.pbErpMall.MallNavModel.verify(message.navs[i]);
+                    if (error)
+                        return "navs." + error;
+                }
+            }
+            if (message.floors != null && message.hasOwnProperty("floors")) {
+                if (!Array.isArray(message.floors))
+                    return "floors: array expected";
+                for (var i = 0; i < message.floors.length; ++i) {
+                    var error = $root.pbErpMall.MallFloorBlockModel.verify(message.floors[i]);
+                    if (error)
+                        return "floors." + error;
+                }
+            }
+            if (message.categories != null && message.hasOwnProperty("categories")) {
+                if (!Array.isArray(message.categories))
+                    return "categories: array expected";
+                for (var i = 0; i < message.categories.length; ++i) {
+                    var error = $root.pbErpProduct.ProductCategory.verify(message.categories[i]);
+                    if (error)
+                        return "categories." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a MallHomePageReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.MallHomePageReply} MallHomePageReply
+         */
+        MallHomePageReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.MallHomePageReply)
+                return object;
+            var message = new $root.pbErpMall.MallHomePageReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.banners) {
+                if (!Array.isArray(object.banners))
+                    throw TypeError(".pbErpMall.MallHomePageReply.banners: array expected");
+                message.banners = [];
+                for (var i = 0; i < object.banners.length; ++i) {
+                    if (typeof object.banners[i] !== "object")
+                        throw TypeError(".pbErpMall.MallHomePageReply.banners: object expected");
+                    message.banners[i] = $root.pbErpMall.MallBannerModel.fromObject(object.banners[i]);
+                }
+            }
+            if (object.navs) {
+                if (!Array.isArray(object.navs))
+                    throw TypeError(".pbErpMall.MallHomePageReply.navs: array expected");
+                message.navs = [];
+                for (var i = 0; i < object.navs.length; ++i) {
+                    if (typeof object.navs[i] !== "object")
+                        throw TypeError(".pbErpMall.MallHomePageReply.navs: object expected");
+                    message.navs[i] = $root.pbErpMall.MallNavModel.fromObject(object.navs[i]);
+                }
+            }
+            if (object.floors) {
+                if (!Array.isArray(object.floors))
+                    throw TypeError(".pbErpMall.MallHomePageReply.floors: array expected");
+                message.floors = [];
+                for (var i = 0; i < object.floors.length; ++i) {
+                    if (typeof object.floors[i] !== "object")
+                        throw TypeError(".pbErpMall.MallHomePageReply.floors: object expected");
+                    message.floors[i] = $root.pbErpMall.MallFloorBlockModel.fromObject(object.floors[i]);
+                }
+            }
+            if (object.categories) {
+                if (!Array.isArray(object.categories))
+                    throw TypeError(".pbErpMall.MallHomePageReply.categories: array expected");
+                message.categories = [];
+                for (var i = 0; i < object.categories.length; ++i) {
+                    if (typeof object.categories[i] !== "object")
+                        throw TypeError(".pbErpMall.MallHomePageReply.categories: object expected");
+                    message.categories[i] = $root.pbErpProduct.ProductCategory.fromObject(object.categories[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MallHomePageReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {pbErpMall.MallHomePageReply} message MallHomePageReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MallHomePageReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults) {
+                object.banners = [];
+                object.navs = [];
+                object.floors = [];
+                object.categories = [];
+            }
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.banners && message.banners.length) {
+                object.banners = [];
+                for (var j = 0; j < message.banners.length; ++j)
+                    object.banners[j] = $root.pbErpMall.MallBannerModel.toObject(message.banners[j], options);
+            }
+            if (message.navs && message.navs.length) {
+                object.navs = [];
+                for (var j = 0; j < message.navs.length; ++j)
+                    object.navs[j] = $root.pbErpMall.MallNavModel.toObject(message.navs[j], options);
+            }
+            if (message.floors && message.floors.length) {
+                object.floors = [];
+                for (var j = 0; j < message.floors.length; ++j)
+                    object.floors[j] = $root.pbErpMall.MallFloorBlockModel.toObject(message.floors[j], options);
+            }
+            if (message.categories && message.categories.length) {
+                object.categories = [];
+                for (var j = 0; j < message.categories.length; ++j)
+                    object.categories[j] = $root.pbErpProduct.ProductCategory.toObject(message.categories[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this MallHomePageReply to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.MallHomePageReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MallHomePageReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for MallHomePageReply
+         * @function getTypeUrl
+         * @memberof pbErpMall.MallHomePageReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        MallHomePageReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.MallHomePageReply";
+        };
+
+        return MallHomePageReply;
+    })();
+
+    pbErpMall.UpsertMallBannerArgs = (function() {
+
+        /**
+         * Properties of an UpsertMallBannerArgs.
+         * @memberof pbErpMall
+         * @interface IUpsertMallBannerArgs
+         * @property {pbErpMall.IMallBannerModel|null} [data] UpsertMallBannerArgs data
+         */
+
+        /**
+         * Constructs a new UpsertMallBannerArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents an UpsertMallBannerArgs.
+         * @implements IUpsertMallBannerArgs
+         * @constructor
+         * @param {pbErpMall.IUpsertMallBannerArgs=} [properties] Properties to set
+         */
+        function UpsertMallBannerArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpsertMallBannerArgs data.
+         * @member {pbErpMall.IMallBannerModel|null|undefined} data
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @instance
+         */
+        UpsertMallBannerArgs.prototype.data = null;
+
+        /**
+         * Creates a new UpsertMallBannerArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallBannerArgs=} [properties] Properties to set
+         * @returns {pbErpMall.UpsertMallBannerArgs} UpsertMallBannerArgs instance
+         */
+        UpsertMallBannerArgs.create = function create(properties) {
+            return new UpsertMallBannerArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpsertMallBannerArgs message. Does not implicitly {@link pbErpMall.UpsertMallBannerArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallBannerArgs} message UpsertMallBannerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallBannerArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpMall.MallBannerModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpsertMallBannerArgs message, length delimited. Does not implicitly {@link pbErpMall.UpsertMallBannerArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallBannerArgs} message UpsertMallBannerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallBannerArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpsertMallBannerArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.UpsertMallBannerArgs} UpsertMallBannerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallBannerArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.UpsertMallBannerArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbErpMall.MallBannerModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpsertMallBannerArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.UpsertMallBannerArgs} UpsertMallBannerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallBannerArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpsertMallBannerArgs message.
+         * @function verify
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpsertMallBannerArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpMall.MallBannerModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpsertMallBannerArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.UpsertMallBannerArgs} UpsertMallBannerArgs
+         */
+        UpsertMallBannerArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.UpsertMallBannerArgs)
+                return object;
+            var message = new $root.pbErpMall.UpsertMallBannerArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpMall.UpsertMallBannerArgs.data: object expected");
+                message.data = $root.pbErpMall.MallBannerModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpsertMallBannerArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {pbErpMall.UpsertMallBannerArgs} message UpsertMallBannerArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpsertMallBannerArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpMall.MallBannerModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this UpsertMallBannerArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpsertMallBannerArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpsertMallBannerArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.UpsertMallBannerArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpsertMallBannerArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.UpsertMallBannerArgs";
+        };
+
+        return UpsertMallBannerArgs;
+    })();
+
+    pbErpMall.DeleteMallBannerArgs = (function() {
+
+        /**
+         * Properties of a DeleteMallBannerArgs.
+         * @memberof pbErpMall
+         * @interface IDeleteMallBannerArgs
+         * @property {number|Long|null} [id] DeleteMallBannerArgs id
+         */
+
+        /**
+         * Constructs a new DeleteMallBannerArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a DeleteMallBannerArgs.
+         * @implements IDeleteMallBannerArgs
+         * @constructor
+         * @param {pbErpMall.IDeleteMallBannerArgs=} [properties] Properties to set
+         */
+        function DeleteMallBannerArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DeleteMallBannerArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @instance
+         */
+        DeleteMallBannerArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new DeleteMallBannerArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallBannerArgs=} [properties] Properties to set
+         * @returns {pbErpMall.DeleteMallBannerArgs} DeleteMallBannerArgs instance
+         */
+        DeleteMallBannerArgs.create = function create(properties) {
+            return new DeleteMallBannerArgs(properties);
+        };
+
+        /**
+         * Encodes the specified DeleteMallBannerArgs message. Does not implicitly {@link pbErpMall.DeleteMallBannerArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallBannerArgs} message DeleteMallBannerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallBannerArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DeleteMallBannerArgs message, length delimited. Does not implicitly {@link pbErpMall.DeleteMallBannerArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallBannerArgs} message DeleteMallBannerArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallBannerArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DeleteMallBannerArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.DeleteMallBannerArgs} DeleteMallBannerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallBannerArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.DeleteMallBannerArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DeleteMallBannerArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.DeleteMallBannerArgs} DeleteMallBannerArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallBannerArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DeleteMallBannerArgs message.
+         * @function verify
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DeleteMallBannerArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a DeleteMallBannerArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.DeleteMallBannerArgs} DeleteMallBannerArgs
+         */
+        DeleteMallBannerArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.DeleteMallBannerArgs)
+                return object;
+            var message = new $root.pbErpMall.DeleteMallBannerArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DeleteMallBannerArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {pbErpMall.DeleteMallBannerArgs} message DeleteMallBannerArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DeleteMallBannerArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this DeleteMallBannerArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DeleteMallBannerArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DeleteMallBannerArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.DeleteMallBannerArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DeleteMallBannerArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.DeleteMallBannerArgs";
+        };
+
+        return DeleteMallBannerArgs;
+    })();
+
+    pbErpMall.FindMallBannerListArgs = (function() {
+
+        /**
+         * Properties of a FindMallBannerListArgs.
+         * @memberof pbErpMall
+         * @interface IFindMallBannerListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallBannerListArgs pageInfo
+         */
+
+        /**
+         * Constructs a new FindMallBannerListArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallBannerListArgs.
+         * @implements IFindMallBannerListArgs
+         * @constructor
+         * @param {pbErpMall.IFindMallBannerListArgs=} [properties] Properties to set
+         */
+        function FindMallBannerListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallBannerListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @instance
+         */
+        FindMallBannerListArgs.prototype.pageInfo = null;
+
+        /**
+         * Creates a new FindMallBannerListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {pbErpMall.IFindMallBannerListArgs=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallBannerListArgs} FindMallBannerListArgs instance
+         */
+        FindMallBannerListArgs.create = function create(properties) {
+            return new FindMallBannerListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallBannerListArgs message. Does not implicitly {@link pbErpMall.FindMallBannerListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {pbErpMall.IFindMallBannerListArgs} message FindMallBannerListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallBannerListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallBannerListArgs message, length delimited. Does not implicitly {@link pbErpMall.FindMallBannerListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {pbErpMall.IFindMallBannerListArgs} message FindMallBannerListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallBannerListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallBannerListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallBannerListArgs} FindMallBannerListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallBannerListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallBannerListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallBannerListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallBannerListArgs} FindMallBannerListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallBannerListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallBannerListArgs message.
+         * @function verify
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallBannerListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindMallBannerListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallBannerListArgs} FindMallBannerListArgs
+         */
+        FindMallBannerListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallBannerListArgs)
+                return object;
+            var message = new $root.pbErpMall.FindMallBannerListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallBannerListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallBannerListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {pbErpMall.FindMallBannerListArgs} message FindMallBannerListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallBannerListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.pageInfo = null;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindMallBannerListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallBannerListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallBannerListArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallBannerListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallBannerListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallBannerListArgs";
+        };
+
+        return FindMallBannerListArgs;
+    })();
+
+    pbErpMall.FindMallBannerListReply = (function() {
+
+        /**
+         * Properties of a FindMallBannerListReply.
+         * @memberof pbErpMall
+         * @interface IFindMallBannerListReply
+         * @property {pbcommon.EnumCode|null} [code] FindMallBannerListReply code
+         * @property {string|null} [msg] FindMallBannerListReply msg
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallBannerListReply pageInfo
+         * @property {Array.<pbErpMall.IMallBannerModel>|null} [list] FindMallBannerListReply list
+         * @property {number|Long|null} [total] FindMallBannerListReply total
+         */
+
+        /**
+         * Constructs a new FindMallBannerListReply.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallBannerListReply.
+         * @implements IFindMallBannerListReply
+         * @constructor
+         * @param {pbErpMall.IFindMallBannerListReply=} [properties] Properties to set
+         */
+        function FindMallBannerListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallBannerListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         */
+        FindMallBannerListReply.prototype.code = 0;
+
+        /**
+         * FindMallBannerListReply msg.
+         * @member {string} msg
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         */
+        FindMallBannerListReply.prototype.msg = "";
+
+        /**
+         * FindMallBannerListReply pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         */
+        FindMallBannerListReply.prototype.pageInfo = null;
+
+        /**
+         * FindMallBannerListReply list.
+         * @member {Array.<pbErpMall.IMallBannerModel>} list
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         */
+        FindMallBannerListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindMallBannerListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         */
+        FindMallBannerListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindMallBannerListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {pbErpMall.IFindMallBannerListReply=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallBannerListReply} FindMallBannerListReply instance
+         */
+        FindMallBannerListReply.create = function create(properties) {
+            return new FindMallBannerListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallBannerListReply message. Does not implicitly {@link pbErpMall.FindMallBannerListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {pbErpMall.IFindMallBannerListReply} message FindMallBannerListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallBannerListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpMall.MallBannerModel.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallBannerListReply message, length delimited. Does not implicitly {@link pbErpMall.FindMallBannerListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {pbErpMall.IFindMallBannerListReply} message FindMallBannerListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallBannerListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallBannerListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallBannerListReply} FindMallBannerListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallBannerListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallBannerListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpMall.MallBannerModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallBannerListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallBannerListReply} FindMallBannerListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallBannerListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallBannerListReply message.
+         * @function verify
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallBannerListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpMall.MallBannerModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindMallBannerListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallBannerListReply} FindMallBannerListReply
+         */
+        FindMallBannerListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallBannerListReply)
+                return object;
+            var message = new $root.pbErpMall.FindMallBannerListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallBannerListReply.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpMall.FindMallBannerListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpMall.FindMallBannerListReply.list: object expected");
+                    message.list[i] = $root.pbErpMall.MallBannerModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallBannerListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {pbErpMall.FindMallBannerListReply} message FindMallBannerListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallBannerListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpMall.MallBannerModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindMallBannerListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallBannerListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallBannerListReply
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallBannerListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallBannerListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallBannerListReply";
+        };
+
+        return FindMallBannerListReply;
+    })();
+
+    pbErpMall.UpsertMallNavArgs = (function() {
+
+        /**
+         * Properties of an UpsertMallNavArgs.
+         * @memberof pbErpMall
+         * @interface IUpsertMallNavArgs
+         * @property {pbErpMall.IMallNavModel|null} [data] UpsertMallNavArgs data
+         */
+
+        /**
+         * Constructs a new UpsertMallNavArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents an UpsertMallNavArgs.
+         * @implements IUpsertMallNavArgs
+         * @constructor
+         * @param {pbErpMall.IUpsertMallNavArgs=} [properties] Properties to set
+         */
+        function UpsertMallNavArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpsertMallNavArgs data.
+         * @member {pbErpMall.IMallNavModel|null|undefined} data
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @instance
+         */
+        UpsertMallNavArgs.prototype.data = null;
+
+        /**
+         * Creates a new UpsertMallNavArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallNavArgs=} [properties] Properties to set
+         * @returns {pbErpMall.UpsertMallNavArgs} UpsertMallNavArgs instance
+         */
+        UpsertMallNavArgs.create = function create(properties) {
+            return new UpsertMallNavArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpsertMallNavArgs message. Does not implicitly {@link pbErpMall.UpsertMallNavArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallNavArgs} message UpsertMallNavArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallNavArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpMall.MallNavModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpsertMallNavArgs message, length delimited. Does not implicitly {@link pbErpMall.UpsertMallNavArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallNavArgs} message UpsertMallNavArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallNavArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpsertMallNavArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.UpsertMallNavArgs} UpsertMallNavArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallNavArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.UpsertMallNavArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbErpMall.MallNavModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpsertMallNavArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.UpsertMallNavArgs} UpsertMallNavArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallNavArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpsertMallNavArgs message.
+         * @function verify
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpsertMallNavArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpMall.MallNavModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpsertMallNavArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.UpsertMallNavArgs} UpsertMallNavArgs
+         */
+        UpsertMallNavArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.UpsertMallNavArgs)
+                return object;
+            var message = new $root.pbErpMall.UpsertMallNavArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpMall.UpsertMallNavArgs.data: object expected");
+                message.data = $root.pbErpMall.MallNavModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpsertMallNavArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {pbErpMall.UpsertMallNavArgs} message UpsertMallNavArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpsertMallNavArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpMall.MallNavModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this UpsertMallNavArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpsertMallNavArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpsertMallNavArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.UpsertMallNavArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpsertMallNavArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.UpsertMallNavArgs";
+        };
+
+        return UpsertMallNavArgs;
+    })();
+
+    pbErpMall.DeleteMallNavArgs = (function() {
+
+        /**
+         * Properties of a DeleteMallNavArgs.
+         * @memberof pbErpMall
+         * @interface IDeleteMallNavArgs
+         * @property {number|Long|null} [id] DeleteMallNavArgs id
+         */
+
+        /**
+         * Constructs a new DeleteMallNavArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a DeleteMallNavArgs.
+         * @implements IDeleteMallNavArgs
+         * @constructor
+         * @param {pbErpMall.IDeleteMallNavArgs=} [properties] Properties to set
+         */
+        function DeleteMallNavArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DeleteMallNavArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @instance
+         */
+        DeleteMallNavArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new DeleteMallNavArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallNavArgs=} [properties] Properties to set
+         * @returns {pbErpMall.DeleteMallNavArgs} DeleteMallNavArgs instance
+         */
+        DeleteMallNavArgs.create = function create(properties) {
+            return new DeleteMallNavArgs(properties);
+        };
+
+        /**
+         * Encodes the specified DeleteMallNavArgs message. Does not implicitly {@link pbErpMall.DeleteMallNavArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallNavArgs} message DeleteMallNavArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallNavArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DeleteMallNavArgs message, length delimited. Does not implicitly {@link pbErpMall.DeleteMallNavArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallNavArgs} message DeleteMallNavArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallNavArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DeleteMallNavArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.DeleteMallNavArgs} DeleteMallNavArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallNavArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.DeleteMallNavArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DeleteMallNavArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.DeleteMallNavArgs} DeleteMallNavArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallNavArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DeleteMallNavArgs message.
+         * @function verify
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DeleteMallNavArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a DeleteMallNavArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.DeleteMallNavArgs} DeleteMallNavArgs
+         */
+        DeleteMallNavArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.DeleteMallNavArgs)
+                return object;
+            var message = new $root.pbErpMall.DeleteMallNavArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DeleteMallNavArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {pbErpMall.DeleteMallNavArgs} message DeleteMallNavArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DeleteMallNavArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this DeleteMallNavArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DeleteMallNavArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DeleteMallNavArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.DeleteMallNavArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DeleteMallNavArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.DeleteMallNavArgs";
+        };
+
+        return DeleteMallNavArgs;
+    })();
+
+    pbErpMall.FindMallNavListArgs = (function() {
+
+        /**
+         * Properties of a FindMallNavListArgs.
+         * @memberof pbErpMall
+         * @interface IFindMallNavListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallNavListArgs pageInfo
+         */
+
+        /**
+         * Constructs a new FindMallNavListArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallNavListArgs.
+         * @implements IFindMallNavListArgs
+         * @constructor
+         * @param {pbErpMall.IFindMallNavListArgs=} [properties] Properties to set
+         */
+        function FindMallNavListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallNavListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @instance
+         */
+        FindMallNavListArgs.prototype.pageInfo = null;
+
+        /**
+         * Creates a new FindMallNavListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {pbErpMall.IFindMallNavListArgs=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallNavListArgs} FindMallNavListArgs instance
+         */
+        FindMallNavListArgs.create = function create(properties) {
+            return new FindMallNavListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallNavListArgs message. Does not implicitly {@link pbErpMall.FindMallNavListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {pbErpMall.IFindMallNavListArgs} message FindMallNavListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallNavListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallNavListArgs message, length delimited. Does not implicitly {@link pbErpMall.FindMallNavListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {pbErpMall.IFindMallNavListArgs} message FindMallNavListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallNavListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallNavListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallNavListArgs} FindMallNavListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallNavListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallNavListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallNavListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallNavListArgs} FindMallNavListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallNavListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallNavListArgs message.
+         * @function verify
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallNavListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindMallNavListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallNavListArgs} FindMallNavListArgs
+         */
+        FindMallNavListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallNavListArgs)
+                return object;
+            var message = new $root.pbErpMall.FindMallNavListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallNavListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallNavListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {pbErpMall.FindMallNavListArgs} message FindMallNavListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallNavListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.pageInfo = null;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindMallNavListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallNavListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallNavListArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallNavListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallNavListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallNavListArgs";
+        };
+
+        return FindMallNavListArgs;
+    })();
+
+    pbErpMall.FindMallNavListReply = (function() {
+
+        /**
+         * Properties of a FindMallNavListReply.
+         * @memberof pbErpMall
+         * @interface IFindMallNavListReply
+         * @property {pbcommon.EnumCode|null} [code] FindMallNavListReply code
+         * @property {string|null} [msg] FindMallNavListReply msg
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallNavListReply pageInfo
+         * @property {Array.<pbErpMall.IMallNavModel>|null} [list] FindMallNavListReply list
+         * @property {number|Long|null} [total] FindMallNavListReply total
+         */
+
+        /**
+         * Constructs a new FindMallNavListReply.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallNavListReply.
+         * @implements IFindMallNavListReply
+         * @constructor
+         * @param {pbErpMall.IFindMallNavListReply=} [properties] Properties to set
+         */
+        function FindMallNavListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallNavListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         */
+        FindMallNavListReply.prototype.code = 0;
+
+        /**
+         * FindMallNavListReply msg.
+         * @member {string} msg
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         */
+        FindMallNavListReply.prototype.msg = "";
+
+        /**
+         * FindMallNavListReply pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         */
+        FindMallNavListReply.prototype.pageInfo = null;
+
+        /**
+         * FindMallNavListReply list.
+         * @member {Array.<pbErpMall.IMallNavModel>} list
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         */
+        FindMallNavListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindMallNavListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         */
+        FindMallNavListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindMallNavListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {pbErpMall.IFindMallNavListReply=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallNavListReply} FindMallNavListReply instance
+         */
+        FindMallNavListReply.create = function create(properties) {
+            return new FindMallNavListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallNavListReply message. Does not implicitly {@link pbErpMall.FindMallNavListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {pbErpMall.IFindMallNavListReply} message FindMallNavListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallNavListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpMall.MallNavModel.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallNavListReply message, length delimited. Does not implicitly {@link pbErpMall.FindMallNavListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {pbErpMall.IFindMallNavListReply} message FindMallNavListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallNavListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallNavListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallNavListReply} FindMallNavListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallNavListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallNavListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpMall.MallNavModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallNavListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallNavListReply} FindMallNavListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallNavListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallNavListReply message.
+         * @function verify
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallNavListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpMall.MallNavModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindMallNavListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallNavListReply} FindMallNavListReply
+         */
+        FindMallNavListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallNavListReply)
+                return object;
+            var message = new $root.pbErpMall.FindMallNavListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallNavListReply.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpMall.FindMallNavListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpMall.FindMallNavListReply.list: object expected");
+                    message.list[i] = $root.pbErpMall.MallNavModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallNavListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {pbErpMall.FindMallNavListReply} message FindMallNavListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallNavListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpMall.MallNavModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindMallNavListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallNavListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallNavListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallNavListReply
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallNavListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallNavListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallNavListReply";
+        };
+
+        return FindMallNavListReply;
+    })();
+
+    pbErpMall.UpsertMallFloorArgs = (function() {
+
+        /**
+         * Properties of an UpsertMallFloorArgs.
+         * @memberof pbErpMall
+         * @interface IUpsertMallFloorArgs
+         * @property {pbErpMall.IMallFloorBlockModel|null} [data] UpsertMallFloorArgs data
+         */
+
+        /**
+         * Constructs a new UpsertMallFloorArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents an UpsertMallFloorArgs.
+         * @implements IUpsertMallFloorArgs
+         * @constructor
+         * @param {pbErpMall.IUpsertMallFloorArgs=} [properties] Properties to set
+         */
+        function UpsertMallFloorArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * UpsertMallFloorArgs data.
+         * @member {pbErpMall.IMallFloorBlockModel|null|undefined} data
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @instance
+         */
+        UpsertMallFloorArgs.prototype.data = null;
+
+        /**
+         * Creates a new UpsertMallFloorArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallFloorArgs=} [properties] Properties to set
+         * @returns {pbErpMall.UpsertMallFloorArgs} UpsertMallFloorArgs instance
+         */
+        UpsertMallFloorArgs.create = function create(properties) {
+            return new UpsertMallFloorArgs(properties);
+        };
+
+        /**
+         * Encodes the specified UpsertMallFloorArgs message. Does not implicitly {@link pbErpMall.UpsertMallFloorArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallFloorArgs} message UpsertMallFloorArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallFloorArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                $root.pbErpMall.MallFloorBlockModel.encode(message.data, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified UpsertMallFloorArgs message, length delimited. Does not implicitly {@link pbErpMall.UpsertMallFloorArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {pbErpMall.IUpsertMallFloorArgs} message UpsertMallFloorArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        UpsertMallFloorArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes an UpsertMallFloorArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.UpsertMallFloorArgs} UpsertMallFloorArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallFloorArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.UpsertMallFloorArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.data = $root.pbErpMall.MallFloorBlockModel.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes an UpsertMallFloorArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.UpsertMallFloorArgs} UpsertMallFloorArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        UpsertMallFloorArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies an UpsertMallFloorArgs message.
+         * @function verify
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        UpsertMallFloorArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.data != null && message.hasOwnProperty("data")) {
+                var error = $root.pbErpMall.MallFloorBlockModel.verify(message.data);
+                if (error)
+                    return "data." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates an UpsertMallFloorArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.UpsertMallFloorArgs} UpsertMallFloorArgs
+         */
+        UpsertMallFloorArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.UpsertMallFloorArgs)
+                return object;
+            var message = new $root.pbErpMall.UpsertMallFloorArgs();
+            if (object.data != null) {
+                if (typeof object.data !== "object")
+                    throw TypeError(".pbErpMall.UpsertMallFloorArgs.data: object expected");
+                message.data = $root.pbErpMall.MallFloorBlockModel.fromObject(object.data);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an UpsertMallFloorArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {pbErpMall.UpsertMallFloorArgs} message UpsertMallFloorArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        UpsertMallFloorArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.data = null;
+            if (message.data != null && message.hasOwnProperty("data"))
+                object.data = $root.pbErpMall.MallFloorBlockModel.toObject(message.data, options);
+            return object;
+        };
+
+        /**
+         * Converts this UpsertMallFloorArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        UpsertMallFloorArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for UpsertMallFloorArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.UpsertMallFloorArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        UpsertMallFloorArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.UpsertMallFloorArgs";
+        };
+
+        return UpsertMallFloorArgs;
+    })();
+
+    pbErpMall.DeleteMallFloorArgs = (function() {
+
+        /**
+         * Properties of a DeleteMallFloorArgs.
+         * @memberof pbErpMall
+         * @interface IDeleteMallFloorArgs
+         * @property {number|Long|null} [id] DeleteMallFloorArgs id
+         */
+
+        /**
+         * Constructs a new DeleteMallFloorArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a DeleteMallFloorArgs.
+         * @implements IDeleteMallFloorArgs
+         * @constructor
+         * @param {pbErpMall.IDeleteMallFloorArgs=} [properties] Properties to set
+         */
+        function DeleteMallFloorArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DeleteMallFloorArgs id.
+         * @member {number|Long} id
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @instance
+         */
+        DeleteMallFloorArgs.prototype.id = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new DeleteMallFloorArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallFloorArgs=} [properties] Properties to set
+         * @returns {pbErpMall.DeleteMallFloorArgs} DeleteMallFloorArgs instance
+         */
+        DeleteMallFloorArgs.create = function create(properties) {
+            return new DeleteMallFloorArgs(properties);
+        };
+
+        /**
+         * Encodes the specified DeleteMallFloorArgs message. Does not implicitly {@link pbErpMall.DeleteMallFloorArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallFloorArgs} message DeleteMallFloorArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallFloorArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DeleteMallFloorArgs message, length delimited. Does not implicitly {@link pbErpMall.DeleteMallFloorArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {pbErpMall.IDeleteMallFloorArgs} message DeleteMallFloorArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DeleteMallFloorArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DeleteMallFloorArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.DeleteMallFloorArgs} DeleteMallFloorArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallFloorArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.DeleteMallFloorArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DeleteMallFloorArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.DeleteMallFloorArgs} DeleteMallFloorArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DeleteMallFloorArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DeleteMallFloorArgs message.
+         * @function verify
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DeleteMallFloorArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id) && !(message.id && $util.isInteger(message.id.low) && $util.isInteger(message.id.high)))
+                    return "id: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a DeleteMallFloorArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.DeleteMallFloorArgs} DeleteMallFloorArgs
+         */
+        DeleteMallFloorArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.DeleteMallFloorArgs)
+                return object;
+            var message = new $root.pbErpMall.DeleteMallFloorArgs();
+            if (object.id != null)
+                if ($util.Long)
+                    (message.id = $util.Long.fromValue(object.id)).unsigned = false;
+                else if (typeof object.id === "string")
+                    message.id = parseInt(object.id, 10);
+                else if (typeof object.id === "number")
+                    message.id = object.id;
+                else if (typeof object.id === "object")
+                    message.id = new $util.LongBits(object.id.low >>> 0, object.id.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DeleteMallFloorArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {pbErpMall.DeleteMallFloorArgs} message DeleteMallFloorArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DeleteMallFloorArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.id = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.id = options.longs === String ? "0" : 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (typeof message.id === "number")
+                    object.id = options.longs === String ? String(message.id) : message.id;
+                else
+                    object.id = options.longs === String ? $util.Long.prototype.toString.call(message.id) : options.longs === Number ? new $util.LongBits(message.id.low >>> 0, message.id.high >>> 0).toNumber() : message.id;
+            return object;
+        };
+
+        /**
+         * Converts this DeleteMallFloorArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DeleteMallFloorArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DeleteMallFloorArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.DeleteMallFloorArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DeleteMallFloorArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.DeleteMallFloorArgs";
+        };
+
+        return DeleteMallFloorArgs;
+    })();
+
+    pbErpMall.FindMallFloorListArgs = (function() {
+
+        /**
+         * Properties of a FindMallFloorListArgs.
+         * @memberof pbErpMall
+         * @interface IFindMallFloorListArgs
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallFloorListArgs pageInfo
+         */
+
+        /**
+         * Constructs a new FindMallFloorListArgs.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallFloorListArgs.
+         * @implements IFindMallFloorListArgs
+         * @constructor
+         * @param {pbErpMall.IFindMallFloorListArgs=} [properties] Properties to set
+         */
+        function FindMallFloorListArgs(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallFloorListArgs pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @instance
+         */
+        FindMallFloorListArgs.prototype.pageInfo = null;
+
+        /**
+         * Creates a new FindMallFloorListArgs instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {pbErpMall.IFindMallFloorListArgs=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallFloorListArgs} FindMallFloorListArgs instance
+         */
+        FindMallFloorListArgs.create = function create(properties) {
+            return new FindMallFloorListArgs(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallFloorListArgs message. Does not implicitly {@link pbErpMall.FindMallFloorListArgs.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {pbErpMall.IFindMallFloorListArgs} message FindMallFloorListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallFloorListArgs.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallFloorListArgs message, length delimited. Does not implicitly {@link pbErpMall.FindMallFloorListArgs.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {pbErpMall.IFindMallFloorListArgs} message FindMallFloorListArgs message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallFloorListArgs.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallFloorListArgs message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallFloorListArgs} FindMallFloorListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallFloorListArgs.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallFloorListArgs();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallFloorListArgs message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallFloorListArgs} FindMallFloorListArgs
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallFloorListArgs.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallFloorListArgs message.
+         * @function verify
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallFloorListArgs.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a FindMallFloorListArgs message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallFloorListArgs} FindMallFloorListArgs
+         */
+        FindMallFloorListArgs.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallFloorListArgs)
+                return object;
+            var message = new $root.pbErpMall.FindMallFloorListArgs();
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallFloorListArgs.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallFloorListArgs message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {pbErpMall.FindMallFloorListArgs} message FindMallFloorListArgs
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallFloorListArgs.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.pageInfo = null;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            return object;
+        };
+
+        /**
+         * Converts this FindMallFloorListArgs to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallFloorListArgs.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallFloorListArgs
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallFloorListArgs
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallFloorListArgs.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallFloorListArgs";
+        };
+
+        return FindMallFloorListArgs;
+    })();
+
+    pbErpMall.FindMallFloorListReply = (function() {
+
+        /**
+         * Properties of a FindMallFloorListReply.
+         * @memberof pbErpMall
+         * @interface IFindMallFloorListReply
+         * @property {pbcommon.EnumCode|null} [code] FindMallFloorListReply code
+         * @property {string|null} [msg] FindMallFloorListReply msg
+         * @property {pbcommon.IPageInfo|null} [pageInfo] FindMallFloorListReply pageInfo
+         * @property {Array.<pbErpMall.IMallFloorBlockModel>|null} [list] FindMallFloorListReply list
+         * @property {number|Long|null} [total] FindMallFloorListReply total
+         */
+
+        /**
+         * Constructs a new FindMallFloorListReply.
+         * @memberof pbErpMall
+         * @classdesc Represents a FindMallFloorListReply.
+         * @implements IFindMallFloorListReply
+         * @constructor
+         * @param {pbErpMall.IFindMallFloorListReply=} [properties] Properties to set
+         */
+        function FindMallFloorListReply(properties) {
+            this.list = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * FindMallFloorListReply code.
+         * @member {pbcommon.EnumCode} code
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         */
+        FindMallFloorListReply.prototype.code = 0;
+
+        /**
+         * FindMallFloorListReply msg.
+         * @member {string} msg
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         */
+        FindMallFloorListReply.prototype.msg = "";
+
+        /**
+         * FindMallFloorListReply pageInfo.
+         * @member {pbcommon.IPageInfo|null|undefined} pageInfo
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         */
+        FindMallFloorListReply.prototype.pageInfo = null;
+
+        /**
+         * FindMallFloorListReply list.
+         * @member {Array.<pbErpMall.IMallFloorBlockModel>} list
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         */
+        FindMallFloorListReply.prototype.list = $util.emptyArray;
+
+        /**
+         * FindMallFloorListReply total.
+         * @member {number|Long} total
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         */
+        FindMallFloorListReply.prototype.total = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new FindMallFloorListReply instance using the specified properties.
+         * @function create
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {pbErpMall.IFindMallFloorListReply=} [properties] Properties to set
+         * @returns {pbErpMall.FindMallFloorListReply} FindMallFloorListReply instance
+         */
+        FindMallFloorListReply.create = function create(properties) {
+            return new FindMallFloorListReply(properties);
+        };
+
+        /**
+         * Encodes the specified FindMallFloorListReply message. Does not implicitly {@link pbErpMall.FindMallFloorListReply.verify|verify} messages.
+         * @function encode
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {pbErpMall.IFindMallFloorListReply} message FindMallFloorListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallFloorListReply.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.msg != null && Object.hasOwnProperty.call(message, "msg"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.msg);
+            if (message.pageInfo != null && Object.hasOwnProperty.call(message, "pageInfo"))
+                $root.pbcommon.PageInfo.encode(message.pageInfo, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.list != null && message.list.length)
+                for (var i = 0; i < message.list.length; ++i)
+                    $root.pbErpMall.MallFloorBlockModel.encode(message.list[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.total != null && Object.hasOwnProperty.call(message, "total"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.total);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified FindMallFloorListReply message, length delimited. Does not implicitly {@link pbErpMall.FindMallFloorListReply.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {pbErpMall.IFindMallFloorListReply} message FindMallFloorListReply message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        FindMallFloorListReply.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a FindMallFloorListReply message from the specified reader or buffer.
+         * @function decode
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pbErpMall.FindMallFloorListReply} FindMallFloorListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallFloorListReply.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pbErpMall.FindMallFloorListReply();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.msg = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.pageInfo = $root.pbcommon.PageInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.list && message.list.length))
+                            message.list = [];
+                        message.list.push($root.pbErpMall.MallFloorBlockModel.decode(reader, reader.uint32()));
+                        break;
+                    }
+                case 5: {
+                        message.total = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a FindMallFloorListReply message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pbErpMall.FindMallFloorListReply} FindMallFloorListReply
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        FindMallFloorListReply.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a FindMallFloorListReply message.
+         * @function verify
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        FindMallFloorListReply.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.code != null && message.hasOwnProperty("code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 200:
+                case 403:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 511:
+                case 1001:
+                case 1002:
+                case 1003:
+                case 1004:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2015:
+                case 3001:
+                case 3002:
+                case 3003:
+                case 5001:
+                case 5002:
+                case 10001:
+                case 10002:
+                case 20001:
+                case 20002:
+                case 20003:
+                    break;
+                }
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                if (!$util.isString(message.msg))
+                    return "msg: string expected";
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo")) {
+                var error = $root.pbcommon.PageInfo.verify(message.pageInfo);
+                if (error)
+                    return "pageInfo." + error;
+            }
+            if (message.list != null && message.hasOwnProperty("list")) {
+                if (!Array.isArray(message.list))
+                    return "list: array expected";
+                for (var i = 0; i < message.list.length; ++i) {
+                    var error = $root.pbErpMall.MallFloorBlockModel.verify(message.list[i]);
+                    if (error)
+                        return "list." + error;
+                }
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (!$util.isInteger(message.total) && !(message.total && $util.isInteger(message.total.low) && $util.isInteger(message.total.high)))
+                    return "total: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a FindMallFloorListReply message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pbErpMall.FindMallFloorListReply} FindMallFloorListReply
+         */
+        FindMallFloorListReply.fromObject = function fromObject(object) {
+            if (object instanceof $root.pbErpMall.FindMallFloorListReply)
+                return object;
+            var message = new $root.pbErpMall.FindMallFloorListReply();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "None":
+            case 0:
+                message.code = 0;
+                break;
+            case "Success":
+            case 200:
+                message.code = 200;
+                break;
+            case "Forbidden":
+            case 403:
+                message.code = 403;
+                break;
+            case "Fail":
+            case 500:
+                message.code = 500;
+                break;
+            case "Unknown":
+            case 501:
+                message.code = 501;
+                break;
+            case "Internal":
+            case 502:
+                message.code = 502;
+                break;
+            case "Invalid":
+            case 503:
+                message.code = 503;
+                break;
+            case "InvalidParam":
+            case 504:
+                message.code = 504;
+                break;
+            case "ParamError":
+            case 505:
+                message.code = 505;
+                break;
+            case "TooManyRequests":
+            case 511:
+                message.code = 511;
+                break;
+            case "FindError":
+            case 1001:
+                message.code = 1001;
+                break;
+            case "CreateError":
+            case 1002:
+                message.code = 1002;
+                break;
+            case "DeleteError":
+            case 1003:
+                message.code = 1003;
+                break;
+            case "UpdateError":
+            case 1004:
+                message.code = 1004;
+                break;
+            case "InvalidToken":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "InvalidSign":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "NotLogin":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "LoginTimeout":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "LoginError":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "LoginForbidden":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "LoginExpired":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "LoginInvalid":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "LoginInvalidPassword":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "LoginInvalidUsername":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "LoginInvalidEmail":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "LoginInvalidPhone":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "LoginInvalidUsernameOrEmail":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "LoginSocketRepeat":
+            case 2015:
+                message.code = 2015;
+                break;
+            case "RoleIsNotExist":
+            case 3001:
+                message.code = 3001;
+                break;
+            case "UserIsExist":
+            case 3002:
+                message.code = 3002;
+                break;
+            case "UserIsBan":
+            case 3003:
+                message.code = 3003;
+                break;
+            case "TalkIsBan":
+            case 5001:
+                message.code = 5001;
+                break;
+            case "EnterRoomErr":
+            case 5002:
+                message.code = 5002;
+                break;
+            case "HalaChatNeedBuy":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "HalaPriceOutRange":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "GamePhaseNotMatch":
+            case 20001:
+                message.code = 20001;
+                break;
+            case "GameNotStarted":
+            case 20002:
+                message.code = 20002;
+                break;
+            case "InsufficientBalance":
+            case 20003:
+                message.code = 20003;
+                break;
+            }
+            if (object.msg != null)
+                message.msg = String(object.msg);
+            if (object.pageInfo != null) {
+                if (typeof object.pageInfo !== "object")
+                    throw TypeError(".pbErpMall.FindMallFloorListReply.pageInfo: object expected");
+                message.pageInfo = $root.pbcommon.PageInfo.fromObject(object.pageInfo);
+            }
+            if (object.list) {
+                if (!Array.isArray(object.list))
+                    throw TypeError(".pbErpMall.FindMallFloorListReply.list: array expected");
+                message.list = [];
+                for (var i = 0; i < object.list.length; ++i) {
+                    if (typeof object.list[i] !== "object")
+                        throw TypeError(".pbErpMall.FindMallFloorListReply.list: object expected");
+                    message.list[i] = $root.pbErpMall.MallFloorBlockModel.fromObject(object.list[i]);
+                }
+            }
+            if (object.total != null)
+                if ($util.Long)
+                    (message.total = $util.Long.fromValue(object.total)).unsigned = false;
+                else if (typeof object.total === "string")
+                    message.total = parseInt(object.total, 10);
+                else if (typeof object.total === "number")
+                    message.total = object.total;
+                else if (typeof object.total === "object")
+                    message.total = new $util.LongBits(object.total.low >>> 0, object.total.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a FindMallFloorListReply message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {pbErpMall.FindMallFloorListReply} message FindMallFloorListReply
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        FindMallFloorListReply.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.list = [];
+            if (options.defaults) {
+                object.code = options.enums === String ? "None" : 0;
+                object.msg = "";
+                object.pageInfo = null;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.total = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.total = options.longs === String ? "0" : 0;
+            }
+            if (message.code != null && message.hasOwnProperty("code"))
+                object.code = options.enums === String ? $root.pbcommon.EnumCode[message.code] === undefined ? message.code : $root.pbcommon.EnumCode[message.code] : message.code;
+            if (message.msg != null && message.hasOwnProperty("msg"))
+                object.msg = message.msg;
+            if (message.pageInfo != null && message.hasOwnProperty("pageInfo"))
+                object.pageInfo = $root.pbcommon.PageInfo.toObject(message.pageInfo, options);
+            if (message.list && message.list.length) {
+                object.list = [];
+                for (var j = 0; j < message.list.length; ++j)
+                    object.list[j] = $root.pbErpMall.MallFloorBlockModel.toObject(message.list[j], options);
+            }
+            if (message.total != null && message.hasOwnProperty("total"))
+                if (typeof message.total === "number")
+                    object.total = options.longs === String ? String(message.total) : message.total;
+                else
+                    object.total = options.longs === String ? $util.Long.prototype.toString.call(message.total) : options.longs === Number ? new $util.LongBits(message.total.low >>> 0, message.total.high >>> 0).toNumber() : message.total;
+            return object;
+        };
+
+        /**
+         * Converts this FindMallFloorListReply to JSON.
+         * @function toJSON
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        FindMallFloorListReply.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for FindMallFloorListReply
+         * @function getTypeUrl
+         * @memberof pbErpMall.FindMallFloorListReply
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        FindMallFloorListReply.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pbErpMall.FindMallFloorListReply";
+        };
+
+        return FindMallFloorListReply;
+    })();
+
+    pbErpMall.MallPageService = (function() {
+
+        /**
+         * Constructs a new MallPageService service.
+         * @memberof pbErpMall
+         * @classdesc Represents a MallPageService
+         * @extends $protobuf.rpc.Service
+         * @constructor
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         */
+        function MallPageService(rpcImpl, requestDelimited, responseDelimited) {
+            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+        }
+
+        (MallPageService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = MallPageService;
+
+        /**
+         * Creates new MallPageService service using the specified rpc implementation.
+         * @function create
+         * @memberof pbErpMall.MallPageService
+         * @static
+         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+         * @returns {MallPageService} RPC service. Useful where requests and/or responses are streamed.
+         */
+        MallPageService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            return new this(rpcImpl, requestDelimited, responseDelimited);
+        };
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#getMallHomePage}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef GetMallHomePageCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.MallHomePageReply} [response] MallHomePageReply
+         */
+
+        /**
+         * Calls GetMallHomePage.
+         * @function getMallHomePage
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IGetMallHomePageArgs} request GetMallHomePageArgs message or plain object
+         * @param {pbErpMall.MallPageService.GetMallHomePageCallback} callback Node-style callback called with the error, if any, and MallHomePageReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.getMallHomePage = function getMallHomePage(request, callback) {
+            return this.rpcCall(getMallHomePage, $root.pbErpMall.GetMallHomePageArgs, $root.pbErpMall.MallHomePageReply, request, callback);
+        }, "name", { value: "GetMallHomePage" });
+
+        /**
+         * Calls GetMallHomePage.
+         * @function getMallHomePage
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IGetMallHomePageArgs} request GetMallHomePageArgs message or plain object
+         * @returns {Promise<pbErpMall.MallHomePageReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#upsertMallBanner}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef UpsertMallBannerCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.MallBannerModel} [response] MallBannerModel
+         */
+
+        /**
+         * Calls UpsertMallBanner.
+         * @function upsertMallBanner
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallBannerArgs} request UpsertMallBannerArgs message or plain object
+         * @param {pbErpMall.MallPageService.UpsertMallBannerCallback} callback Node-style callback called with the error, if any, and MallBannerModel
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.upsertMallBanner = function upsertMallBanner(request, callback) {
+            return this.rpcCall(upsertMallBanner, $root.pbErpMall.UpsertMallBannerArgs, $root.pbErpMall.MallBannerModel, request, callback);
+        }, "name", { value: "UpsertMallBanner" });
+
+        /**
+         * Calls UpsertMallBanner.
+         * @function upsertMallBanner
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallBannerArgs} request UpsertMallBannerArgs message or plain object
+         * @returns {Promise<pbErpMall.MallBannerModel>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#deleteMallBanner}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef DeleteMallBannerCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteMallBanner.
+         * @function deleteMallBanner
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallBannerArgs} request DeleteMallBannerArgs message or plain object
+         * @param {pbErpMall.MallPageService.DeleteMallBannerCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.deleteMallBanner = function deleteMallBanner(request, callback) {
+            return this.rpcCall(deleteMallBanner, $root.pbErpMall.DeleteMallBannerArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteMallBanner" });
+
+        /**
+         * Calls DeleteMallBanner.
+         * @function deleteMallBanner
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallBannerArgs} request DeleteMallBannerArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#findMallBannerList}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef FindMallBannerListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.FindMallBannerListReply} [response] FindMallBannerListReply
+         */
+
+        /**
+         * Calls FindMallBannerList.
+         * @function findMallBannerList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallBannerListArgs} request FindMallBannerListArgs message or plain object
+         * @param {pbErpMall.MallPageService.FindMallBannerListCallback} callback Node-style callback called with the error, if any, and FindMallBannerListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.findMallBannerList = function findMallBannerList(request, callback) {
+            return this.rpcCall(findMallBannerList, $root.pbErpMall.FindMallBannerListArgs, $root.pbErpMall.FindMallBannerListReply, request, callback);
+        }, "name", { value: "FindMallBannerList" });
+
+        /**
+         * Calls FindMallBannerList.
+         * @function findMallBannerList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallBannerListArgs} request FindMallBannerListArgs message or plain object
+         * @returns {Promise<pbErpMall.FindMallBannerListReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#upsertMallNav}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef UpsertMallNavCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.MallNavModel} [response] MallNavModel
+         */
+
+        /**
+         * Calls UpsertMallNav.
+         * @function upsertMallNav
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallNavArgs} request UpsertMallNavArgs message or plain object
+         * @param {pbErpMall.MallPageService.UpsertMallNavCallback} callback Node-style callback called with the error, if any, and MallNavModel
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.upsertMallNav = function upsertMallNav(request, callback) {
+            return this.rpcCall(upsertMallNav, $root.pbErpMall.UpsertMallNavArgs, $root.pbErpMall.MallNavModel, request, callback);
+        }, "name", { value: "UpsertMallNav" });
+
+        /**
+         * Calls UpsertMallNav.
+         * @function upsertMallNav
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallNavArgs} request UpsertMallNavArgs message or plain object
+         * @returns {Promise<pbErpMall.MallNavModel>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#deleteMallNav}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef DeleteMallNavCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteMallNav.
+         * @function deleteMallNav
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallNavArgs} request DeleteMallNavArgs message or plain object
+         * @param {pbErpMall.MallPageService.DeleteMallNavCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.deleteMallNav = function deleteMallNav(request, callback) {
+            return this.rpcCall(deleteMallNav, $root.pbErpMall.DeleteMallNavArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteMallNav" });
+
+        /**
+         * Calls DeleteMallNav.
+         * @function deleteMallNav
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallNavArgs} request DeleteMallNavArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#findMallNavList}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef FindMallNavListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.FindMallNavListReply} [response] FindMallNavListReply
+         */
+
+        /**
+         * Calls FindMallNavList.
+         * @function findMallNavList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallNavListArgs} request FindMallNavListArgs message or plain object
+         * @param {pbErpMall.MallPageService.FindMallNavListCallback} callback Node-style callback called with the error, if any, and FindMallNavListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.findMallNavList = function findMallNavList(request, callback) {
+            return this.rpcCall(findMallNavList, $root.pbErpMall.FindMallNavListArgs, $root.pbErpMall.FindMallNavListReply, request, callback);
+        }, "name", { value: "FindMallNavList" });
+
+        /**
+         * Calls FindMallNavList.
+         * @function findMallNavList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallNavListArgs} request FindMallNavListArgs message or plain object
+         * @returns {Promise<pbErpMall.FindMallNavListReply>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#upsertMallFloor}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef UpsertMallFloorCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.MallFloorBlockModel} [response] MallFloorBlockModel
+         */
+
+        /**
+         * Calls UpsertMallFloor.
+         * @function upsertMallFloor
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallFloorArgs} request UpsertMallFloorArgs message or plain object
+         * @param {pbErpMall.MallPageService.UpsertMallFloorCallback} callback Node-style callback called with the error, if any, and MallFloorBlockModel
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.upsertMallFloor = function upsertMallFloor(request, callback) {
+            return this.rpcCall(upsertMallFloor, $root.pbErpMall.UpsertMallFloorArgs, $root.pbErpMall.MallFloorBlockModel, request, callback);
+        }, "name", { value: "UpsertMallFloor" });
+
+        /**
+         * Calls UpsertMallFloor.
+         * @function upsertMallFloor
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IUpsertMallFloorArgs} request UpsertMallFloorArgs message or plain object
+         * @returns {Promise<pbErpMall.MallFloorBlockModel>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#deleteMallFloor}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef DeleteMallFloorCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbcommon.CommonResult} [response] CommonResult
+         */
+
+        /**
+         * Calls DeleteMallFloor.
+         * @function deleteMallFloor
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallFloorArgs} request DeleteMallFloorArgs message or plain object
+         * @param {pbErpMall.MallPageService.DeleteMallFloorCallback} callback Node-style callback called with the error, if any, and CommonResult
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.deleteMallFloor = function deleteMallFloor(request, callback) {
+            return this.rpcCall(deleteMallFloor, $root.pbErpMall.DeleteMallFloorArgs, $root.pbcommon.CommonResult, request, callback);
+        }, "name", { value: "DeleteMallFloor" });
+
+        /**
+         * Calls DeleteMallFloor.
+         * @function deleteMallFloor
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IDeleteMallFloorArgs} request DeleteMallFloorArgs message or plain object
+         * @returns {Promise<pbcommon.CommonResult>} Promise
+         * @variation 2
+         */
+
+        /**
+         * Callback as used by {@link pbErpMall.MallPageService#findMallFloorList}.
+         * @memberof pbErpMall.MallPageService
+         * @typedef FindMallFloorListCallback
+         * @type {function}
+         * @param {Error|null} error Error, if any
+         * @param {pbErpMall.FindMallFloorListReply} [response] FindMallFloorListReply
+         */
+
+        /**
+         * Calls FindMallFloorList.
+         * @function findMallFloorList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallFloorListArgs} request FindMallFloorListArgs message or plain object
+         * @param {pbErpMall.MallPageService.FindMallFloorListCallback} callback Node-style callback called with the error, if any, and FindMallFloorListReply
+         * @returns {undefined}
+         * @variation 1
+         */
+        Object.defineProperty(MallPageService.prototype.findMallFloorList = function findMallFloorList(request, callback) {
+            return this.rpcCall(findMallFloorList, $root.pbErpMall.FindMallFloorListArgs, $root.pbErpMall.FindMallFloorListReply, request, callback);
+        }, "name", { value: "FindMallFloorList" });
+
+        /**
+         * Calls FindMallFloorList.
+         * @function findMallFloorList
+         * @memberof pbErpMall.MallPageService
+         * @instance
+         * @param {pbErpMall.IFindMallFloorListArgs} request FindMallFloorListArgs message or plain object
+         * @returns {Promise<pbErpMall.FindMallFloorListReply>} Promise
+         * @variation 2
+         */
+
+        return MallPageService;
+    })();
+
+    return pbErpMall;
 })();
 
 $root.pbStats = (function() {

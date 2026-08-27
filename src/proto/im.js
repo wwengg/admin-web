@@ -7374,6 +7374,23 @@ $root.pbsocket = (function() {
      * @property {number} BattleResultS2C=3101 BattleResultS2C value
      * @property {number} BattleAssistBroadcastS2C=3102 BattleAssistBroadcastS2C value
      * @property {number} BattleStateSyncS2C=3103 BattleStateSyncS2C value
+     * @property {number} RtcCallInviteC2S=4001 RtcCallInviteC2S value
+     * @property {number} RtcCallInviteS2C=4002 RtcCallInviteS2C value
+     * @property {number} RtcCallAnswerC2S=4003 RtcCallAnswerC2S value
+     * @property {number} RtcCallAnswerS2C=4004 RtcCallAnswerS2C value
+     * @property {number} RtcCallRejectC2S=4005 RtcCallRejectC2S value
+     * @property {number} RtcCallRejectS2C=4006 RtcCallRejectS2C value
+     * @property {number} RtcCallCancelC2S=4007 RtcCallCancelC2S value
+     * @property {number} RtcCallCancelS2C=4008 RtcCallCancelS2C value
+     * @property {number} RtcHangupC2S=4009 RtcHangupC2S value
+     * @property {number} RtcHangupS2C=4010 RtcHangupS2C value
+     * @property {number} RtcOfferC2S=4011 RtcOfferC2S value
+     * @property {number} RtcOfferS2C=4012 RtcOfferS2C value
+     * @property {number} RtcAnswerC2S=4013 RtcAnswerC2S value
+     * @property {number} RtcAnswerS2C=4014 RtcAnswerS2C value
+     * @property {number} RtcCandidateC2S=4015 RtcCandidateC2S value
+     * @property {number} RtcCandidateS2C=4016 RtcCandidateS2C value
+     * @property {number} RtcRingC2S2C=4017 RtcRingC2S2C value
      */
     pbsocket.CmdEnum = (function() {
         var valuesById = {}, values = Object.create(valuesById);
@@ -7413,6 +7430,23 @@ $root.pbsocket = (function() {
         values[valuesById[3101] = "BattleResultS2C"] = 3101;
         values[valuesById[3102] = "BattleAssistBroadcastS2C"] = 3102;
         values[valuesById[3103] = "BattleStateSyncS2C"] = 3103;
+        values[valuesById[4001] = "RtcCallInviteC2S"] = 4001;
+        values[valuesById[4002] = "RtcCallInviteS2C"] = 4002;
+        values[valuesById[4003] = "RtcCallAnswerC2S"] = 4003;
+        values[valuesById[4004] = "RtcCallAnswerS2C"] = 4004;
+        values[valuesById[4005] = "RtcCallRejectC2S"] = 4005;
+        values[valuesById[4006] = "RtcCallRejectS2C"] = 4006;
+        values[valuesById[4007] = "RtcCallCancelC2S"] = 4007;
+        values[valuesById[4008] = "RtcCallCancelS2C"] = 4008;
+        values[valuesById[4009] = "RtcHangupC2S"] = 4009;
+        values[valuesById[4010] = "RtcHangupS2C"] = 4010;
+        values[valuesById[4011] = "RtcOfferC2S"] = 4011;
+        values[valuesById[4012] = "RtcOfferS2C"] = 4012;
+        values[valuesById[4013] = "RtcAnswerC2S"] = 4013;
+        values[valuesById[4014] = "RtcAnswerS2C"] = 4014;
+        values[valuesById[4015] = "RtcCandidateC2S"] = 4015;
+        values[valuesById[4016] = "RtcCandidateS2C"] = 4016;
+        values[valuesById[4017] = "RtcRingC2S2C"] = 4017;
         return values;
     })();
 
@@ -21639,6 +21673,7 @@ $root.pbOrganization = (function() {
          * @property {string|null} [createdAt] Organization createdAt
          * @property {string|null} [updatedAt] Organization updatedAt
          * @property {string|null} [inviteCode] Organization inviteCode
+         * @property {string|null} [avatar] Organization avatar
          */
 
         /**
@@ -21761,6 +21796,14 @@ $root.pbOrganization = (function() {
         Organization.prototype.inviteCode = "";
 
         /**
+         * Organization avatar.
+         * @member {string} avatar
+         * @memberof pbOrganization.Organization
+         * @instance
+         */
+        Organization.prototype.avatar = "";
+
+        /**
          * Creates a new Organization instance using the specified properties.
          * @function create
          * @memberof pbOrganization.Organization
@@ -21810,6 +21853,8 @@ $root.pbOrganization = (function() {
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.updatedAt);
             if (message.inviteCode != null && Object.hasOwnProperty.call(message, "inviteCode"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.inviteCode);
+            if (message.avatar != null && Object.hasOwnProperty.call(message, "avatar"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.avatar);
             return writer;
         };
 
@@ -21898,6 +21943,10 @@ $root.pbOrganization = (function() {
                         message.inviteCode = reader.string();
                         break;
                     }
+                case 14: {
+                        message.avatar = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -21979,6 +22028,9 @@ $root.pbOrganization = (function() {
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 if (!$util.isString(message.inviteCode))
                     return "inviteCode: string expected";
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                if (!$util.isString(message.avatar))
+                    return "avatar: string expected";
             return null;
         };
 
@@ -22070,6 +22122,8 @@ $root.pbOrganization = (function() {
                 message.updatedAt = String(object.updatedAt);
             if (object.inviteCode != null)
                 message.inviteCode = String(object.inviteCode);
+            if (object.avatar != null)
+                message.avatar = String(object.avatar);
             return message;
         };
 
@@ -22116,6 +22170,7 @@ $root.pbOrganization = (function() {
                 object.createdAt = "";
                 object.updatedAt = "";
                 object.inviteCode = "";
+                object.avatar = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -22155,6 +22210,8 @@ $root.pbOrganization = (function() {
                 object.updatedAt = message.updatedAt;
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 object.inviteCode = message.inviteCode;
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                object.avatar = message.avatar;
             return object;
         };
 

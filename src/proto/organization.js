@@ -1925,6 +1925,7 @@ $root.pbOrganization = (function() {
          * @property {string|null} [createdAt] Organization createdAt
          * @property {string|null} [updatedAt] Organization updatedAt
          * @property {string|null} [inviteCode] Organization inviteCode
+         * @property {string|null} [avatar] Organization avatar
          */
 
         /**
@@ -2047,6 +2048,14 @@ $root.pbOrganization = (function() {
         Organization.prototype.inviteCode = "";
 
         /**
+         * Organization avatar.
+         * @member {string} avatar
+         * @memberof pbOrganization.Organization
+         * @instance
+         */
+        Organization.prototype.avatar = "";
+
+        /**
          * Creates a new Organization instance using the specified properties.
          * @function create
          * @memberof pbOrganization.Organization
@@ -2096,6 +2105,8 @@ $root.pbOrganization = (function() {
                 writer.uint32(/* id 12, wireType 2 =*/98).string(message.updatedAt);
             if (message.inviteCode != null && Object.hasOwnProperty.call(message, "inviteCode"))
                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.inviteCode);
+            if (message.avatar != null && Object.hasOwnProperty.call(message, "avatar"))
+                writer.uint32(/* id 14, wireType 2 =*/114).string(message.avatar);
             return writer;
         };
 
@@ -2184,6 +2195,10 @@ $root.pbOrganization = (function() {
                         message.inviteCode = reader.string();
                         break;
                     }
+                case 14: {
+                        message.avatar = reader.string();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -2265,6 +2280,9 @@ $root.pbOrganization = (function() {
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 if (!$util.isString(message.inviteCode))
                     return "inviteCode: string expected";
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                if (!$util.isString(message.avatar))
+                    return "avatar: string expected";
             return null;
         };
 
@@ -2356,6 +2374,8 @@ $root.pbOrganization = (function() {
                 message.updatedAt = String(object.updatedAt);
             if (object.inviteCode != null)
                 message.inviteCode = String(object.inviteCode);
+            if (object.avatar != null)
+                message.avatar = String(object.avatar);
             return message;
         };
 
@@ -2402,6 +2422,7 @@ $root.pbOrganization = (function() {
                 object.createdAt = "";
                 object.updatedAt = "";
                 object.inviteCode = "";
+                object.avatar = "";
             }
             if (message.id != null && message.hasOwnProperty("id"))
                 if (typeof message.id === "number")
@@ -2441,6 +2462,8 @@ $root.pbOrganization = (function() {
                 object.updatedAt = message.updatedAt;
             if (message.inviteCode != null && message.hasOwnProperty("inviteCode"))
                 object.inviteCode = message.inviteCode;
+            if (message.avatar != null && message.hasOwnProperty("avatar"))
+                object.avatar = message.avatar;
             return object;
         };
 
