@@ -1,148 +1,39 @@
 import request from '@/utils/request'
 import protoShop from '@/proto/shop.js'
 
-// ==================== 商品管理 ====================
+// shop 商城运营域（管理端，G5）
+// 后端：work/server/shop（ShopService）；proto：common/proto/pbShop
+// spec: docs/specs/shop-golang-flutter.md
 
-export function createShopProduct(data) {
-  var buffer = protoShop.pbShop.ShopProduct.encode(data).finish().slice().buffer
+// 订单管理页列表（状态/支付过滤 + 关键字）
+export function findShopOrderListAdmin(data) {
+  var buffer = protoShop.pbShop.FindShopOrderListAdminArgs.encode(data).finish().slice().buffer
   return request({
-    url: '/v2/shop/createShopProduct',
+    url: '/v2/shopService/findShopOrderListAdmin',
     method: 'post',
     buffer,
-    pb: 'pbcommon.CommonResult'
+    pb: 'pbShop.FindShopOrderListReply'
   })
 }
 
-export function updateShopProduct(data) {
-  var buffer = protoShop.pbShop.ShopProduct.encode(data).finish().slice().buffer
+// 订单详情（含商品行）
+export function getShopOrderDetailAdmin(data) {
+  var buffer = protoShop.pbShop.GetShopOrderDetailArgs.encode(data).finish().slice().buffer
   return request({
-    url: '/v2/shop/updateShopProduct',
+    url: '/v2/shopService/getShopOrderDetailAdmin',
     method: 'post',
     buffer,
-    pb: 'pbcommon.CommonResult'
+    pb: 'pbShop.GetShopOrderDetailReply'
   })
 }
 
-export function deleteShopProduct(data) {
-  var buffer = protoShop.pbcommon.IdArgs.encode(data).finish().slice().buffer
+// 发货（填快递公司/单号；待取消单后端会拒）
+export function deliverShopOrder(data) {
+  var buffer = protoShop.pbShop.DeliverShopOrderArgs.encode(data).finish().slice().buffer
   return request({
-    url: '/v2/shop/deleteShopProduct',
+    url: '/v2/shopService/deliverShopOrder',
     method: 'post',
     buffer,
-    pb: 'pbcommon.CommonResult'
-  })
-}
-
-export function findShopProductById(data) {
-  var buffer = protoShop.pbcommon.IdArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/findShopProductById',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.FindShopProductReply'
-  })
-}
-
-export function findShopProductList(data) {
-  var buffer = protoShop.pbShop.FindShopProductArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/findShopProductList',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.FindShopProductReply'
-  })
-}
-
-// ==================== 积分账户 ====================
-
-export function getPointsAccount(data) {
-  var buffer = protoShop.pbShop.GetPointsAccountArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/getPointsAccount',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.GetPointsAccountReply'
-  })
-}
-
-export function addPoints(data) {
-  var buffer = protoShop.pbShop.AddPointsArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/addPoints',
-    method: 'post',
-    buffer,
-    pb: 'pbcommon.CommonResult'
-  })
-}
-
-export function findPointsTransactionList(data) {
-  var buffer = protoShop.pbShop.FindPointsTransactionArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/findPointsTransactionList',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.FindPointsTransactionReply'
-  })
-}
-
-// ==================== 兑换订单 ====================
-
-export function createRedemptionOrder(data) {
-  var buffer = protoShop.pbShop.CreateRedemptionOrderArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/createRedemptionOrder',
-    method: 'post',
-    buffer,
-    pb: 'pbcommon.CommonResult'
-  })
-}
-
-export function findRedemptionOrderById(data) {
-  var buffer = protoShop.pbcommon.IdArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/findRedemptionOrderById',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.FindRedemptionOrderReply'
-  })
-}
-
-export function findRedemptionOrderList(data) {
-  var buffer = protoShop.pbShop.FindRedemptionOrderArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/findRedemptionOrderList',
-    method: 'post',
-    buffer,
-    pb: 'pbShop.FindRedemptionOrderReply'
-  })
-}
-
-export function shipRedemptionOrder(data) {
-  var buffer = protoShop.pbShop.ShipRedemptionOrderArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/shipRedemptionOrder',
-    method: 'post',
-    buffer,
-    pb: 'pbcommon.CommonResult'
-  })
-}
-
-export function completeRedemptionOrder(data) {
-  var buffer = protoShop.pbcommon.IdArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/completeRedemptionOrder',
-    method: 'post',
-    buffer,
-    pb: 'pbcommon.CommonResult'
-  })
-}
-
-export function cancelRedemptionOrder(data) {
-  var buffer = protoShop.pbcommon.IdArgs.encode(data).finish().slice().buffer
-  return request({
-    url: '/v2/shop/cancelRedemptionOrder',
-    method: 'post',
-    buffer,
-    pb: 'pbcommon.CommonResult'
+    pb: 'pbShop.DeliverShopOrderReply'
   })
 }
