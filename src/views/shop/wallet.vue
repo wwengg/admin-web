@@ -98,7 +98,7 @@
 </template>
 
 <script>
-import { findAccountList, findTransactionListAdmin } from '@/api/accountAdmin' // TODO: 余额调账接 adjustBalance
+import { findAccountList, findTransactionListAdmin } from '@/api/marketAdmin' // TODO: 余额调账接 adjustBalance
 // 积分调整走 Points.AdjustPoints（pbPoints bundle）
 import protoPoints from '@/proto/pbPoints.js'
 import request from '@/utils/request'
